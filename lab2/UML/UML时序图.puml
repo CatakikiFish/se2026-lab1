@@ -1,0 +1,36 @@
+@startuml
+actor 买家
+actor 卖家
+participant "前端页面" as FE
+participant "ReservationService" as RS
+participant "LogService" as LS
+database "数据库" as DB
+
+买家 -> FE: 点击“预约购买”
+FE -> RS: reserve(itemId)
+RS -> DB: 查询并锁定商品
+DB --> RS: 商品信息
+alt 商品状态为已发布
+  RS -> DB: 新建预约，商品改为已预约
+  RS -> LS: record(发起预约)
+  RS --> FE: 预约成功
+  FE --> 买家: 提示等待卖家确认
+else 商品已被他人预约
+  RS --> FE: 预约失败
+  FE --> 买家: 提示“该商品已被他人预约”
+end
+
+卖家 -> FE: 点击“确认预约”
+FE -> RS: confirm(reservationId)
+RS -> DB: 预约改为已确认
+RS -> LS: record(确认预约)
+RS --> FE: 确认成功
+FE --> 卖家: 显示买家联系方式
+
+买家 -> FE: 线下交易后点击“确认交易完成”
+FE -> RS: complete(reservationId)
+RS -> DB: 预约和商品改为已完成
+RS -> LS: record(确认完成)
+RS --> FE: 交易完成
+FE --> 买家: 显示成交记录
+@enduml

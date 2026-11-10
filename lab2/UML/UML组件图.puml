@@ -1,0 +1,54 @@
+@startuml
+
+' 浏览器端
+node "浏览器" as Browser {
+  component "用户端页面" as UserPage
+  component "管理后台页面" as AdminPage
+}
+
+' 后端
+component "校园二手交易平台后端" as Server {
+  node "用户认证模块" as AuthModule {
+    artifact AuthService
+  }
+  package "业务模块" as Biz {
+    node "商品管理模块" as ItemModule {
+      artifact ItemService
+    }
+    node "预约交易模块" as TradeModule {
+      artifact ReservationService
+      artifact 超时释放任务
+    }
+    node "审核模块" as ReviewModule {
+      artifact ReviewService
+    }
+    node "举报模块" as ReportModule {
+      artifact ReportService
+    }
+    node "统计模块" as StatsModule {
+      artifact StatsService
+    }
+  }
+  node "日志模块" as LogModule {
+    artifact LogService
+  }
+}
+
+database "MySQL 数据库" as DB
+
+UserPage --> AuthModule : 登录 / 鉴权
+AdminPage --> AuthModule : 登录 / 鉴权
+AuthModule --> Biz : 转发请求
+
+ReviewModule --> ItemModule : 依赖
+ReportModule --> ItemModule : 依赖
+ReportModule --> TradeModule : 依赖
+StatsModule --> TradeModule : 依赖
+TradeModule -left-> ItemModule : 依赖
+ReviewModule -[hidden]right- ReportModule
+ReportModule -[hidden]right- StatsModule
+
+Biz --> LogModule : 记录操作
+Server --> DB : 读写
+
+@enduml

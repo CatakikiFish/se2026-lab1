@@ -1,0 +1,27 @@
+@startuml
+
+state "草稿" as DRAFT
+state "待审核" as PENDING
+state "已发布" as PUBLISHED
+state "已预约" as RESERVED
+state "已确认" as CONFIRMED
+state "已完成" as COMPLETED
+state "已下架" as OFF
+
+[*] --> DRAFT : 卖家保存
+DRAFT --> PENDING : 提交审核
+PENDING --> PUBLISHED : 审核通过
+DRAFT <-- PENDING : 审核驳回
+PENDING <-- PUBLISHED : 修改商品信息
+PUBLISHED --> RESERVED : 买家预约
+PUBLISHED <-- RESERVED : 拒绝 / 取消 / 超时
+RESERVED --> CONFIRMED : 卖家确认
+PUBLISHED <-- CONFIRMED : 卖家终止交易
+CONFIRMED --> COMPLETED : 买家确认完成
+PUBLISHED --> OFF : 卖家下架 / 违规下架
+RESERVED --> OFF : 违规下架
+CONFIRMED --> OFF : 违规下架
+COMPLETED --> [*]
+OFF --> [*]
+
+@enduml

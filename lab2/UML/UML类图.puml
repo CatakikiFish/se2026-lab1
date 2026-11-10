@@ -1,0 +1,124 @@
+@startuml
+
+class User {
+  - id: long
+  - account: string
+  - nickname: string
+  - password: string
+  - contact: string
+  - role: string
+  + register(): void
+  + login(): string
+}
+
+class Item {
+  - id: long
+  - title: string
+  - category: string
+  - price: decimal
+  - quality: string
+  - description: string
+  - images: List<string>
+  - status: ItemStatus
+  + saveDraft(): void
+  + submitReview(): void
+  + update(): void
+  + offShelf(): void
+}
+
+enum ItemStatus {
+  DRAFT
+  PENDING
+  PUBLISHED
+  RESERVED
+  CONFIRMED
+  COMPLETED
+  OFF_SHELF
+}
+
+class Reservation {
+  - id: long
+  - price: decimal
+  - status: ReservationStatus
+  - createTime: datetime
+  - expireTime: datetime
+  - reason: string
+  + confirm(): void
+  + reject(reason: string): void
+  + cancel(): void
+  + complete(): void
+}
+
+enum ReservationStatus {
+  WAITING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+class Report {
+  - id: long
+  - reason: string
+  - description: string
+  - status: string
+  - result: string
+  + handle(result: string): void
+}
+
+class OperationLog {
+  - id: long
+  - operator: string
+  - type: string
+  - target: string
+  - statusChange: string
+  - time: datetime
+}
+
+class ItemService {
+  + publish(item: Item): void
+  + search(condition): List<Item>
+  + review(itemId: long, pass: boolean, reason: string): void
+}
+
+class ReservationService {
+  + reserve(itemId: long): Reservation
+  + confirm(id: long): void
+  + reject(id: long, reason: string): void
+  + terminate(id: long, reason: string): void
+  + complete(id: long): void
+  + releaseExpired(): void
+}
+
+class ReportService {
+  + submit(report: Report): void
+  + handle(id: long, result: string): void
+}
+
+class StatsService {
+  + platformStats(condition): Statistics
+  + userStats(userId: long): Statistics
+}
+
+class LogService {
+  + record(log: OperationLog): void
+  + query(condition): List<OperationLog>
+}
+
+User "1" -- "*" Item : 发布 >
+User "1" -- "*" Reservation : 发起 >
+Item "1" -- "*" Reservation : 被预约 >
+User "1" -- "*" Report : 提交 >
+Report "*" -- "1" Item : 针对 >
+Item --> ItemStatus
+Reservation --> ReservationStatus
+
+ItemService ..> Item : 管理
+ReservationService ..> Reservation : 管理
+ReservationService ..> Item : 修改状态
+ReportService ..> Report : 管理
+ReportService ..> ReservationService : 终止交易
+StatsService ..> Reservation : 统计
+ReservationService ..> LogService : 记录
+LogService ..> OperationLog : 管理
+
+@enduml
