@@ -1,0 +1,57 @@
+@startuml
+left to right direction
+
+' 参与者
+actor 访客 as guest
+actor 买家 as buyer
+actor 卖家 as seller
+actor 管理员 as admin
+actor 定时任务 as timer
+
+guest <|-- buyer
+guest <|-- seller
+
+rectangle 校园二手交易平台 {
+  usecase "注册与登录" as UC01
+  usecase "浏览与查询商品" as UC02
+  usecase "预约商品" as UC03
+  usecase "取消预约" as UC04
+  usecase "确认交易完成" as UC05
+  usecase "举报商品" as UC06
+  usecase "查看个人统计" as UC11
+  usecase "发布商品" as UC07
+  usecase "修改与下架商品" as UC08
+  usecase "确认或拒绝预约" as UC09
+  usecase "终止交易" as UC10
+  usecase "强制下架" as UC14
+  usecase "处理举报" as UC13
+  usecase "审核商品" as UC12
+  usecase "查看平台统计" as UC15
+  usecase "查询操作日志" as UC16
+  usecase "超时取消预约" as UC17
+}
+
+guest --> UC01
+guest --> UC02
+
+buyer --> UC03
+buyer --> UC04
+buyer --> UC05
+buyer --> UC06
+buyer --> UC11
+
+seller --> UC11
+seller --> UC07
+seller --> UC08
+seller --> UC09
+seller --> UC10
+
+UC13 <-- admin
+UC12 <-- admin
+UC15 <-- admin
+UC16 <-- admin
+UC17 <-- timer
+
+UC14 .> UC13 : <<extend>>
+
+@enduml

@@ -1,0 +1,160 @@
+@startuml
+' 实验三：按最终实现修订后的类图（省略了 getter、界面层与部分辅助类）
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package "model 领域模型" {
+  class User <<record>> {
+    id: long
+    account: String
+    nickname: String
+    passwordHash: String
+    contact: String
+    role: Role
+    + isAdmin(): boolean
+  }
+  class Item <<record>> {
+    id: long
+    sellerId: long
+    title: String
+    category: Category
+    price: BigDecimal
+    quality: String
+    description: String
+    images: List<String>
+    status: ItemStatus
+    rejectReason: String
+    offReason: String
+    version: int
+  }
+  enum ItemStatus {
+    DRAFT
+    PENDING
+    PUBLISHED
+    RESERVED
+    CONFIRMED
+    COMPLETED
+    OFF_SHELF
+    + canTransitTo(target): boolean
+    + isEditableBySeller(): boolean
+  }
+  class Reservation <<record>> {
+    id: long
+    itemId: long
+    buyerId: long
+    sellerId: long
+    price: BigDecimal
+    status: ReservationStatus
+    cancelType: CancelType
+    reason: String
+    createTime / expireTime
+    confirmTime / finishTime
+    + isExpiredAt(now): boolean
+  }
+  enum ReservationStatus {
+    WAITING
+    CONFIRMED
+    COMPLETED
+    CANCELLED
+  }
+  class Report <<record>> {
+    id: long
+    itemId: long
+    reporterId: long
+    reason: String
+    status: ReportStatus
+    result: String
+  }
+  class OperationLog <<record>> {
+    id: long
+    operatorName: String
+    type: LogType
+    targetType / targetId
+    fromStatus / toStatus
+    reason: String
+    time: LocalDateTime
+  }
+}
+
+package "service 业务服务" {
+  class AuthService {
+    + register(account, nickname, password, contact): User
+    + login(account, password): Session
+    + authenticate(token): User
+    + logout(token)
+  }
+  class ItemService {
+    + saveDraft(actor, form, requestId): Item
+    + publish(actor, form, requestId): Item
+    + update(actor, itemId, form, version, submit): Item
+    + offShelf(actor, itemId, version): Item
+    + review(admin, itemId, pass, reason, version): Item
+    + search(query): PageResult<Item>
+  }
+  class ReservationService {
+    + reserve(buyer, itemId, version, requestId): Reservation
+    + confirm(seller, id): Reservation
+    + reject(seller, id, reason): Reservation
+    + cancel(buyer, id): Reservation
+    + terminate(seller, id, reason): Reservation
+    + complete(buyer, id): Reservation
+    + releaseExpired(): int
+    + counterpartContact(actor, id): String
+  }
+  class ReportService {
+    + submit(actor, itemId, reason, description): Report
+    + handle(admin, reportId, accept, result): Report
+  }
+  class StatsService {
+    + platformStats(admin, category, status, from, to): PlatformStats
+    + userStats(actor): UserStats
+  }
+  class LogService {
+    + record(actor, type, target, ...)
+    + query(admin, LogQuery): List<OperationLog>
+  }
+  class ExpiryScheduler {
+    + start()
+    + close()
+  }
+}
+
+package "repository 数据访问" {
+  class Database {
+    + inTransaction(work): T
+    + update / insert / query
+  }
+  class ItemRepository
+  class ReservationRepository
+  class ReportRepository
+  class LogRepository
+  class UserRepository
+  class RequestRepository
+}
+
+User "1" -- "*" Item : 发布 >
+User "1" -- "*" Reservation : 发起 >
+Item "1" -- "*" Reservation : 被预约 >
+User "1" -- "*" Report : 提交 >
+Report "*" -- "1" Item : 针对 >
+Item --> ItemStatus
+Reservation --> ReservationStatus
+
+ItemService ..> ItemRepository
+ItemService ..> RequestRepository : 防重
+ReservationService ..> ReservationRepository
+ReservationService ..> ItemRepository : 修改状态
+ReportService ..> ReportRepository
+ReportService ..> ReservationService : 终止关联预约
+StatsService ..> ReservationRepository
+AuthService ..> UserRepository
+LogService ..> LogRepository
+ItemService ..> LogService : 记录
+ReservationService ..> LogService : 记录
+ReportService ..> LogService : 记录
+ExpiryScheduler ..> ReservationService : 每分钟 releaseExpired()
+ItemRepository ..> Database
+ReservationRepository ..> Database
+
+@enduml

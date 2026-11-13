@@ -1,0 +1,59 @@
+@startuml
+' 实验三：按最终实现修订后的时序图（预约、确认与完成）
+actor 买家
+actor 卖家
+participant "ItemDetailDialog\n/ 个人中心页面" as UI
+participant "ReservationService" as RS
+participant "ItemRepository" as IR
+participant "ReservationRepository" as RR
+participant "LogService" as LS
+database "SQLite" as DB
+
+买家 -> UI : 点击“预约购买”
+UI -> RS : reserve(buyer, itemId, version, requestId)
+activate RS
+RS -> DB : 开启事务
+RS -> RS : 按 requestId 检查是否重复提交
+RS -> IR : findById(itemId)
+alt 商品已预约或已确认
+  RS --> UI : CONFLICT “该商品已被他人预约”
+else 版本号与页面不一致
+  RS --> UI : STALE “商品状态已更新，请刷新页面后重试”
+else 已发布且版本一致
+  RS -> IR : transit(PUBLISHED, RESERVED, version)
+  note right : UPDATE ... WHERE status = 'PUBLISHED'\nAND version = ?，并发时只有一个成功
+  RS -> RR : insertWaiting(价格快照, 48 小时期限)
+  note right : 唯一索引保证同一商品\n只有一条有效预约
+  RS -> LS : record(发起预约)
+  RS -> DB : 提交事务
+  RS --> UI : 预约成功
+end
+deactivate RS
+UI --> 买家 : 提示等待卖家确认
+
+卖家 -> UI : 点击“确认预约”
+UI -> RS : confirm(seller, reservationId)
+activate RS
+alt 已超过 48 小时
+  RS -> RR : markCancelled(TIMEOUT)
+  RS -> IR : transit(RESERVED, PUBLISHED)
+  RS --> UI : STALE “预约已超时，系统已自动取消”
+else 未超时
+  RS -> RR : markConfirmed()
+  RS -> IR : transit(RESERVED, CONFIRMED)
+  RS -> LS : record(确认预约)
+  RS --> UI : 确认成功
+end
+deactivate RS
+UI --> 卖家 : 显示买家联系方式
+
+买家 -> UI : 线下交易后点击“确认交易完成”
+UI -> RS : complete(buyer, reservationId)
+activate RS
+RS -> RR : markCompleted()
+RS -> IR : transit(CONFIRMED, COMPLETED)
+RS -> LS : record(确认完成)
+RS --> UI : 交易完成
+deactivate RS
+UI --> 买家 : 显示成交结果
+@enduml

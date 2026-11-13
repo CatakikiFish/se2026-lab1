@@ -1,0 +1,43 @@
+@startuml
+' 实验三：按最终实现修订后的组件图（桌面应用，Java 21 + Swing + SQLite）
+top to bottom direction
+
+node "用户电脑（JVM）" {
+  package "界面层 ui（Swing + FlatLaf）" as UI {
+    component "登录 / 注册" as LoginUI
+    component "逛市场 / 个人中心" as UserUI
+    component "管理后台" as AdminUI
+  }
+
+  package "业务层 service" as Biz {
+    component "AuthService\n用户认证" as Auth
+    component "ItemService\n商品管理与审核" as ItemSvc
+    component "ReservationService\n预约交易" as TradeSvc
+    component "ReportService\n举报与违规下架" as ReportSvc
+    component "StatsService\n统计" as StatsSvc
+    component "ExpiryScheduler\n超时释放任务" as Timer
+    component "LogService\n操作日志" as LogSvc
+  }
+
+  package "数据访问层 repository" as Repo {
+    component "各实体 Repository" as Repos
+    component "Database\n事务管理" as Db
+  }
+}
+
+database "SQLite 数据库文件\ndata/campus-market.db" as File
+
+UI -down-> Biz : 调用业务服务\n（每次操作先校验会话）
+ReportSvc -left-> TradeSvc : 终止关联预约
+Timer -up-> TradeSvc : releaseExpired()
+TradeSvc -down-> LogSvc : 记录
+ItemSvc -down-> LogSvc : 记录
+ReportSvc -down-> LogSvc : 记录
+Biz -down-> Repos
+Repos -down-> Db
+Db -down-> File : JDBC（sqlite-jdbc）
+
+LoginUI -[hidden]right- UserUI
+UserUI -[hidden]right- AdminUI
+
+@enduml
