@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Guards.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.service</a> &gt; <span class="el_source">Guards.java</span></div><h1>Guards.java</h1><pre class="source lang-java linenums">package com.campusmarket.service;
+
+import com.campusmarket.exception.BusinessException;
+import com.campusmarket.exception.ErrorCode;
+import com.campusmarket.model.Item;
+import com.campusmarket.model.User;
+
+/**
+ * 权限与参数校验的公共方法，集中维护各种拦截提示语。
+ */
+final class Guards {
+
+  private Guards() {
+  }
+
+  /** 必须已登录。 */
+  static User requireLogin(User actor) {
+<span class="nc bnc" id="L18" title="All 2 branches missed.">    if (actor == null) {</span>
+<span class="nc" id="L19">      throw new BusinessException(ErrorCode.UNAUTHORIZED, &quot;登录已失效，请重新登录&quot;);</span>
+    }
+<span class="nc" id="L21">    return actor;</span>
+  }
+
+  /** 必须是管理员。 */
+  static User requireAdmin(User actor) {
+<span class="nc" id="L26">    requireLogin(actor);</span>
+<span class="nc bnc" id="L27" title="All 2 branches missed.">    if (!actor.isAdmin()) {</span>
+<span class="nc" id="L28">      throw BusinessException.forbidden(&quot;该操作需要管理员权限，普通用户无权访问&quot;);</span>
+    }
+<span class="nc" id="L30">    return actor;</span>
+  }
+
+  /** 必须是普通用户（管理员不参与买卖）。 */
+  static User requireTrader(User actor) {
+<span class="nc" id="L35">    requireLogin(actor);</span>
+<span class="nc bnc" id="L36" title="All 2 branches missed.">    if (actor.isAdmin()) {</span>
+<span class="nc" id="L37">      throw BusinessException.forbidden(&quot;管理员账号不能参与商品买卖&quot;);</span>
+    }
+<span class="nc" id="L39">    return actor;</span>
+  }
+
+  /** 必须是商品的发布者。 */
+  static void requireOwner(User actor, Item item) {
+<span class="nc bnc" id="L44" title="All 2 branches missed.">    if (item.sellerId() != actor.id()) {</span>
+<span class="nc" id="L45">      throw BusinessException.forbidden(&quot;只能操作本人发布的商品&quot;);</span>
+    }
+<span class="nc" id="L47">  }</span>
+
+  /** 文本不能为空，返回去掉首尾空白后的内容。 */
+  static String requireText(String text, String message) {
+<span class="nc bnc" id="L51" title="All 4 branches missed.">    if (text == null || text.isBlank()) {</span>
+<span class="nc" id="L52">      throw BusinessException.validation(message);</span>
+    }
+<span class="nc" id="L54">    return text.trim();</span>
+  }
+
+  /** 文本长度不能超过上限。 */
+  static String limit(String text, int max, String field) {
+<span class="nc bnc" id="L59" title="All 2 branches missed.">    String value = text == null ? &quot;&quot; : text.trim();</span>
+<span class="nc bnc" id="L60" title="All 2 branches missed.">    if (value.length() &gt; max) {</span>
+<span class="nc" id="L61">      throw BusinessException.validation(field + &quot;不能超过 &quot; + max + &quot; 个字&quot;);</span>
+    }
+<span class="nc" id="L63">    return value;</span>
+  }
+
+  /** 统一的“页面已过期”异常。 */
+  static BusinessException staleItem() {
+<span class="nc" id="L68">    return BusinessException.stale(&quot;商品状态已更新，请刷新页面后重试&quot;);</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

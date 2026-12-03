@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SideNavPage.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui</a> &gt; <span class="el_source">SideNavPage.java</span></div><h1>SideNavPage.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui;
+
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.ButtonGroup;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JToggleButton;
+import javax.swing.SwingConstants;
+
+/**
+ * 左侧分组菜单 + 右侧内容区的页面框架，用于“个人中心”和“管理后台”。
+ */
+public class SideNavPage extends JPanel implements Refreshable {
+
+  private static final long serialVersionUID = 1L;
+
+<span class="nc" id="L29">  private final CardLayout cards = new CardLayout();</span>
+<span class="nc" id="L30">  private final JPanel content = new JPanel(cards);</span>
+<span class="nc" id="L31">  private final JPanel menu = new JPanel();</span>
+<span class="nc" id="L32">  private final ButtonGroup group = new ButtonGroup();</span>
+<span class="nc" id="L33">  private final Map&lt;String, JComponent&gt; pages = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L34">  private final Map&lt;String, JToggleButton&gt; buttons = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L35">  private final List&lt;String&gt; order = new ArrayList&lt;&gt;();</span>
+  private String current;
+
+  /** 创建空页面，之后用 {@link #addGroup(String)} 和 {@link #addPage} 添加菜单。 */
+  public SideNavPage() {
+<span class="nc" id="L40">    super(new BorderLayout(16, 0));</span>
+<span class="nc" id="L41">    setOpaque(false);</span>
+<span class="nc" id="L42">    setBorder(BorderFactory.createEmptyBorder(16, 24, 16, 24));</span>
+<span class="nc" id="L43">    menu.setLayout(new BoxLayout(menu, BoxLayout.Y_AXIS));</span>
+<span class="nc" id="L44">    menu.setBackground(Theme.CARD);</span>
+<span class="nc" id="L45">    menu.setBorder(Theme.cardBorder(12));</span>
+<span class="nc" id="L46">    JPanel menuHolder = new JPanel(new BorderLayout());</span>
+<span class="nc" id="L47">    menuHolder.setOpaque(false);</span>
+<span class="nc" id="L48">    menuHolder.add(menu, BorderLayout.NORTH);</span>
+<span class="nc" id="L49">    menuHolder.setPreferredSize(new Dimension(190, 10));</span>
+<span class="nc" id="L50">    content.setOpaque(false);</span>
+<span class="nc" id="L51">    add(menuHolder, BorderLayout.WEST);</span>
+<span class="nc" id="L52">    add(content, BorderLayout.CENTER);</span>
+<span class="nc" id="L53">  }</span>
+
+  /** 添加菜单分组标题。 */
+  public void addGroup(String title) {
+<span class="nc" id="L57">    JLabel label = Theme.muted(title);</span>
+<span class="nc" id="L58">    label.setFont(Theme.font(Font.PLAIN, 12f));</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">    label.setBorder(BorderFactory.createEmptyBorder(menu.getComponentCount() == 0 ? 0 : 12, 8,</span>
+        4, 0));
+<span class="nc" id="L61">    label.setAlignmentX(Component.LEFT_ALIGNMENT);</span>
+<span class="nc" id="L62">    menu.add(label);</span>
+<span class="nc" id="L63">  }</span>
+
+  /** 添加一个菜单项及其页面。 */
+  public void addPage(String name, JComponent page) {
+<span class="nc" id="L67">    JToggleButton button = new JToggleButton(name);</span>
+<span class="nc" id="L68">    button.setHorizontalAlignment(SwingConstants.LEFT);</span>
+<span class="nc" id="L69">    button.setAlignmentX(Component.LEFT_ALIGNMENT);</span>
+<span class="nc" id="L70">    button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 38));</span>
+<span class="nc" id="L71">    button.putClientProperty(&quot;FlatLaf.style&quot;, &quot;arc: 6; borderWidth: 0; focusWidth: 0;&quot;</span>
+        + &quot; selectedBackground: #ECF5FF; selectedForeground: #409EFF; background: #FFFFFF&quot;);
+<span class="nc" id="L73">    button.addActionListener(e -&gt; show(name));</span>
+<span class="nc" id="L74">    group.add(button);</span>
+<span class="nc" id="L75">    menu.add(button);</span>
+<span class="nc" id="L76">    menu.add(Box.createVerticalStrut(2));</span>
+<span class="nc" id="L77">    content.add(page, name);</span>
+<span class="nc" id="L78">    pages.put(name, page);</span>
+<span class="nc" id="L79">    buttons.put(name, button);</span>
+<span class="nc" id="L80">    order.add(name);</span>
+<span class="nc bnc" id="L81" title="All 2 branches missed.">    if (current == null) {</span>
+<span class="nc" id="L82">      current = name;</span>
+<span class="nc" id="L83">      button.setSelected(true);</span>
+    }
+<span class="nc" id="L85">  }</span>
+
+  /** 切换到指定菜单项。 */
+  public void show(String name) {
+<span class="nc bnc" id="L89" title="All 2 branches missed.">    if (!pages.containsKey(name)) {</span>
+<span class="nc" id="L90">      return;</span>
+    }
+<span class="nc" id="L92">    current = name;</span>
+<span class="nc" id="L93">    buttons.get(name).setSelected(true);</span>
+<span class="nc" id="L94">    cards.show(content, name);</span>
+<span class="nc" id="L95">    refresh();</span>
+<span class="nc" id="L96">  }</span>
+
+  /** 菜单项名称，按添加顺序。 */
+  public List&lt;String&gt; pageNames() {
+<span class="nc" id="L100">    return List.copyOf(order);</span>
+  }
+
+  @Override
+  public void refresh() {
+<span class="nc bnc" id="L105" title="All 4 branches missed.">    if (current != null &amp;&amp; pages.get(current) instanceof Refreshable page) {</span>
+<span class="nc" id="L106">      page.refresh();</span>
+    }
+<span class="nc" id="L108">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

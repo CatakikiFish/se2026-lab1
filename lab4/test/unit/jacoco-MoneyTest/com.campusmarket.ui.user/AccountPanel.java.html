@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AccountPanel.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui.user</a> &gt; <span class="el_source">AccountPanel.java</span></div><h1>AccountPanel.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui.user;
+
+import com.campusmarket.model.User;
+import com.campusmarket.ui.Dialogs;
+import com.campusmarket.ui.Refreshable;
+import com.campusmarket.ui.Theme;
+import com.campusmarket.ui.UiContext;
+import com.campusmarket.util.Times;
+import java.awt.BorderLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+/**
+ * 账号与联系方式：查看账号信息，修改预留联系方式。
+ */
+public class AccountPanel extends JPanel implements Refreshable {
+
+  /** 菜单名称。 */
+  public static final String NAME = &quot;账号与联系方式&quot;;
+
+  private static final long serialVersionUID = 1L;
+
+  private final transient UiContext ui;
+<span class="nc" id="L30">  private final JLabel account = new JLabel();</span>
+<span class="nc" id="L31">  private final JLabel nickname = new JLabel();</span>
+<span class="nc" id="L32">  private final JLabel role = new JLabel();</span>
+<span class="nc" id="L33">  private final JLabel created = new JLabel();</span>
+<span class="nc" id="L34">  private final JTextField contact = new JTextField();</span>
+
+  /** 创建页面。 */
+  public AccountPanel(UiContext ui) {
+<span class="nc" id="L38">    super(new BorderLayout(0, 16));</span>
+<span class="nc" id="L39">    this.ui = ui;</span>
+<span class="nc" id="L40">    setBackground(Theme.CARD);</span>
+<span class="nc" id="L41">    setBorder(Theme.cardBorder(20));</span>
+<span class="nc" id="L42">    add(Theme.title(NAME), BorderLayout.NORTH);</span>
+
+<span class="nc" id="L44">    JPanel form = new JPanel(new GridBagLayout());</span>
+<span class="nc" id="L45">    form.setOpaque(false);</span>
+<span class="nc" id="L46">    addRow(form, 0, &quot;账号&quot;, account);</span>
+<span class="nc" id="L47">    addRow(form, 1, &quot;昵称&quot;, nickname);</span>
+<span class="nc" id="L48">    addRow(form, 2, &quot;角色&quot;, role);</span>
+<span class="nc" id="L49">    addRow(form, 3, &quot;注册时间&quot;, created);</span>
+<span class="nc" id="L50">    addRow(form, 4, &quot;联系方式&quot;, Theme.width(contact, 300));</span>
+<span class="nc" id="L51">    JButton save = Theme.primaryButton(&quot;保存联系方式&quot;);</span>
+<span class="nc" id="L52">    save.addActionListener(e -&gt; Dialogs.attempt(this, () -&gt; {</span>
+<span class="nc" id="L53">      ui.app().auth().updateContact(ui.user(), contact.getText());</span>
+<span class="nc" id="L54">      Dialogs.info(this, &quot;联系方式已更新。&quot;);</span>
+<span class="nc" id="L55">    }));</span>
+<span class="nc" id="L56">    addRow(form, 5, &quot;&quot;, save);</span>
+<span class="nc" id="L57">    addRow(form, 6, &quot;&quot;, Theme.muted(&quot;联系方式只会在卖家确认预约后，展示给本次交易的对方。&quot;));</span>
+<span class="nc" id="L58">    JPanel holder = new JPanel(new BorderLayout());</span>
+<span class="nc" id="L59">    holder.setOpaque(false);</span>
+<span class="nc" id="L60">    holder.add(form, BorderLayout.NORTH);</span>
+<span class="nc" id="L61">    add(holder, BorderLayout.CENTER);</span>
+<span class="nc" id="L62">  }</span>
+
+  private static void addRow(JPanel form, int row, String label, JComponent value) {
+<span class="nc" id="L65">    GridBagConstraints c = new GridBagConstraints();</span>
+<span class="nc" id="L66">    c.gridy = row;</span>
+<span class="nc" id="L67">    c.anchor = GridBagConstraints.EAST;</span>
+<span class="nc" id="L68">    c.insets = new Insets(8, 0, 8, 16);</span>
+<span class="nc" id="L69">    form.add(Theme.muted(label), c);</span>
+<span class="nc" id="L70">    c.gridx = 1;</span>
+<span class="nc" id="L71">    c.anchor = GridBagConstraints.WEST;</span>
+<span class="nc" id="L72">    c.insets = new Insets(8, 0, 8, 0);</span>
+<span class="nc" id="L73">    form.add(value, c);</span>
+<span class="nc" id="L74">  }</span>
+
+  @Override
+  public void refresh() {
+<span class="nc" id="L78">    Dialogs.attempt(this, () -&gt; {</span>
+<span class="nc" id="L79">      User user = ui.user();</span>
+<span class="nc" id="L80">      account.setText(user.account());</span>
+<span class="nc" id="L81">      nickname.setText(user.nickname());</span>
+<span class="nc" id="L82">      role.setText(user.role().label() + &quot;（买家 / 卖家）&quot;);</span>
+<span class="nc" id="L83">      created.setText(Times.fullText(user.createdAt()));</span>
+<span class="nc" id="L84">      contact.setText(user.contact());</span>
+<span class="nc" id="L85">    });</span>
+<span class="nc" id="L86">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

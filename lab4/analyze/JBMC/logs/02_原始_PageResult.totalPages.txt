@@ -1,0 +1,46 @@
+$ jbmc com.campusmarket.model.PageResult --classpath E:/SELab/_build/lab4/original/target/classes --function com.campusmarket.model.PageResult.totalPages --disable-uncaught-exception-check --unwind 5
+JBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 windows
+Parsing ...
+Trying to load Java main class: com.campusmarket.model.PageResult
+Found Java main class: com.campusmarket.model.PageResult
+Converting
+stub class symbol java::java.lang.Object already exists
+Java: added 0 String or Class constant symbols
+Generating GOTO Program
+Running GOTO functions transformation passes
+Running with 16 object bits, 48 offset bits (default)
+Starting Bounded Model Checking
+Runtime Symex: 0.0030491s
+size of program expression: 77 steps
+simple slicing removed 16 assignments
+Generated 4 VCC(s), 1 remaining after simplification
+Runtime Postprocess Equation: 1.81e-05s
+Passing problem to string refinement loop with MiniSAT 2.2.1 without simplifier
+converting SSA
+Runtime Convert SSA: 0.0001972s
+Running string refinement loop with MiniSAT 2.2.1 without simplifier
+838 variables, 359 clauses
+SAT checker: instance is SATISFIABLE
+BV-Refinement: got SAT, and it simulates => SAT
+Total iterations: 1
+Runtime Solver: 0.0006406s
+Runtime decision procedure: 0.0009039s
+
+** Results:
+[array-create-negative-size.1] Array size should be >= 0: SUCCESS
+[array-create-negative-size.2] Array size should be >= 0: SUCCESS
+[array-create-negative-size.3] Array size should be >= 0: SUCCESS
+[array-create-negative-size.4] Array size should be >= 0: SUCCESS
+[array-create-negative-size.5] Array size should be >= 0: SUCCESS
+[array-create-negative-size.6] Array size should be >= 0: SUCCESS
+[array-create-negative-size.7] Array size should be >= 0: SUCCESS
+[array-create-negative-size.8] Array size should be >= 0: SUCCESS
+[array-create-negative-size.9] Array size should be >= 0: SUCCESS
+com/campusmarket/model/PageResult.java function java::com.campusmarket.model.PageResult.totalPages:()I
+[java::com.campusmarket.model.PageResult.totalPages:()I.integer-divide-by-zero.1] line 23 Denominator should be nonzero: FAILURE
+[java::com.campusmarket.model.PageResult.totalPages:()I.null-pointer-exception.1] line 23 Null pointer check: SUCCESS
+[java::com.campusmarket.model.PageResult.totalPages:()I.null-pointer-exception.2] line 23 Null pointer check: SUCCESS
+[java::com.campusmarket.model.PageResult.totalPages:()I.null-pointer-exception.3] line 23 Null pointer check: SUCCESS
+
+** 1 of 13 failed (2 iterations)
+VERIFICATION FAILED

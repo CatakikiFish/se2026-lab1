@@ -1,0 +1,29 @@
+{
+    "1": {
+        "CWE": "CWE-835",
+        "name": "unwinding assertion loop 0",
+        "File": "src/main/java/com/campusmarket/ui/admin/BarChart.java",
+        "Line": "120",
+        "At": "while (step < value) {\nstep *= 2;",
+        "来源": "原项目代码",
+        "说明": "jbmc --function BarChart.niceCeiling --unwind 64 --unwinding-assertions 失败，反例 value = 4611686018427387905（2^62 + 1）：step 乘 2 溢出为 Long.MIN_VALUE 后变成 0，循环不再结束。实际商品数达不到这个量级，风险低。已修复，修复后同样的检查通过。"
+    },
+    "2": {
+        "CWE": "CWE-476",
+        "name": "null-pointer-exception (LogService.record)",
+        "File": "src/main/java/com/campusmarket/service/LogService.java",
+        "Line": "47",
+        "At": "String operatorName = actor.nickname() + \"（\" + actor.account() + \"）\";",
+        "来源": "植入缺陷 P1",
+        "说明": "jbmc --function LogService.record：第 47 行 Null pointer check FAILURE，actor 为 null 时解引用。原始版本同一检查通过。"
+    },
+    "3": {
+        "CWE": "CWE-369",
+        "name": "integer-divide-by-zero (PageResult.totalPages)",
+        "File": "src/main/java/com/campusmarket/model/ItemQuery.java",
+        "Line": "32",
+        "At": "size = size < 0 ? DEFAULT_SIZE : size;",
+        "来源": "植入缺陷 P3",
+        "说明": "用验证入口 PagingHarness.check 模拟分页：植入版本中 size 为 0 时不会被替换，PageResult.java 第 23 行 Denominator should be nonzero FAILURE。原始版本同一检查通过。"
+    }
+}

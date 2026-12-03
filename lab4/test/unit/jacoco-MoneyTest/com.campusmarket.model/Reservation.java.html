@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Reservation.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.model</a> &gt; <span class="el_source">Reservation.java</span></div><h1>Reservation.java</h1><pre class="source lang-java linenums">package com.campusmarket.model;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+/**
+ * 预约记录，price 为预约发起时锁定的价格快照。
+ *
+ * @param id 预约编号
+ * @param itemId 商品编号
+ * @param itemTitle 商品标题（查询时联表得到）
+ * @param buyerId 买家编号
+ * @param buyerName 买家昵称
+ * @param sellerId 卖家编号
+ * @param sellerName 卖家昵称
+ * @param price 锁定价格
+ * @param status 预约状态
+ * @param cancelType 取消类型，仅已取消的预约有值
+ * @param reason 取消、拒绝或终止原因
+ * @param createTime 发起时间
+ * @param expireTime 卖家确认截止时间
+ * @param confirmTime 卖家确认时间
+ * @param finishTime 完成或取消时间
+ */
+<span class="nc" id="L25">public record Reservation(long id, long itemId, String itemTitle, long buyerId, String buyerName,</span>
+    long sellerId, String sellerName, BigDecimal price, ReservationStatus status,
+    CancelType cancelType, String reason, LocalDateTime createTime, LocalDateTime expireTime,
+    LocalDateTime confirmTime, LocalDateTime finishTime) {
+
+  /** 生成界面上显示的预约单号，例如 R20261110-0012。 */
+  public String number() {
+<span class="nc" id="L32">    return String.format(&quot;R%04d%02d%02d-%04d&quot;, createTime.getYear(),</span>
+<span class="nc" id="L33">        createTime.getMonthValue(), createTime.getDayOfMonth(), id);</span>
+  }
+
+  /** 截至给定时间是否已经超过卖家确认期限。 */
+  public boolean isExpiredAt(LocalDateTime now) {
+<span class="nc bnc" id="L38" title="All 4 branches missed.">    return status == ReservationStatus.WAITING &amp;&amp; !now.isBefore(expireTime);</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

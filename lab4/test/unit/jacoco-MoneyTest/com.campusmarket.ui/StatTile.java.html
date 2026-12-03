@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StatTile.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui</a> &gt; <span class="el_source">StatTile.java</span></div><h1>StatTile.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Font;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+/**
+ * 统计数字卡片：上面是名称，下面是数值。
+ */
+public class StatTile extends JPanel {
+
+  private static final long serialVersionUID = 1L;
+
+<span class="nc" id="L16">  private final JLabel value = new JLabel(&quot;0&quot;);</span>
+
+  /**
+   * 创建统计卡片。
+   *
+   * @param label 指标名称
+   * @param color 数值颜色
+   */
+  public StatTile(String label, Color color) {
+<span class="nc" id="L25">    super(new BorderLayout(0, 6));</span>
+<span class="nc" id="L26">    setBackground(Theme.CARD);</span>
+<span class="nc" id="L27">    setBorder(Theme.cardBorder(16));</span>
+<span class="nc" id="L28">    add(Theme.muted(label), BorderLayout.NORTH);</span>
+<span class="nc" id="L29">    value.setFont(Theme.font(Font.BOLD, 24f));</span>
+<span class="nc" id="L30">    value.setForeground(color);</span>
+<span class="nc" id="L31">    add(value, BorderLayout.CENTER);</span>
+<span class="nc" id="L32">  }</span>
+
+  /** 设置显示的数值。 */
+  public void setValue(String text) {
+<span class="nc" id="L36">    value.setText(text);</span>
+<span class="nc" id="L37">  }</span>
+
+  /** 当前显示的数值。 */
+  public String value() {
+<span class="nc" id="L41">    return value.getText();</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

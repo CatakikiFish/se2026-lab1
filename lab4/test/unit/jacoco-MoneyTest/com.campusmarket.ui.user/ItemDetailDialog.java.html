@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ItemDetailDialog.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui.user</a> &gt; <span class="el_source">ItemDetailDialog.java</span></div><h1>ItemDetailDialog.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui.user;
+
+import com.campusmarket.model.Item;
+import com.campusmarket.model.ItemStatus;
+import com.campusmarket.model.Reservation;
+import com.campusmarket.model.User;
+import com.campusmarket.service.ReservationService;
+import com.campusmarket.ui.Dialogs;
+import com.campusmarket.ui.ItemImage;
+import com.campusmarket.ui.Theme;
+import com.campusmarket.ui.UiContext;
+import com.campusmarket.util.Times;
+import java.awt.BorderLayout;
+import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.util.UUID;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+
+/**
+ * 商品详情（界面 04）：查看商品信息、预约购买、举报。
+ */
+public class ItemDetailDialog extends JDialog {
+
+  private static final long serialVersionUID = 1L;
+
+  private final transient UiContext ui;
+  private final transient Item item;
+  /** 同一个详情窗口内重复点击“预约”使用同一个请求编号，服务端据此防重。 */
+<span class="nc" id="L37">  private final String reserveRequestId = UUID.randomUUID().toString();</span>
+
+  /** 创建商品详情对话框。 */
+  public ItemDetailDialog(UiContext ui, Item item) {
+<span class="nc" id="L41">    super(ui.window(), &quot;商品详情&quot;, ModalityType.APPLICATION_MODAL);</span>
+<span class="nc" id="L42">    this.ui = ui;</span>
+<span class="nc" id="L43">    this.item = item;</span>
+<span class="nc" id="L44">    setContentPane(buildContent());</span>
+<span class="nc" id="L45">    setSize(860, 520);</span>
+<span class="nc" id="L46">    setLocationRelativeTo(ui.window());</span>
+<span class="nc" id="L47">  }</span>
+
+  private JPanel buildContent() {
+<span class="nc" id="L50">    JPanel root = new JPanel(new BorderLayout(24, 0));</span>
+<span class="nc" id="L51">    root.setBorder(BorderFactory.createEmptyBorder(24, 24, 20, 24));</span>
+<span class="nc" id="L52">    root.setBackground(Theme.CARD);</span>
+<span class="nc" id="L53">    root.add(new ItemImage(item.images(), 360, 360), BorderLayout.WEST);</span>
+
+<span class="nc" id="L55">    JPanel info = new JPanel(new GridBagLayout());</span>
+<span class="nc" id="L56">    info.setOpaque(false);</span>
+<span class="nc" id="L57">    GridBagConstraints c = new GridBagConstraints();</span>
+<span class="nc" id="L58">    c.gridx = 0;</span>
+<span class="nc" id="L59">    c.gridwidth = 2;</span>
+<span class="nc" id="L60">    c.anchor = GridBagConstraints.WEST;</span>
+<span class="nc" id="L61">    c.fill = GridBagConstraints.HORIZONTAL;</span>
+<span class="nc" id="L62">    c.weightx = 1;</span>
+<span class="nc" id="L63">    JLabel title = new JLabel(&quot;&lt;html&gt;&quot; + item.title() + &quot;&lt;/html&gt;&quot;);</span>
+<span class="nc" id="L64">    title.setFont(Theme.font(Font.BOLD, 20f));</span>
+<span class="nc" id="L65">    info.add(title, c);</span>
+<span class="nc" id="L66">    c.insets = new Insets(8, 0, 0, 0);</span>
+<span class="nc" id="L67">    info.add(Theme.row(8, Theme.tag(item.status().label(), Theme.colorOf(item.status())),</span>
+<span class="nc" id="L68">        Theme.muted(&quot;商品编号 &quot; + item.id())), c);</span>
+<span class="nc" id="L69">    c.insets = new Insets(12, 0, 4, 0);</span>
+<span class="nc" id="L70">    info.add(Theme.price(item.price(), 28f), c);</span>
+
+<span class="nc" id="L72">    c.gridwidth = 1;</span>
+<span class="nc" id="L73">    int row = 3;</span>
+<span class="nc" id="L74">    row = addField(info, row, &quot;分类&quot;, item.category().label());</span>
+<span class="nc" id="L75">    row = addField(info, row, &quot;成色&quot;, blankToDash(item.quality()));</span>
+<span class="nc" id="L76">    row = addField(info, row, &quot;卖家&quot;, item.sellerName());</span>
+<span class="nc" id="L77">    row = addField(info, row, &quot;发布时间&quot;, Times.fullText(item.updatedAt()));</span>
+
+<span class="nc" id="L79">    JTextArea description = new JTextArea(blankToDash(item.description()));</span>
+<span class="nc" id="L80">    description.setEditable(false);</span>
+<span class="nc" id="L81">    description.setLineWrap(true);</span>
+<span class="nc" id="L82">    description.setWrapStyleWord(true);</span>
+<span class="nc" id="L83">    description.setBackground(Theme.BACKGROUND);</span>
+<span class="nc" id="L84">    description.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));</span>
+<span class="nc" id="L85">    c.gridx = 0;</span>
+<span class="nc" id="L86">    c.gridy = row++;</span>
+<span class="nc" id="L87">    c.gridwidth = 2;</span>
+<span class="nc" id="L88">    c.weighty = 1;</span>
+<span class="nc" id="L89">    c.fill = GridBagConstraints.BOTH;</span>
+<span class="nc" id="L90">    c.insets = new Insets(10, 0, 10, 0);</span>
+<span class="nc" id="L91">    JScrollPane scroll = new JScrollPane(description);</span>
+<span class="nc" id="L92">    scroll.setBorder(null);</span>
+<span class="nc" id="L93">    info.add(scroll, c);</span>
+
+<span class="nc" id="L95">    c.gridy = row;</span>
+<span class="nc" id="L96">    c.weighty = 0;</span>
+<span class="nc" id="L97">    c.insets = new Insets(0, 0, 0, 0);</span>
+<span class="nc" id="L98">    info.add(Theme.muted(&quot;&lt;html&gt;预约后卖家需在 &quot; + ReservationService.CONFIRM_WINDOW.toHours()</span>
+        + &quot; 小时内确认；&lt;br&gt;确认后双方可查看对方联系方式，线下当面验货交易。&lt;/html&gt;&quot;), c);
+<span class="nc" id="L100">    root.add(info, BorderLayout.CENTER);</span>
+<span class="nc" id="L101">    root.add(buildButtons(), BorderLayout.SOUTH);</span>
+<span class="nc" id="L102">    return root;</span>
+  }
+
+  private JPanel buildButtons() {
+<span class="nc" id="L106">    JPanel buttons = new JPanel(new BorderLayout());</span>
+<span class="nc" id="L107">    buttons.setOpaque(false);</span>
+<span class="nc" id="L108">    buttons.setBorder(BorderFactory.createEmptyBorder(16, 0, 0, 0));</span>
+<span class="nc" id="L109">    User me = ui.user();</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">    boolean mine = item.sellerId() == me.id();</span>
+<span class="nc" id="L111">    JButton report = Theme.dangerButton(&quot;举报商品&quot;);</span>
+<span class="nc bnc" id="L112" title="All 4 branches missed.">    report.setEnabled(!mine &amp;&amp; ItemStatusHelper.isReportable(item.status()));</span>
+<span class="nc" id="L113">    report.addActionListener(e -&gt; {</span>
+<span class="nc bnc" id="L114" title="All 2 branches missed.">      if (new ReportDialog(ui, item).showDialog()) {</span>
+<span class="nc" id="L115">        dispose();</span>
+      }
+<span class="nc" id="L117">    });</span>
+<span class="nc" id="L118">    JButton close = Theme.plainButton(&quot;关闭&quot;);</span>
+<span class="nc" id="L119">    close.addActionListener(e -&gt; dispose());</span>
+<span class="nc" id="L120">    JButton reserve = Theme.primaryButton(&quot;预约购买&quot;);</span>
+<span class="nc bnc" id="L121" title="All 4 branches missed.">    reserve.setEnabled(!mine &amp;&amp; item.status() == ItemStatus.PUBLISHED);</span>
+<span class="nc" id="L122">    reserve.addActionListener(e -&gt; reserve());</span>
+<span class="nc" id="L123">    buttons.add(report, BorderLayout.WEST);</span>
+<span class="nc" id="L124">    JPanel right = Theme.row(8);</span>
+<span class="nc bnc" id="L125" title="All 2 branches missed.">    if (mine) {</span>
+<span class="nc" id="L126">      right.add(Theme.muted(&quot;这是你发布的商品&quot;));</span>
+    }
+<span class="nc" id="L128">    right.add(close);</span>
+<span class="nc" id="L129">    right.add(reserve);</span>
+<span class="nc" id="L130">    buttons.add(right, BorderLayout.EAST);</span>
+<span class="nc" id="L131">    return buttons;</span>
+  }
+
+  private void reserve() {
+<span class="nc bnc" id="L135" title="All 2 branches missed.">    if (!Dialogs.confirm(this, &quot;确定以 &quot; + item.price().toPlainString() + &quot; 元预约“&quot;</span>
+<span class="nc" id="L136">        + item.title() + &quot;”吗？\n预约成功后价格将被锁定。&quot;)) {</span>
+<span class="nc" id="L137">      return;</span>
+    }
+<span class="nc" id="L139">    Dialogs.attempt(this, () -&gt; {</span>
+<span class="nc" id="L140">      Reservation r = ui.app().reservations().reserve(ui.user(), item.id(), item.version(),</span>
+          reserveRequestId);
+<span class="nc" id="L142">      Dialogs.info(this, &quot;预约成功！预约单号 &quot; + r.number() + &quot;。\n请等待卖家在 &quot;</span>
+<span class="nc" id="L143">          + ReservationService.CONFIRM_WINDOW.toHours() + &quot; 小时内确认，可在个人中心的“我的预约”查看进度。&quot;);</span>
+<span class="nc" id="L144">      dispose();</span>
+<span class="nc" id="L145">    });</span>
+<span class="nc" id="L146">  }</span>
+
+  private static int addField(JPanel panel, int row, String label, String value) {
+<span class="nc" id="L149">    GridBagConstraints c = new GridBagConstraints();</span>
+<span class="nc" id="L150">    c.gridy = row;</span>
+<span class="nc" id="L151">    c.anchor = GridBagConstraints.WEST;</span>
+<span class="nc" id="L152">    c.insets = new Insets(4, 0, 4, 16);</span>
+<span class="nc" id="L153">    panel.add(Theme.muted(label), c);</span>
+<span class="nc" id="L154">    c.gridx = 1;</span>
+<span class="nc" id="L155">    c.weightx = 1;</span>
+<span class="nc" id="L156">    c.insets = new Insets(4, 0, 4, 0);</span>
+<span class="nc" id="L157">    panel.add(new JLabel(value), c);</span>
+<span class="nc" id="L158">    return row + 1;</span>
+  }
+
+  private static String blankToDash(String text) {
+<span class="nc bnc" id="L162" title="All 4 branches missed.">    return text == null || text.isBlank() ? &quot;—&quot; : text;</span>
+  }
+
+  /** 商品状态相关的界面判断。 */
+  static final class ItemStatusHelper {
+
+    private ItemStatusHelper() {
+    }
+
+    /** 已发布、交易中的商品可以被举报。 */
+    static boolean isReportable(ItemStatus status) {
+<span class="nc bnc" id="L173" title="All 6 branches missed.">      return status == ItemStatus.PUBLISHED || status == ItemStatus.RESERVED</span>
+          || status == ItemStatus.CONFIRMED;
+    }
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

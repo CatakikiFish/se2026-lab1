@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ErrorCode.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.exception</a> &gt; <span class="el_source">ErrorCode.java</span></div><h1>ErrorCode.java</h1><pre class="source lang-java linenums">package com.campusmarket.exception;
+
+/**
+ * 业务错误类型，对应需求中 400/401/403/404/409 等不同的拦截场景。
+ */
+<span class="fc" id="L6">public enum ErrorCode {</span>
+<span class="fc" id="L7">  VALIDATION(&quot;输入不合法&quot;),</span>
+<span class="fc" id="L8">  UNAUTHORIZED(&quot;未登录&quot;),</span>
+<span class="fc" id="L9">  FORBIDDEN(&quot;无权操作&quot;),</span>
+<span class="fc" id="L10">  NOT_FOUND(&quot;数据不存在&quot;),</span>
+<span class="fc" id="L11">  CONFLICT(&quot;操作冲突&quot;),</span>
+<span class="fc" id="L12">  STALE_STATE(&quot;状态已过期&quot;);</span>
+
+  private final String title;
+
+<span class="fc" id="L16">  ErrorCode(String title) {</span>
+<span class="fc" id="L17">    this.title = title;</span>
+<span class="fc" id="L18">  }</span>
+
+  /** 返回用于提示框标题的中文名称。 */
+  public String title() {
+<span class="nc" id="L22">    return title;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

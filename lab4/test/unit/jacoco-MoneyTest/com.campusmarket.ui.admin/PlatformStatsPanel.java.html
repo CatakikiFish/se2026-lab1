@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PlatformStatsPanel.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui.admin</a> &gt; <span class="el_source">PlatformStatsPanel.java</span></div><h1>PlatformStatsPanel.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui.admin;
+
+import com.campusmarket.exception.BusinessException;
+import com.campusmarket.model.Category;
+import com.campusmarket.model.ItemStatus;
+import com.campusmarket.model.PlatformStats;
+import com.campusmarket.ui.BeanTableModel;
+import com.campusmarket.ui.BeanTableModel.Column;
+import com.campusmarket.ui.Dialogs;
+import com.campusmarket.ui.Refreshable;
+import com.campusmarket.ui.StatTile;
+import com.campusmarket.ui.Tables;
+import com.campusmarket.ui.Theme;
+import com.campusmarket.ui.UiContext;
+import com.campusmarket.util.Money;
+import com.campusmarket.util.Times;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import java.time.LocalDate;
+import java.util.List;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JPanel;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+
+/**
+ * 平台统计（界面 14）：按分类、状态、时间范围汇总商品数与成交情况。
+ */
+public class PlatformStatsPanel extends JPanel implements Refreshable {
+
+  /** 菜单名称。 */
+  public static final String NAME = &quot;平台统计&quot;;
+
+  private static final long serialVersionUID = 1L;
+  private static final String ALL = &quot;全部&quot;;
+
+  private final transient UiContext ui;
+<span class="nc" id="L39">  private final JComboBox&lt;Object&gt; categoryBox = new JComboBox&lt;&gt;();</span>
+<span class="nc" id="L40">  private final JComboBox&lt;Object&gt; statusBox = new JComboBox&lt;&gt;();</span>
+<span class="nc" id="L41">  private final JTextField fromField = new JTextField();</span>
+<span class="nc" id="L42">  private final JTextField toField = new JTextField();</span>
+<span class="nc" id="L43">  private final StatTile totalItems = new StatTile(&quot;商品总数&quot;, Theme.PRIMARY);</span>
+<span class="nc" id="L44">  private final StatTile completedCount = new StatTile(&quot;成交件数&quot;, Theme.SUCCESS);</span>
+<span class="nc" id="L45">  private final StatTile completedAmount = new StatTile(&quot;累计成交金额&quot;, Theme.PRICE);</span>
+<span class="nc" id="L46">  private final StatTile active = new StatTile(&quot;进行中的预约&quot;, Theme.WARNING);</span>
+<span class="nc" id="L47">  private final BeanTableModel&lt;PlatformStats.CategoryRow&gt; model = new BeanTableModel&lt;&gt;(List.of(</span>
+<span class="nc" id="L48">      Column.of(&quot;分类&quot;, r -&gt; r.category().label()),</span>
+<span class="nc" id="L49">      Column.of(&quot;商品数&quot;, PlatformStats.CategoryRow::itemCount),</span>
+<span class="nc" id="L50">      Column.of(&quot;成交件数&quot;, PlatformStats.CategoryRow::completedCount),</span>
+<span class="nc" id="L51">      Column.of(&quot;成交金额&quot;, r -&gt; Money.format(r.completedAmount()))));</span>
+<span class="nc" id="L52">  private final BarChart chart = new BarChart(&quot;商品数&quot;, &quot;成交件数&quot;);</span>
+
+  /** 创建页面。 */
+  public PlatformStatsPanel(UiContext ui) {
+<span class="nc" id="L56">    super(new BorderLayout(0, 16));</span>
+<span class="nc" id="L57">    this.ui = ui;</span>
+<span class="nc" id="L58">    setBackground(Theme.CARD);</span>
+<span class="nc" id="L59">    setBorder(Theme.cardBorder(20));</span>
+
+<span class="nc" id="L61">    categoryBox.addItem(ALL);</span>
+<span class="nc bnc" id="L62" title="All 2 branches missed.">    for (Category c : Category.values()) {</span>
+<span class="nc" id="L63">      categoryBox.addItem(c);</span>
+    }
+<span class="nc" id="L65">    statusBox.addItem(ALL);</span>
+<span class="nc bnc" id="L66" title="All 2 branches missed.">    for (ItemStatus s : ItemStatus.values()) {</span>
+<span class="nc" id="L67">      statusBox.addItem(s);</span>
+    }
+<span class="nc" id="L69">    fromField.putClientProperty(&quot;JTextField.placeholderText&quot;, &quot;yyyy-MM-dd&quot;);</span>
+<span class="nc" id="L70">    toField.putClientProperty(&quot;JTextField.placeholderText&quot;, &quot;yyyy-MM-dd&quot;);</span>
+<span class="nc" id="L71">    JButton query = Theme.primaryButton(&quot;统计&quot;);</span>
+<span class="nc" id="L72">    query.addActionListener(e -&gt; refresh());</span>
+<span class="nc" id="L73">    JButton reset = Theme.linkButton(&quot;重置&quot;);</span>
+<span class="nc" id="L74">    reset.addActionListener(e -&gt; {</span>
+<span class="nc" id="L75">      categoryBox.setSelectedIndex(0);</span>
+<span class="nc" id="L76">      statusBox.setSelectedIndex(0);</span>
+<span class="nc" id="L77">      fromField.setText(&quot;&quot;);</span>
+<span class="nc" id="L78">      toField.setText(&quot;&quot;);</span>
+<span class="nc" id="L79">      refresh();</span>
+<span class="nc" id="L80">    });</span>
+<span class="nc" id="L81">    JPanel head = new JPanel(new BorderLayout(0, 12));</span>
+<span class="nc" id="L82">    head.setOpaque(false);</span>
+<span class="nc" id="L83">    head.add(Theme.title(NAME), BorderLayout.NORTH);</span>
+<span class="nc" id="L84">    head.add(Theme.row(8, Theme.muted(&quot;分类&quot;), categoryBox, Theme.muted(&quot;商品状态&quot;), statusBox,</span>
+<span class="nc" id="L85">        Theme.muted(&quot;日期&quot;), Theme.width(fromField, 110), Theme.muted(&quot;至&quot;),</span>
+<span class="nc" id="L86">        Theme.width(toField, 110), query, reset), BorderLayout.CENTER);</span>
+<span class="nc" id="L87">    JPanel tiles = new JPanel(new GridLayout(1, 4, 12, 0));</span>
+<span class="nc" id="L88">    tiles.setOpaque(false);</span>
+<span class="nc" id="L89">    tiles.add(totalItems);</span>
+<span class="nc" id="L90">    tiles.add(completedCount);</span>
+<span class="nc" id="L91">    tiles.add(completedAmount);</span>
+<span class="nc" id="L92">    tiles.add(active);</span>
+<span class="nc" id="L93">    head.add(tiles, BorderLayout.SOUTH);</span>
+<span class="nc" id="L94">    add(head, BorderLayout.NORTH);</span>
+
+<span class="nc" id="L96">    JTable table = Tables.create(model);</span>
+<span class="nc" id="L97">    JPanel body = new JPanel(new GridLayout(1, 2, 16, 0));</span>
+<span class="nc" id="L98">    body.setOpaque(false);</span>
+<span class="nc" id="L99">    body.add(Tables.scroll(table));</span>
+<span class="nc" id="L100">    body.add(chart);</span>
+<span class="nc" id="L101">    add(body, BorderLayout.CENTER);</span>
+<span class="nc" id="L102">    add(Theme.muted(&quot;说明：商品数按创建日期统计；成交件数与金额只统计买家确认完成的交易，按成交日期统计。&quot;),</span>
+        BorderLayout.SOUTH);
+<span class="nc" id="L104">  }</span>
+
+  @Override
+  public void refresh() {
+<span class="nc" id="L108">    Dialogs.attempt(this, () -&gt; {</span>
+<span class="nc" id="L109">      LocalDate from = parseDay(fromField.getText());</span>
+<span class="nc" id="L110">      LocalDate to = parseDay(toField.getText());</span>
+<span class="nc bnc" id="L111" title="All 2 branches missed.">      Category category = categoryBox.getSelectedItem() instanceof Category c ? c : null;</span>
+<span class="nc bnc" id="L112" title="All 2 branches missed.">      ItemStatus status = statusBox.getSelectedItem() instanceof ItemStatus s ? s : null;</span>
+<span class="nc" id="L113">      PlatformStats stats = ui.app().stats().platformStats(ui.user(), category, status, from, to);</span>
+<span class="nc" id="L114">      totalItems.setValue(String.valueOf(stats.totalItems()));</span>
+<span class="nc" id="L115">      completedCount.setValue(String.valueOf(stats.completedCount()));</span>
+<span class="nc" id="L116">      completedAmount.setValue(Money.format(stats.completedAmount()));</span>
+<span class="nc" id="L117">      active.setValue(String.valueOf(stats.activeReservations()));</span>
+<span class="nc" id="L118">      model.setRows(stats.rows());</span>
+<span class="nc" id="L119">      chart.setBars(stats.rows().stream().map(r -&gt; new BarChart.Bar(r.category().label(),</span>
+<span class="nc" id="L120">          r.itemCount(), r.completedCount())).toList());</span>
+<span class="nc" id="L121">    });</span>
+<span class="nc" id="L122">  }</span>
+
+  private static LocalDate parseDay(String text) {
+    try {
+<span class="nc" id="L126">      return Times.parseDay(text);</span>
+<span class="nc" id="L127">    } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L128">      throw BusinessException.validation(&quot;日期格式不正确，请按 yyyy-MM-dd 填写，例如 2026-11-01&quot;);</span>
+    }
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ItemService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.service</a> &gt; <span class="el_source">ItemService.java</span></div><h1>ItemService.java</h1><pre class="source lang-java linenums">package com.campusmarket.service;
+
+import com.campusmarket.exception.BusinessException;
+import com.campusmarket.model.Item;
+import com.campusmarket.model.ItemForm;
+import com.campusmarket.model.ItemQuery;
+import com.campusmarket.model.ItemStatus;
+import com.campusmarket.model.LogType;
+import com.campusmarket.model.PageResult;
+import com.campusmarket.model.User;
+import com.campusmarket.repository.Database;
+import com.campusmarket.repository.ItemRepository;
+import com.campusmarket.repository.RequestRepository;
+import com.campusmarket.util.Money;
+import java.math.BigDecimal;
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * 商品服务：发布、修改、下架、查询与审核（REQ-002 ~ REQ-005）。
+ */
+public class ItemService {
+
+  /** 买家在市场中可以查看的商品状态。 */
+<span class="nc" id="L28">  public static final Set&lt;ItemStatus&gt; PUBLIC_STATUSES = EnumSet.of(ItemStatus.PUBLISHED,</span>
+      ItemStatus.RESERVED, ItemStatus.CONFIRMED, ItemStatus.COMPLETED);
+
+  /** 单个商品最多上传的图片数。 */
+  public static final int MAX_IMAGES = 6;
+
+  private static final String TARGET = &quot;ITEM&quot;;
+
+  private final Database db;
+  private final ItemRepository items;
+  private final LogService logs;
+  private final IdempotencyGuard idempotency;
+  private final Clock clock;
+
+  /** 创建商品服务。 */
+  public ItemService(Database db, ItemRepository items, RequestRepository requests,
+<span class="nc" id="L44">      LogService logs, Clock clock) {</span>
+<span class="nc" id="L45">    this.db = db;</span>
+<span class="nc" id="L46">    this.items = items;</span>
+<span class="nc" id="L47">    this.logs = logs;</span>
+<span class="nc" id="L48">    this.idempotency = new IdempotencyGuard(requests, clock);</span>
+<span class="nc" id="L49">    this.clock = clock;</span>
+<span class="nc" id="L50">  }</span>
+
+  /**
+   * 保存为草稿。
+   *
+   * @param requestId 请求编号，用于防止重复点击生成多份草稿
+   * @return 草稿商品
+   */
+  public Item saveDraft(User actor, ItemForm form, String requestId) {
+<span class="nc" id="L59">    return create(actor, form, requestId, ItemStatus.DRAFT);</span>
+  }
+
+  /**
+   * 填写完成后直接提交审核。
+   *
+   * @param requestId 请求编号，重复提交只会生成一份商品
+   * @return 待审核商品
+   */
+  public Item publish(User actor, ItemForm form, String requestId) {
+<span class="nc" id="L69">    return create(actor, form, requestId, ItemStatus.PENDING);</span>
+  }
+
+  private Item create(User actor, ItemForm form, String requestId, ItemStatus status) {
+<span class="nc" id="L73">    Guards.requireTrader(actor);</span>
+<span class="nc" id="L74">    ValidForm valid = validate(form);</span>
+<span class="nc bnc" id="L75" title="All 2 branches missed.">    String action = status == ItemStatus.DRAFT ? &quot;SAVE_DRAFT&quot; : &quot;PUBLISH&quot;;</span>
+<span class="nc" id="L76">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L77">      long id = idempotency.once(requestId, actor.id(), action, () -&gt; {</span>
+<span class="nc" id="L78">        long newId = items.insert(actor.id(), valid.title, form.category(), valid.price,</span>
+<span class="nc" id="L79">            valid.quality, valid.description, form.images(), status, now());</span>
+<span class="nc bnc" id="L80" title="All 2 branches missed.">        LogType type = status == ItemStatus.DRAFT ? LogType.SAVE_DRAFT : LogType.SUBMIT_REVIEW;</span>
+<span class="nc" id="L81">        logs.record(actor, type, TARGET, newId, newId, null, status.label(), null);</span>
+<span class="nc" id="L82">        return newId;</span>
+      });
+<span class="nc" id="L84">      return get(id);</span>
+    });
+  }
+
+  /**
+   * 修改商品。草稿修改后仍为草稿（submit 为 true 时直接提审）；已发布商品修改后重新进入待审核。
+   *
+   * @param expectedVersion 页面上看到的版本号
+   * @param submit 草稿修改后是否同时提交审核
+   * @return 修改后的商品
+   */
+  public Item update(User actor, long itemId, ItemForm form, int expectedVersion,
+      boolean submit) {
+<span class="nc" id="L97">    Guards.requireTrader(actor);</span>
+<span class="nc" id="L98">    ValidForm valid = validate(form);</span>
+<span class="nc" id="L99">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L100">      Item item = get(itemId);</span>
+<span class="nc" id="L101">      Guards.requireOwner(actor, item);</span>
+<span class="nc" id="L102">      checkEditable(item, expectedVersion, &quot;修改&quot;);</span>
+<span class="nc bnc" id="L103" title="All 4 branches missed.">      ItemStatus target = item.status() == ItemStatus.DRAFT &amp;&amp; !submit</span>
+<span class="nc" id="L104">          ? ItemStatus.DRAFT : ItemStatus.PENDING;</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">      if (!items.updateContent(itemId, expectedVersion, valid.title, form.category(),</span>
+<span class="nc" id="L106">          valid.price, valid.quality, valid.description, form.images(), target, now())) {</span>
+<span class="nc" id="L107">        throw Guards.staleItem();</span>
+      }
+<span class="nc bnc" id="L109" title="All 2 branches missed.">      LogType type = target == ItemStatus.PENDING ? LogType.SUBMIT_REVIEW : LogType.UPDATE_ITEM;</span>
+<span class="nc" id="L110">      logs.record(actor, type, TARGET, itemId, itemId, item.status().label(), target.label(),</span>
+<span class="nc bnc" id="L111" title="All 2 branches missed.">          item.status() == ItemStatus.PUBLISHED ? &quot;已发布商品修改后需重新审核&quot; : null);</span>
+<span class="nc" id="L112">      return get(itemId);</span>
+    });
+  }
+
+  /**
+   * 草稿提交审核。
+   *
+   * @return 待审核商品
+   */
+  public Item submitDraft(User actor, long itemId, int expectedVersion) {
+<span class="nc" id="L122">    Guards.requireTrader(actor);</span>
+<span class="nc" id="L123">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L124">      Item item = get(itemId);</span>
+<span class="nc" id="L125">      Guards.requireOwner(actor, item);</span>
+<span class="nc bnc" id="L126" title="All 4 branches missed.">      if (item.version() != expectedVersion || item.status() != ItemStatus.DRAFT) {</span>
+<span class="nc" id="L127">        throw Guards.staleItem();</span>
+      }
+<span class="nc" id="L129">      validate(new ItemForm(item.title(), item.category(), item.price().toPlainString(),</span>
+<span class="nc" id="L130">          item.quality(), item.description(), item.images()));</span>
+<span class="nc" id="L131">      transit(item, ItemStatus.PENDING, expectedVersion);</span>
+<span class="nc" id="L132">      logs.record(actor, LogType.SUBMIT_REVIEW, TARGET, itemId, itemId, item.status().label(),</span>
+<span class="nc" id="L133">          ItemStatus.PENDING.label(), null);</span>
+<span class="nc" id="L134">      return get(itemId);</span>
+    });
+  }
+
+  /**
+   * 卖家主动下架，仅草稿或已发布状态允许。
+   *
+   * @return 下架后的商品
+   */
+  public Item offShelf(User actor, long itemId, int expectedVersion) {
+<span class="nc" id="L144">    Guards.requireTrader(actor);</span>
+<span class="nc" id="L145">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L146">      Item item = get(itemId);</span>
+<span class="nc" id="L147">      Guards.requireOwner(actor, item);</span>
+<span class="nc" id="L148">      checkEditable(item, expectedVersion, &quot;下架&quot;);</span>
+<span class="nc" id="L149">      transit(item, ItemStatus.OFF_SHELF, expectedVersion);</span>
+<span class="nc" id="L150">      items.setOffReason(itemId, &quot;卖家主动下架&quot;);</span>
+<span class="nc" id="L151">      logs.record(actor, LogType.OFF_SHELF, TARGET, itemId, itemId, item.status().label(),</span>
+<span class="nc" id="L152">          ItemStatus.OFF_SHELF.label(), &quot;卖家主动下架&quot;);</span>
+<span class="nc" id="L153">      return get(itemId);</span>
+    });
+  }
+
+  /**
+   * 管理员审核。
+   *
+   * @param pass true 为审核通过，false 为驳回
+   * @param reason 驳回理由，驳回时必填
+   * @param expectedVersion 审核页面上看到的版本号
+   * @return 审核后的商品
+   */
+  public Item review(User admin, long itemId, boolean pass, String reason, int expectedVersion) {
+<span class="nc" id="L166">    Guards.requireAdmin(admin);</span>
+<span class="nc bnc" id="L167" title="All 2 branches missed.">    String note = pass ? Guards.limit(reason, 200, &quot;审核意见&quot;)</span>
+<span class="nc" id="L168">        : Guards.limit(Guards.requireText(reason, &quot;驳回时必须填写驳回理由&quot;), 200, &quot;驳回理由&quot;);</span>
+<span class="nc" id="L169">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L170">      Item item = get(itemId);</span>
+<span class="nc bnc" id="L171" title="All 4 branches missed.">      if (item.status() != ItemStatus.PENDING || item.version() != expectedVersion) {</span>
+<span class="nc" id="L172">        throw Guards.staleItem();</span>
+      }
+<span class="nc bnc" id="L174" title="All 2 branches missed.">      ItemStatus target = pass ? ItemStatus.PUBLISHED : ItemStatus.DRAFT;</span>
+<span class="nc" id="L175">      transit(item, target, expectedVersion);</span>
+<span class="nc bnc" id="L176" title="All 2 branches missed.">      items.setRejectReason(itemId, pass ? null : note);</span>
+<span class="nc bnc" id="L177" title="All 2 branches missed.">      logs.record(admin, pass ? LogType.REVIEW_PASS : LogType.REVIEW_REJECT, TARGET, itemId,</span>
+<span class="nc bnc" id="L178" title="All 2 branches missed.">          itemId, item.status().label(), target.label(), note.isEmpty() ? null : note);</span>
+<span class="nc" id="L179">      return get(itemId);</span>
+    });
+  }
+
+  /**
+   * 商品组合查询（REQ-005）。只会返回买家可见状态的商品。
+   *
+   * @return 分页结果
+   */
+  public PageResult&lt;Item&gt; search(ItemQuery query) {
+<span class="nc" id="L189">    BigDecimal min = query.minPrice();</span>
+<span class="nc" id="L190">    BigDecimal max = query.maxPrice();</span>
+<span class="nc bnc" id="L191" title="All 12 branches missed.">    if (min != null &amp;&amp; min.signum() &lt; 0 || max != null &amp;&amp; max.signum() &lt; 0</span>
+<span class="nc bnc" id="L192" title="All 2 branches missed.">        || min != null &amp;&amp; max != null &amp;&amp; min.compareTo(max) &gt; 0) {</span>
+<span class="nc" id="L193">      throw BusinessException.validation(&quot;价格区间输入不合法：最低价不能大于最高价，且不能为负数&quot;);</span>
+    }
+<span class="nc" id="L195">    Set&lt;ItemStatus&gt; statuses = EnumSet.copyOf(query.statuses());</span>
+<span class="nc" id="L196">    statuses.retainAll(PUBLIC_STATUSES);</span>
+<span class="nc bnc" id="L197" title="All 2 branches missed.">    if (statuses.isEmpty()) {</span>
+<span class="nc" id="L198">      statuses.add(ItemStatus.PUBLISHED);</span>
+    }
+<span class="nc" id="L200">    return items.search(new ItemQuery(query.keyword(), query.category(), min, max, statuses,</span>
+<span class="nc" id="L201">        query.sort(), query.page(), query.size()));</span>
+  }
+
+  /**
+   * 按编号获取商品。
+   *
+   * @throws BusinessException 商品不存在时
+   */
+  public Item get(long itemId) {
+<span class="nc" id="L210">    return items.findById(itemId)</span>
+<span class="nc" id="L211">        .orElseThrow(() -&gt; BusinessException.notFound(&quot;商品不存在或已被删除&quot;));</span>
+  }
+
+  /** 当前卖家发布的全部商品。 */
+  public List&lt;Item&gt; listMine(User actor) {
+<span class="nc" id="L216">    Guards.requireTrader(actor);</span>
+<span class="nc" id="L217">    return items.findBySeller(actor.id());</span>
+  }
+
+  /** 待审核商品列表。 */
+  public List&lt;Item&gt; listPending(User admin) {
+<span class="nc" id="L222">    Guards.requireAdmin(admin);</span>
+<span class="nc" id="L223">    return items.findByStatus(ItemStatus.PENDING);</span>
+  }
+
+  private void checkEditable(Item item, int expectedVersion, String action) {
+<span class="nc bnc" id="L227" title="All 2 branches missed.">    if (item.version() != expectedVersion) {</span>
+<span class="nc" id="L228">      throw Guards.staleItem();</span>
+    }
+<span class="nc bnc" id="L230" title="All 6 branches missed.">    switch (item.status()) {</span>
+      case DRAFT, PUBLISHED -&gt; {
+        // 允许操作
+<span class="nc" id="L233">      }</span>
+<span class="nc" id="L234">      case PENDING -&gt; throw BusinessException.conflict(&quot;商品正在审核中，请等待审核结果后再&quot; + action);</span>
+<span class="nc" id="L235">      case RESERVED -&gt; throw BusinessException.conflict(</span>
+          &quot;商品已被买家预约，不能直接&quot; + action + &quot;。请先在“收到的预约”中拒绝预约，使商品恢复为已发布&quot;);
+<span class="nc" id="L237">      case CONFIRMED -&gt; throw BusinessException.conflict(</span>
+          &quot;交易已确认，不能单方面&quot; + action + &quot;。如需取消请先执行“终止交易”&quot;);
+<span class="nc" id="L239">      case COMPLETED -&gt; throw BusinessException.conflict(&quot;交易已完成的商品不能&quot; + action);</span>
+<span class="nc" id="L240">      default -&gt; throw BusinessException.conflict(&quot;商品已下架，不能&quot; + action);</span>
+    }
+<span class="nc" id="L242">  }</span>
+
+  private void transit(Item item, ItemStatus target, int expectedVersion) {
+<span class="nc bnc" id="L245" title="All 2 branches missed.">    if (!item.status().canTransitTo(target)</span>
+<span class="nc bnc" id="L246" title="All 2 branches missed.">        || !items.transit(item.id(), item.status(), target, expectedVersion, now())) {</span>
+<span class="nc" id="L247">      throw Guards.staleItem();</span>
+    }
+<span class="nc" id="L249">  }</span>
+
+  private ValidForm validate(ItemForm form) {
+<span class="nc bnc" id="L252" title="All 2 branches missed.">    if (form == null) {</span>
+<span class="nc" id="L253">      throw BusinessException.validation(&quot;请填写商品信息&quot;);</span>
+    }
+<span class="nc" id="L255">    String title = Guards.limit(Guards.requireText(form.title(), &quot;请填写商品标题&quot;), 40, &quot;标题&quot;);</span>
+<span class="nc bnc" id="L256" title="All 2 branches missed.">    if (form.category() == null) {</span>
+<span class="nc" id="L257">      throw BusinessException.validation(&quot;请选择商品分类&quot;);</span>
+    }
+<span class="nc" id="L259">    BigDecimal price = Money.parsePrice(form.priceText());</span>
+<span class="nc" id="L260">    String quality = Guards.limit(form.quality(), 20, &quot;成色&quot;);</span>
+<span class="nc" id="L261">    String description = Guards.limit(form.description(), 500, &quot;描述&quot;);</span>
+<span class="nc bnc" id="L262" title="All 2 branches missed.">    if (form.images().size() &gt; MAX_IMAGES) {</span>
+<span class="nc" id="L263">      throw BusinessException.validation(&quot;图片最多上传 &quot; + MAX_IMAGES + &quot; 张&quot;);</span>
+    }
+<span class="nc" id="L265">    return new ValidForm(title, price, quality, description);</span>
+  }
+
+  private LocalDateTime now() {
+<span class="nc" id="L269">    return LocalDateTime.now(clock);</span>
+  }
+
+<span class="nc" id="L272">  private record ValidForm(String title, BigDecimal price, String quality, String description) {</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

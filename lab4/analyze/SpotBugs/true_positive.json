@@ -1,0 +1,56 @@
+{
+    "1": {
+        "CWE": "CWE-772",
+        "name": "OBL_UNSATISFIED_OBLIGATION_EXCEPTION_EDGE",
+        "File": "src/main/java/com/campusmarket/repository/Database.java",
+        "Line": "216",
+        "At": ": connection.prepareStatement(sql);\nfor (int i = 0; i < params.length; i++) {\nps.setObject(i + 1, params[i]);",
+        "来源": "原项目代码",
+        "说明": "prepareStatement 成功后如果 setObject 抛出 SQLException，PreparedStatement 还没有交给 try-with-resources，不会被关闭。已修复：出错时先关闭语句再抛出。"
+    },
+    "2": {
+        "CWE": "CWE-374",
+        "name": "EI_EXPOSE_REP",
+        "File": "src/main/java/com/campusmarket/model/ItemQuery.java",
+        "Line": "20",
+        "At": "BigDecimal maxPrice, Set<ItemStatus> statuses, Sort sort, int page, int size) {",
+        "来源": "原项目代码",
+        "说明": "record 的 statuses() 直接返回内部的可变 EnumSet，调用方修改它会改变查询条件对象本身。目前没有调用方这样做，属于潜在缺陷。已修复：构造时包装为只读集合。"
+    },
+    "3": {
+        "CWE": "CWE-176",
+        "name": "DM_CONVERT_CASE",
+        "File": "src/main/java/com/campusmarket/repository/SqlScript.java",
+        "Line": "30",
+        "At": "String upper = line.toUpperCase();",
+        "来源": "原项目代码",
+        "说明": "toUpperCase() 使用默认区域设置，土耳其语环境下 i 会变成 İ。当前 schema.sql 全部大写，暂时不会出错，属于潜在缺陷。已修复：改为 toUpperCase(Locale.ROOT)。"
+    },
+    "4": {
+        "CWE": "CWE-476",
+        "name": "RCN_REDUNDANT_NULLCHECK_WOULD_HAVE_BEEN_A_NPE",
+        "File": "src/main/java/com/campusmarket/service/LogService.java",
+        "Line": "47",
+        "At": "String operatorName = actor.nickname() + \"（\" + actor.account() + \"）\";\nLong operatorId = actor == null ? null : actor.id();",
+        "来源": "植入缺陷 P1",
+        "说明": "先调用 actor.nickname()，下一行才判断 actor 是否为 null。超时释放任务以 null 作为操作人写日志时空指针。"
+    },
+    "5": {
+        "CWE": "CWE-476",
+        "name": "NP_NULL_PARAM_DEREF_ALL_TARGETS_DANGEROUS",
+        "File": "src/main/java/com/campusmarket/service/ReservationService.java",
+        "Line": "326",
+        "At": "logs.record(null, LogType.EXPIRE, TARGET, r.id(), r.itemId(), ItemStatus.RESERVED.label(),",
+        "来源": "植入缺陷 P1",
+        "说明": "与上一条是同一个植入缺陷，SpotBugs 在调用处报告：expire() 把 null 传给了会解引用该参数的 LogService.record。"
+    },
+    "6": {
+        "CWE": "CWE-772",
+        "name": "OBL_UNSATISFIED_OBLIGATION",
+        "File": "src/main/java/com/campusmarket/repository/Database.java",
+        "Line": "211",
+        "At": "ResultSet rs = prepare(sql, params, false).executeQuery();",
+        "来源": "植入缺陷 P2",
+        "说明": "queryLong 打开的 PreparedStatement 和 ResultSet 没有关闭，每次统计查询都泄漏一个语句对象。"
+    }
+}

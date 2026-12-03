@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReportService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.service</a> &gt; <span class="el_source">ReportService.java</span></div><h1>ReportService.java</h1><pre class="source lang-java linenums">package com.campusmarket.service;
+
+import com.campusmarket.exception.BusinessException;
+import com.campusmarket.model.Item;
+import com.campusmarket.model.ItemStatus;
+import com.campusmarket.model.LogType;
+import com.campusmarket.model.Report;
+import com.campusmarket.model.ReportStatus;
+import com.campusmarket.model.User;
+import com.campusmarket.repository.Database;
+import com.campusmarket.repository.ItemRepository;
+import com.campusmarket.repository.ReportRepository;
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * 举报与违规下架服务（REQ-010）。
+ */
+public class ReportService {
+
+  /** 举报原因选项。 */
+<span class="nc" id="L23">  public static final List&lt;String&gt; REASONS = List.of(&quot;违禁物品&quot;, &quot;虚假信息&quot;, &quot;价格欺诈&quot;,</span>
+      &quot;图文不符&quot;, &quot;其他&quot;);
+
+  private final Database db;
+  private final ItemRepository items;
+  private final ReportRepository reports;
+  private final ReservationService reservationService;
+  private final LogService logs;
+  private final Clock clock;
+
+  /** 创建举报服务。 */
+  public ReportService(Database db, ItemRepository items, ReportRepository reports,
+<span class="nc" id="L35">      ReservationService reservationService, LogService logs, Clock clock) {</span>
+<span class="nc" id="L36">    this.db = db;</span>
+<span class="nc" id="L37">    this.items = items;</span>
+<span class="nc" id="L38">    this.reports = reports;</span>
+<span class="nc" id="L39">    this.reservationService = reservationService;</span>
+<span class="nc" id="L40">    this.logs = logs;</span>
+<span class="nc" id="L41">    this.clock = clock;</span>
+<span class="nc" id="L42">  }</span>
+
+  /**
+   * 买家提交举报。
+   *
+   * @return 新建的举报
+   */
+  public Report submit(User actor, long itemId, String reason, String description) {
+<span class="nc" id="L50">    Guards.requireTrader(actor);</span>
+<span class="nc" id="L51">    String why = Guards.limit(Guards.requireText(reason, &quot;请选择举报原因&quot;), 20, &quot;举报原因&quot;);</span>
+<span class="nc" id="L52">    String detail = Guards.limit(description, 300, &quot;补充说明&quot;);</span>
+<span class="nc" id="L53">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L54">      Item item = items.findById(itemId)</span>
+<span class="nc" id="L55">          .orElseThrow(() -&gt; BusinessException.notFound(&quot;商品不存在或已被删除&quot;));</span>
+<span class="nc bnc" id="L56" title="All 2 branches missed.">      if (item.sellerId() == actor.id()) {</span>
+<span class="nc" id="L57">        throw BusinessException.forbidden(&quot;不能举报本人发布的商品&quot;);</span>
+      }
+<span class="nc bnc" id="L59" title="All 2 branches missed.">      if (!ItemService.PUBLIC_STATUSES.contains(item.status())) {</span>
+<span class="nc" id="L60">        throw BusinessException.stale(&quot;商品状态已更新，请刷新页面后重试&quot;);</span>
+      }
+<span class="nc bnc" id="L62" title="All 2 branches missed.">      if (reports.existsPending(itemId, actor.id())) {</span>
+<span class="nc" id="L63">        throw BusinessException.conflict(&quot;您已举报过该商品，请等待管理员处理&quot;);</span>
+      }
+      long id;
+      try {
+<span class="nc" id="L67">        id = reports.insert(itemId, actor.id(), why, detail, now());</span>
+<span class="nc" id="L68">      } catch (Database.UniqueViolationException e) {</span>
+<span class="nc" id="L69">        throw BusinessException.conflict(&quot;您已举报过该商品，请等待管理员处理&quot;);</span>
+<span class="nc" id="L70">      }</span>
+<span class="nc" id="L71">      logs.record(actor, LogType.REPORT, &quot;REPORT&quot;, id, itemId, null,</span>
+<span class="nc" id="L72">          ReportStatus.PENDING.label(), why);</span>
+<span class="nc" id="L73">      return get(id);</span>
+    });
+  }
+
+  /**
+   * 管理员处理举报。属实时强制下架商品，并在同一事务中终止该商品上的有效预约。
+   *
+   * @param accept true 表示举报属实并违规下架，false 表示驳回举报
+   * @param result 处理意见，必填
+   * @return 处理后的举报
+   */
+  public Report handle(User admin, long reportId, boolean accept, String result) {
+<span class="nc" id="L85">    Guards.requireAdmin(admin);</span>
+<span class="nc" id="L86">    String opinion = Guards.limit(Guards.requireText(result, &quot;请填写处理意见&quot;), 200, &quot;处理意见&quot;);</span>
+<span class="nc" id="L87">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L88">      Report report = get(reportId);</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">      if (report.status() != ReportStatus.PENDING) {</span>
+<span class="nc" id="L90">        throw BusinessException.stale(&quot;该举报已被处理，请刷新页面&quot;);</span>
+      }
+<span class="nc bnc" id="L92" title="All 2 branches missed.">      if (!accept) {</span>
+<span class="nc" id="L93">        reports.markHandled(reportId, ReportStatus.DISMISSED, opinion, admin.id(), now());</span>
+<span class="nc" id="L94">        logs.record(admin, LogType.REPORT_DISMISS, &quot;REPORT&quot;, reportId, report.itemId(),</span>
+<span class="nc" id="L95">            ReportStatus.PENDING.label(), ReportStatus.DISMISSED.label(), opinion);</span>
+<span class="nc" id="L96">        return get(reportId);</span>
+      }
+<span class="nc" id="L98">      forceOffShelf(admin, report.itemId(), opinion);</span>
+<span class="nc bnc" id="L99" title="All 2 branches missed.">      for (Report same : reports.findPendingByItem(report.itemId())) {</span>
+<span class="nc" id="L100">        reports.markHandled(same.id(), ReportStatus.ACCEPTED, opinion, admin.id(), now());</span>
+<span class="nc" id="L101">      }</span>
+<span class="nc" id="L102">      return get(reportId);</span>
+    });
+  }
+
+  private void forceOffShelf(User admin, long itemId, String opinion) {
+<span class="nc" id="L107">    Item item = items.findById(itemId)</span>
+<span class="nc" id="L108">        .orElseThrow(() -&gt; BusinessException.notFound(&quot;商品不存在或已被删除&quot;));</span>
+<span class="nc bnc" id="L109" title="All 2 branches missed.">    if (item.status().isFinal()) {</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">      throw BusinessException.conflict(item.status() == ItemStatus.COMPLETED</span>
+<span class="nc" id="L111">          ? &quot;该商品交易已结束，无法违规下架&quot; : &quot;该商品已下架，无需重复处理&quot;);</span>
+    }
+<span class="nc" id="L113">    reservationService.cancelForViolation(admin, itemId, opinion);</span>
+<span class="nc bnc" id="L114" title="All 2 branches missed.">    if (!items.transit(itemId, item.status(), ItemStatus.OFF_SHELF, null, now())) {</span>
+<span class="nc" id="L115">      throw BusinessException.stale(&quot;商品状态已更新，请刷新页面后重试&quot;);</span>
+    }
+<span class="nc" id="L117">    items.setOffReason(itemId, &quot;违规下架：&quot; + opinion);</span>
+<span class="nc" id="L118">    logs.record(admin, LogType.FORCE_OFF_SHELF, &quot;ITEM&quot;, itemId, itemId, item.status().label(),</span>
+<span class="nc" id="L119">        ItemStatus.OFF_SHELF.label(), opinion);</span>
+<span class="nc" id="L120">  }</span>
+
+  /** 待处理举报。 */
+  public List&lt;Report&gt; listPending(User admin) {
+<span class="nc" id="L124">    Guards.requireAdmin(admin);</span>
+<span class="nc" id="L125">    return reports.findByStatus(ReportStatus.PENDING);</span>
+  }
+
+  /** 全部举报。 */
+  public List&lt;Report&gt; listAll(User admin) {
+<span class="nc" id="L130">    Guards.requireAdmin(admin);</span>
+<span class="nc" id="L131">    return reports.findAll();</span>
+  }
+
+  /**
+   * 按编号获取举报。
+   *
+   * @throws BusinessException 不存在时
+   */
+  public Report get(long reportId) {
+<span class="nc" id="L140">    return reports.findById(reportId)</span>
+<span class="nc" id="L141">        .orElseThrow(() -&gt; BusinessException.notFound(&quot;举报记录不存在&quot;));</span>
+  }
+
+  private LocalDateTime now() {
+<span class="nc" id="L145">    return LocalDateTime.now(clock);</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

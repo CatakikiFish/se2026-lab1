@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PlatformStats.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.model</a> &gt; <span class="el_source">PlatformStats.java</span></div><h1>PlatformStats.java</h1><pre class="source lang-java linenums">package com.campusmarket.model;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * 平台统计结果。
+ *
+ * @param totalItems 商品总数
+ * @param completedCount 已成交件数
+ * @param completedAmount 累计成交金额
+ * @param activeReservations 进行中的预约数
+ * @param rows 按分类拆分的明细
+ */
+public record PlatformStats(long totalItems, long completedCount, BigDecimal completedAmount,
+    long activeReservations, List&lt;CategoryRow&gt; rows) {
+
+  /** 构造时复制明细列表。 */
+<span class="nc" id="L19">  public PlatformStats {</span>
+<span class="nc" id="L20">    rows = List.copyOf(rows);</span>
+<span class="nc" id="L21">  }</span>
+
+  /**
+   * 单个分类的统计行。
+   *
+   * @param category 分类
+   * @param itemCount 商品数
+   * @param completedCount 成交件数
+   * @param completedAmount 成交金额
+   */
+<span class="nc" id="L31">  public record CategoryRow(Category category, long itemCount, long completedCount,</span>
+      BigDecimal completedAmount) {
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

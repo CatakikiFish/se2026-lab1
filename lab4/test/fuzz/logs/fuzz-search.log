@@ -1,0 +1,230 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.campusmarket:campus-market >-------------------
+[INFO] Building 校园二手交易平台 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (google-style) @ campus-market ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ campus-market ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ campus-market ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ campus-market ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ campus-market ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ campus-market ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ campus-market ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.campusmarket.fuzz.SearchPriceFuzzTest
+WARNING: A Java agent has been loaded dynamically (C:\Users\Catakiki\AppData\Local\Temp\byteBuddyAgent8456352366209069094.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+INFO: Loaded 773 hooks from com.code_intelligence.jazzer.runtime.TraceCmpHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.runtime.TraceDivHooks
+INFO: Loaded 2 hooks from com.code_intelligence.jazzer.runtime.TraceIndirHooks
+INFO: Loaded 4 hooks from com.code_intelligence.jazzer.runtime.NativeLibHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.runtime.JazzerApiHooks
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.BigDecimal
+INFO: Loaded 2 hooks from com.code_intelligence.jazzer.sanitizers.ClojureLangHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.sanitizers.Deserialization
+INFO: Loaded 24 hooks from com.code_intelligence.jazzer.sanitizers.ExpressionLanguageInjection
+INFO: Loaded 31 hooks from com.code_intelligence.jazzer.sanitizers.FilePathTraversal
+INFO: Loaded 70 hooks from com.code_intelligence.jazzer.sanitizers.LdapInjection
+INFO: Loaded 46 hooks from com.code_intelligence.jazzer.sanitizers.NamingContextLookup
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.OsCommandInjection
+INFO: Loaded 48 hooks from com.code_intelligence.jazzer.sanitizers.ReflectiveCall
+INFO: Loaded 8 hooks from com.code_intelligence.jazzer.sanitizers.RegexInjection
+INFO: Loaded 16 hooks from com.code_intelligence.jazzer.sanitizers.RegexRoadblocks
+INFO: Loaded 12 hooks from com.code_intelligence.jazzer.sanitizers.ScriptEngineInjection
+INFO: Loaded 3 hooks from com.code_intelligence.jazzer.sanitizers.ServerSideRequestForgery
+INFO: Loaded 43 hooks from com.code_intelligence.jazzer.sanitizers.SqlInjection
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.TemplateInjection
+INFO: Loaded 63 hooks from com.code_intelligence.jazzer.sanitizers.UnsafeSanitizer
+INFO: Loaded 6 hooks from com.code_intelligence.jazzer.sanitizers.XPathInjection
+INFO: Loaded 20 hooks from com.code_intelligence.jazzer.sanitizers.XmlParserSsrfGuidance
+INFO: Instrumented com.campusmarket.model.ReportStatus (took 65 ms, size +27%)
+INFO: Instrumented com.campusmarket.model.Report (took 20 ms, size +5%)
+INFO: Instrumented com.campusmarket.model.CancelType (took 10 ms, size +25%)
+INFO: Instrumented com.campusmarket.service.ReservationService$1 (took 4 ms, size +15%)
+INFO: Instrumented com.campusmarket.model.ReservationStatus (took 11 ms, size +25%)
+INFO: Instrumented com.campusmarket.model.Reservation (took 24 ms, size +8%)
+INFO: Instrumented com.campusmarket.model.Item (took 13 ms, size +4%)
+INFO: Instrumented com.campusmarket.service.ItemService$ValidForm (took 5 ms, size +6%)
+INFO: Instrumented com.campusmarket.util.Money (took 7 ms, size +42%)
+INFO: Instrumented com.campusmarket.model.ItemForm (took 7 ms, size +6%)
+INFO: Instrumented com.campusmarket.model.Category (took 5 ms, size +27%)
+INFO: Instrumented com.campusmarket.model.OperationLog (took 17 ms, size +6%)
+INFO: Instrumented com.campusmarket.model.LogType (took 6 ms, size +20%)
+INFO: Instrumented com.campusmarket.service.Guards (took 6 ms, size +17%)
+INFO: Instrumented com.campusmarket.util.Times (took 6 ms, size +15%)
+INFO: Instrumented com.campusmarket.model.Role (took 4 ms, size +31%)
+INFO: Instrumented org.mindrot.jbcrypt.BCrypt (took 17 ms, size +8%)
+INFO: Instrumented com.campusmarket.model.User (took 7 ms, size +7%)
+INFO: Instrumented com.campusmarket.repository.Database$RowMapper (took 1 ms, size +0%)
+INFO: Instrumented com.campusmarket.DemoData (took 5 ms, size +6%)
+INFO: New number of coverage counters: 1024
+INFO: Instrumented com.campusmarket.service.StatsService (took 5 ms, size +13%)
+INFO: Instrumented com.campusmarket.repository.ReportRepository (took 5 ms, size +8%)
+INFO: Instrumented com.campusmarket.service.ReportService (took 9 ms, size +11%)
+INFO: Instrumented com.campusmarket.service.ReservationService (took 22 ms, size +9%)
+INFO: Instrumented com.campusmarket.service.IdempotencyGuard (took 1 ms, size +17%)
+INFO: Instrumented com.campusmarket.model.ItemStatus (took 6 ms, size +32%)
+INFO: Instrumented com.campusmarket.service.ItemService (took 17 ms, size +9%)
+INFO: Instrumented com.campusmarket.service.PasswordHasher (took 4 ms, size +31%)
+INFO: New number of coverage counters: 2048
+INFO: Instrumented com.campusmarket.service.AuthService (took 8 ms, size +14%)
+INFO: Instrumented com.campusmarket.repository.LogRepository (took 4 ms, size +10%)
+INFO: Instrumented com.campusmarket.service.LogService (took 2 ms, size +9%)
+INFO: Instrumented com.campusmarket.repository.RequestRepository (took 3 ms, size +5%)
+INFO: Instrumented com.campusmarket.repository.ReservationRepository (took 12 ms, size +7%)
+INFO: Instrumented com.campusmarket.repository.ItemRepository (took 14 ms, size +11%)
+INFO: Instrumented com.campusmarket.repository.UserRepository (took 4 ms, size +4%)
+INFO: Instrumented com.campusmarket.repository.SqlScript (took 3 ms, size +77%)
+INFO: Instrumented com.campusmarket.repository.Database$UniqueViolationException (took 1 ms, size +14%)
+INFO: Instrumented com.campusmarket.exception.DataAccessException (took 0 ms, size +17%)
+INFO: Instrumented com.campusmarket.repository.Database (took 15 ms, size +17%)
+INFO: Instrumented com.campusmarket.AppContext (took 8 ms, size +5%)
+INFO: Instrumented com.campusmarket.exception.BusinessException (took 4 ms, size +10%)
+INFO: Instrumented com.campusmarket.fuzz.SearchPriceFuzzTest (took 4 ms, size +10%)
+WARN: JUnit arguments of type(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl with value(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl@60cf80e7 can not be serialized as fuzzing inputs. Skipped.
+INFO: Instrumented com.campusmarket.model.ItemQuery (took 29 ms, size +9%)
+INFO: Instrumented com.campusmarket.model.ItemQuery$Sort (took 14 ms, size +26%)
+INFO: Instrumented com.campusmarket.repository.ItemRepository$1 (took 3 ms, size +14%)
+INFO: Instrumented com.campusmarket.model.PageResult (took 15 ms, size +11%)
+INFO: using inputs from: \\?\E:\SELab\lab4\project\.cifuzz-corpus\com.campusmarket.fuzz.SearchPriceFuzzTest\searchByPriceRange
+INFO: using inputs from: E:\SELab\lab4\project\src\test\resources\com\campusmarket\fuzz\SearchPriceFuzzTestInputs\searchByPriceRange
+INFO: using inputs from: C:\Users\Catakiki\AppData\Local\Temp\jazzer-java-seeds16162442990529093528
+INFO: found LLVMFuzzerCustomMutator (00007FF8BA0F3530). Disabling -len_control by default.
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1120183614
+INFO: Loaded 3 modules   (2048 inline 8-bit counters): 512 [000001F5E5C9C040, 000001F5E5C9C240), 512 [000001F5E5C9C240, 000001F5E5C9C440), 1024 [000001F5E5C9C440, 000001F5E5C9C840), 
+INFO: Loaded 3 PC tables (2048 PCs): 512 [000001F5E34BA0D0,000001F5E34BC0D0), 512 [000001F5E34BE0F0,000001F5E34C00F0), 1024 [000001F5E33A9B00,000001F5E33ADB00), 
+INFO:        0 files found in \\?\E:\SELab\lab4\project\.cifuzz-corpus\com.campusmarket.fuzz.SearchPriceFuzzTest\searchByPriceRange
+INFO:        0 files found in E:\SELab\lab4\project\src\test\resources\com\campusmarket\fuzz\SearchPriceFuzzTestInputs\searchByPriceRange
+INFO:        0 files found in C:\Users\Catakiki\AppData\Local\Temp\jazzer-java-seeds16162442990529093528
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: A corpus is not provided, starting from an empty corpus
+#2	INITED cov: 117 ft: 117 corp: 1/1b exec/s: 0 rss: 892Mb
+#3	NEW    cov: 134 ft: 134 corp: 2/3b lim: 4 exec/s: 0 rss: 892Mb L: 2/2 MS: 2 CopyPart-Custom-
+#4	NEW    cov: 141 ft: 144 corp: 3/5b lim: 4 exec/s: 0 rss: 893Mb L: 2/2 MS: 2 ChangeByte-Custom-
+#16	NEW    cov: 141 ft: 146 corp: 4/8b lim: 4 exec/s: 0 rss: 893Mb L: 3/3 MS: 4 ChangeBit-Custom-CrossOver-Custom-
+#22	NEW    cov: 141 ft: 148 corp: 5/12b lim: 4 exec/s: 0 rss: 893Mb L: 4/4 MS: 2 CopyPart-Custom-
+#26	NEW    cov: 141 ft: 150 corp: 6/16b lim: 4 exec/s: 0 rss: 893Mb L: 4/4 MS: 8 ChangeByte-Custom-CrossOver-Custom-CopyPart-Custom-CopyPart-Custom-
+#64	NEW    cov: 141 ft: 170 corp: 7/19b lim: 4 exec/s: 0 rss: 893Mb L: 3/4 MS: 6 CopyPart-Custom-ChangeByte-Custom-EraseBytes-Custom-
+#146	REDUCE cov: 141 ft: 170 corp: 7/18b lim: 4 exec/s: 0 rss: 893Mb L: 3/4 MS: 4 ChangeByte-Custom-EraseBytes-Custom-
+INFO: Instrumented com.campusmarket.exception.ErrorCode (took 9 ms, size +26%)
+#154	NEW    cov: 145 ft: 183 corp: 8/21b lim: 4 exec/s: 0 rss: 893Mb L: 3/4 MS: 6 ChangeBinInt-Custom-CopyPart-Custom-ShuffleBytes-Custom-
+#157	REDUCE cov: 148 ft: 187 corp: 9/25b lim: 4 exec/s: 0 rss: 893Mb L: 4/4 MS: 6 CopyPart-Custom-ChangeBinInt-Custom-CMP-Custom- DE: "\000\000\000\000"-
+#214	NEW    cov: 149 ft: 191 corp: 10/29b lim: 4 exec/s: 0 rss: 893Mb L: 4/4 MS: 4 ChangeBinInt-Custom-CrossOver-Custom-
+#230	REDUCE cov: 149 ft: 191 corp: 10/28b lim: 4 exec/s: 0 rss: 893Mb L: 3/4 MS: 2 CrossOver-Custom-
+#246	NEW    cov: 149 ft: 211 corp: 11/31b lim: 4 exec/s: 0 rss: 893Mb L: 3/4 MS: 2 EraseBytes-Custom-
+#308	NEW    cov: 149 ft: 231 corp: 12/34b lim: 4 exec/s: 0 rss: 893Mb L: 3/4 MS: 4 InsertByte-Custom-InsertByte-Custom-
+#311	NEW    cov: 149 ft: 247 corp: 13/38b lim: 4 exec/s: 0 rss: 893Mb L: 4/4 MS: 6 ShuffleBytes-Custom-ShuffleBytes-Custom-CopyPart-Custom-
+#322	REDUCE cov: 149 ft: 247 corp: 13/37b lim: 4 exec/s: 0 rss: 893Mb L: 2/4 MS: 2 EraseBytes-Custom-
+#529	NEW    cov: 149 ft: 249 corp: 14/43b lim: 6 exec/s: 0 rss: 893Mb L: 6/6 MS: 4 ShuffleBytes-Custom-CMP-Custom- DE: "\001\000"-
+#869	REDUCE cov: 149 ft: 249 corp: 14/42b lim: 8 exec/s: 0 rss: 893Mb L: 5/5 MS: 10 ChangeByte-Custom-CopyPart-Custom-CrossOver-Custom-ChangeByte-Custom-PersAutoDict-Custom- DE: "\001\000"-
+#1006	REDUCE cov: 149 ft: 249 corp: 14/41b lim: 8 exec/s: 0 rss: 893Mb L: 3/5 MS: 4 ChangeBinInt-Custom-EraseBytes-Custom-
+#1316	NEW    cov: 149 ft: 251 corp: 15/50b lim: 11 exec/s: 0 rss: 893Mb L: 9/9 MS: 10 ChangeBinInt-Custom-ChangeBit-Custom-ChangeByte-Custom-InsertByte-Custom-CopyPart-Custom-
+#1906	REDUCE cov: 149 ft: 251 corp: 15/49b lim: 14 exec/s: 0 rss: 893Mb L: 2/9 MS: 10 PersAutoDict-Custom-CrossOver-Custom-ChangeByte-Custom-EraseBytes-Custom-EraseBytes-Custom- DE: "\001\000"-
+#2237	NEW    cov: 149 ft: 253 corp: 16/66b lim: 17 exec/s: 0 rss: 895Mb L: 17/17 MS: 2 CMP-Custom- DE: "\000\000\000\000\000\000\000\000"-
+MS: 10 CopyPart-Custom-EraseBytes-Custom-InsertByte-Custom-PersAutoDict-Custom-CopyPart-Custom- DE: "\000\000\000\000\000\000\000\000"-; base unit: 61fe7d881e636f2ebbd44872311fa2458e0254bd
+0x8a,0x8a,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x43,0x1,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x1,
+\212\212\000\000\000\000\000\000\000\000C\001\000\000\000\000\000\000\000\001
+artifact_prefix='E:\SELab\lab4\project\src\test\resources\com\campusmarket\fuzz\SearchPriceFuzzTestInputs\searchByPriceRange\'; Test unit written to E:\SELab\lab4\project\src\test\resources\com\campusmarket\fuzz\SearchPriceFuzzTestInputs\searchByPriceRange\crash-d2d216d87c35c688a7cd3f1a07fe0c39c28888cf
+Base64: iooAAAAAAAAAAEMBAAAAAAAAAAE=
+#2672	REDUCE cov: 149 ft: 256 corp: 17/86b lim: 21 exec/s: 0 rss: 896Mb L: 20/20 MS: 10 CopyPart-Custom-EraseBytes-Custom-InsertByte-Custom-PersAutoDict-Custom-CopyPart-Custom- DE: "\000\000\000\000\000\000\000\000"-
+MS: 8 InsertByte-Custom-EraseBytes-Custom-CrossOver-Custom-InsertRepeatedBytes-Custom-; base unit: adc83b19e793491b1c6ea0fd8b46cd9f32e592fc
+0x8a,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,0xd1,
+\212\321\321\321\321\321\321\321\321\321\321\321\321\321\321\321\321\321\321\321
+artifact_prefix='E:\SELab\lab4\project\src\test\resources\com\campusmarket\fuzz\SearchPriceFuzzTestInputs\searchByPriceRange\'; Test unit written to E:\SELab\lab4\project\src\test\resources\com\campusmarket\fuzz\SearchPriceFuzzTestInputs\searchByPriceRange\crash-f6f5b94c605bdf107b5c0dc162f0359c02b8af01
+Base64: itHR0dHR0dHR0dHR0dHR0dHR0dE=
+
+== Java Exception: java.lang.ArithmeticException: Overflow
+	at java.base/java.math.BigDecimal.longValueExact(BigDecimal.java:3650)
+	at com.campusmarket.util.Money.toCents(Money.java:73)
+	at com.campusmarket.repository.ItemRepository.search(ItemRepository.java:129)
+	at com.campusmarket.service.ItemService.search(ItemService.java:200)
+	at com.campusmarket.fuzz.SearchPriceFuzzTest.searchByPriceRange(SearchPriceFuzzTest.java:45)
+DEDUP_TOKEN: f0e38d093339442a
+
+== Java Exception: java.lang.ArithmeticException: Overflow
+	at java.base/java.math.BigDecimal.longValueExact(BigDecimal.java:3650)
+	at com.campusmarket.util.Money.toCents(Money.java:73)
+	at com.campusmarket.repository.ItemRepository.search(ItemRepository.java:125)
+	at com.campusmarket.service.ItemService.search(ItemService.java:200)
+	at com.campusmarket.fuzz.SearchPriceFuzzTest.searchByPriceRange(SearchPriceFuzzTest.java:45)
+DEDUP_TOKEN: ca205eb14cf0e20a
+#3903	NEW    cov: 149 ft: 258 corp: 18/119b lim: 33 exec/s: 0 rss: 899Mb L: 33/33 MS: 2 InsertRepeatedBytes-Custom-
+#7777	REDUCE cov: 149 ft: 258 corp: 18/118b lim: 68 exec/s: 7777 rss: 899Mb L: 19/33 MS: 8 ChangeBit-Custom-ChangeBit-Custom-EraseBytes-Custom-PersAutoDict-Custom- DE: "\000\000\000\000"-
+MS: 2 InsertRepeatedBytes-Custom-; base unit: c1ab4bb47f34064ac49fe55c544a40395a60ac40
+0xfa,0xf3,0xf3,0xf3,0xf3,0xf3,0xf3,0xf3,0xf3,0xf3,0xf3,0xf3,0xf3,0xf3,0xf3,0xf3,0xfa,0x8a,0x1,
+\372\363\363\363\363\363\363\363\363\363\363\363\363\363\363\363\372\212\001
+artifact_prefix='E:\SELab\lab4\project\src\test\resources\com\campusmarket\fuzz\SearchPriceFuzzTestInputs\searchByPriceRange\'; Test unit written to E:\SELab\lab4\project\src\test\resources\com\campusmarket\fuzz\SearchPriceFuzzTestInputs\searchByPriceRange\crash-1777f7ef413be5af0120e62069246353f6a36602
+Base64: +vPz8/Pz8/Pz8/Pz8/Pz8/qKAQ==
+
+== Java Exception: java.lang.ArithmeticException: Overflow
+	at java.base/java.math.BigDecimal$LongOverflow.check(BigDecimal.java:3670)
+	at java.base/java.math.BigDecimal.longValueExact(BigDecimal.java:3655)
+	at com.campusmarket.util.Money.toCents(Money.java:73)
+	at com.campusmarket.repository.ItemRepository.search(ItemRepository.java:129)
+	at com.campusmarket.service.ItemService.search(ItemService.java:200)
+	at com.campusmarket.fuzz.SearchPriceFuzzTest.searchByPriceRange(SearchPriceFuzzTest.java:45)
+DEDUP_TOKEN: 6187d2941febd53f
+#14633	NEW    cov: 149 ft: 260 corp: 19/247b lim: 135 exec/s: 14633 rss: 899Mb L: 129/129 MS: 2 InsertRepeatedBytes-Custom-
+#22476	REDUCE cov: 149 ft: 260 corp: 19/246b lim: 212 exec/s: 11238 rss: 899Mb L: 3/129 MS: 6 EraseBytes-Custom-ChangeBinInt-Custom-InsertByte-Custom-
+#32768	pulse  cov: 149 ft: 260 corp: 19/246b lim: 309 exec/s: 16384 rss: 899Mb
+#65536	pulse  cov: 149 ft: 260 corp: 19/246b lim: 634 exec/s: 16384 rss: 899Mb
+MS: 4 ChangeByte-Custom-InsertRepeatedBytes-Custom-; base unit: adc83b19e793491b1c6ea0fd8b46cd9f32e592fc
+0x30,0x97,0x97,0x97,0x97,0x97,0x97,0x97,0x97,0x97,0x97,0x97,0x97,0x97,0x97,0x97,0x97,0x97,
+0\227\227\227\227\227\227\227\227\227\227\227\227\227\227\227\227\227
+artifact_prefix='E:\SELab\lab4\project\src\test\resources\com\campusmarket\fuzz\SearchPriceFuzzTestInputs\searchByPriceRange\'; Test unit written to E:\SELab\lab4\project\src\test\resources\com\campusmarket\fuzz\SearchPriceFuzzTestInputs\searchByPriceRange\crash-1a61e5bac28b4b7d8ca88d17fa5f547592bc76b2
+Base64: MJeXl5eXl5eXl5eXl5eXl5eX
+
+== Java Exception: java.lang.ArithmeticException: Overflow
+	at java.base/java.math.BigDecimal$LongOverflow.check(BigDecimal.java:3670)
+	at java.base/java.math.BigDecimal.longValueExact(BigDecimal.java:3655)
+	at com.campusmarket.util.Money.toCents(Money.java:73)
+	at com.campusmarket.repository.ItemRepository.search(ItemRepository.java:125)
+	at com.campusmarket.service.ItemService.search(ItemService.java:200)
+	at com.campusmarket.fuzz.SearchPriceFuzzTest.searchByPriceRange(SearchPriceFuzzTest.java:45)
+DEDUP_TOKEN: 32b8058ef7098de8
+#131072	pulse  cov: 149 ft: 260 corp: 19/246b lim: 1290 exec/s: 16384 rss: 899Mb
+#262144	pulse  cov: 149 ft: 260 corp: 19/246b lim: 2589 exec/s: 17476 rss: 899Mb
+#402094	REDUCE cov: 149 ft: 260 corp: 19/245b lim: 3986 exec/s: 17482 rss: 899Mb L: 18/129 MS: 6 ShuffleBytes-Custom-EraseBytes-Custom-ChangeBinInt-Custom-
+#524288	pulse  cov: 149 ft: 260 corp: 19/245b lim: 4096 exec/s: 18078 rss: 899Mb
+#1048576	pulse  cov: 149 ft: 260 corp: 19/245b lim: 4096 exec/s: 18078 rss: 899Mb
+#1089639	DONE   cov: 149 ft: 260 corp: 19/245b lim: 4096 exec/s: 17862 rss: 899Mb
+###### Recommended dictionary. ######
+"\000\000\000\000" # Uses: 28618
+"\001\000" # Uses: 35653
+"\000\000\000\000\000\000\000\000" # Uses: 24400
+###### End of recommended dictionary. ######
+Done 1089639 runs in 61 second(s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 64.65 s -- in com.campusmarket.fuzz.SearchPriceFuzzTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:07 min
+[INFO] Finished at: 2026-12-03T15:02:18+08:00
+[INFO] ------------------------------------------------------------------------

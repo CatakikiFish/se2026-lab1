@@ -1,0 +1,135 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.campusmarket:campus-market >-------------------
+[INFO] Building 校园二手交易平台 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (google-style) @ campus-market ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ campus-market ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ campus-market ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ campus-market ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ campus-market ---
+[INFO] Copying 10 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ campus-market ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 15 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ campus-market ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.campusmarket.fuzz.ItemFormFuzzTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\Catakiki\AppData\Local\Temp\byteBuddyAgent13370102055863730822.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+INFO: Loaded 773 hooks from com.code_intelligence.jazzer.runtime.TraceCmpHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.runtime.TraceDivHooks
+INFO: Loaded 2 hooks from com.code_intelligence.jazzer.runtime.TraceIndirHooks
+INFO: Loaded 4 hooks from com.code_intelligence.jazzer.runtime.NativeLibHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.runtime.JazzerApiHooks
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.BigDecimal
+INFO: Loaded 2 hooks from com.code_intelligence.jazzer.sanitizers.ClojureLangHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.sanitizers.Deserialization
+INFO: Loaded 24 hooks from com.code_intelligence.jazzer.sanitizers.ExpressionLanguageInjection
+INFO: Loaded 31 hooks from com.code_intelligence.jazzer.sanitizers.FilePathTraversal
+INFO: Loaded 70 hooks from com.code_intelligence.jazzer.sanitizers.LdapInjection
+INFO: Loaded 46 hooks from com.code_intelligence.jazzer.sanitizers.NamingContextLookup
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.OsCommandInjection
+INFO: Loaded 48 hooks from com.code_intelligence.jazzer.sanitizers.ReflectiveCall
+INFO: Loaded 8 hooks from com.code_intelligence.jazzer.sanitizers.RegexInjection
+INFO: Loaded 16 hooks from com.code_intelligence.jazzer.sanitizers.RegexRoadblocks
+INFO: Loaded 12 hooks from com.code_intelligence.jazzer.sanitizers.ScriptEngineInjection
+INFO: Loaded 3 hooks from com.code_intelligence.jazzer.sanitizers.ServerSideRequestForgery
+INFO: Loaded 43 hooks from com.code_intelligence.jazzer.sanitizers.SqlInjection
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.TemplateInjection
+INFO: Loaded 63 hooks from com.code_intelligence.jazzer.sanitizers.UnsafeSanitizer
+INFO: Loaded 6 hooks from com.code_intelligence.jazzer.sanitizers.XPathInjection
+INFO: Loaded 20 hooks from com.code_intelligence.jazzer.sanitizers.XmlParserSsrfGuidance
+INFO: Instrumented com.campusmarket.model.OperationLog (took 77 ms, size +6%)
+INFO: Instrumented com.campusmarket.model.LogType (took 12 ms, size +19%)
+INFO: Instrumented com.campusmarket.util.Times (took 12 ms, size +14%)
+INFO: Instrumented com.campusmarket.model.Role (took 7 ms, size +31%)
+INFO: Instrumented org.mindrot.jbcrypt.BCrypt (took 30 ms, size +8%)
+INFO: Instrumented com.campusmarket.repository.Database$RowMapper (took 0 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.Guards (took 12 ms, size +17%)
+INFO: Instrumented com.campusmarket.service.StatsService (took 7 ms, size +13%)
+INFO: Instrumented com.campusmarket.repository.ReportRepository (took 7 ms, size +8%)
+INFO: Instrumented com.campusmarket.service.ReportService (took 17 ms, size +11%)
+INFO: New number of coverage counters: 1024
+INFO: Instrumented com.campusmarket.service.ReservationService (took 25 ms, size +9%)
+INFO: Instrumented com.campusmarket.service.IdempotencyGuard (took 2 ms, size +17%)
+INFO: Instrumented com.campusmarket.model.ItemStatus (took 6 ms, size +32%)
+INFO: Instrumented com.campusmarket.service.ItemService (took 19 ms, size +9%)
+INFO: Instrumented com.campusmarket.service.PasswordHasher (took 4 ms, size +31%)
+INFO: Instrumented com.campusmarket.service.AuthService (took 7 ms, size +14%)
+INFO: Instrumented com.campusmarket.repository.LogRepository (took 5 ms, size +10%)
+INFO: Instrumented com.campusmarket.service.LogService (took 3 ms, size +9%)
+INFO: Instrumented com.campusmarket.repository.RequestRepository (took 3 ms, size +5%)
+INFO: Instrumented com.campusmarket.repository.ReservationRepository (took 11 ms, size +7%)
+INFO: New number of coverage counters: 2048
+INFO: Instrumented com.campusmarket.repository.ItemRepository (took 13 ms, size +11%)
+INFO: Instrumented com.campusmarket.repository.UserRepository (took 4 ms, size +4%)
+INFO: Instrumented com.campusmarket.repository.SqlScript (took 2 ms, size +77%)
+INFO: Instrumented com.campusmarket.repository.Database$UniqueViolationException (took 1 ms, size +14%)
+INFO: Instrumented com.campusmarket.exception.DataAccessException (took 1 ms, size +17%)
+INFO: Instrumented com.campusmarket.repository.Database (took 16 ms, size +17%)
+INFO: Instrumented com.campusmarket.model.User (took 7 ms, size +7%)
+INFO: Instrumented com.campusmarket.AppContext (took 6 ms, size +5%)
+INFO: Instrumented com.campusmarket.exception.BusinessException (took 4 ms, size +10%)
+INFO: Instrumented com.campusmarket.fuzz.ItemFormFuzzTest (took 3 ms, size +9%)
+WARN: JUnit arguments of type(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl with value(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl@770d4269 can not be serialized as fuzzing inputs. Skipped.
+INFO: Instrumented com.campusmarket.model.Category (took 19 ms, size +27%)
+INFO: Instrumented com.campusmarket.model.ItemForm (took 22 ms, size +6%)
+INFO: Instrumented com.campusmarket.exception.ErrorCode (took 14 ms, size +26%)
+INFO: found LLVMFuzzerCustomMutator (00007FF8BA0F3530). Disabling -len_control by default.
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3534409345
+INFO: Loaded 3 modules   (2048 inline 8-bit counters): 512 [00000167F9560040, 00000167F9560240), 512 [00000167F9560240, 00000167F9560440), 1024 [00000167F9560440, 00000167F9560840), 
+INFO: Loaded 3 PC tables (2048 PCs): 512 [00000167F9D1D1A0,00000167F9D1F1A0), 512 [00000167F9D211C0,00000167F9D231C0), 1024 [00000167FA3BFB80,00000167FA3C3B80), 
+INFO:       11 files found in \\?\E:\SELab\lab4\project\.cifuzz-corpus\com.campusmarket.fuzz.ItemFormFuzzTest\saveArbitraryDraft
+INFO:        0 files found in E:\SELab\lab4\project\src\test\resources\com\campusmarket\fuzz\ItemFormFuzzTestInputs\saveArbitraryDraft
+INFO:        0 files found in C:\Users\Catakiki\AppData\Local\Temp\jazzer-java-seeds12879042501012031287
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 11 min: 1b max: 53b total: 161b rss: 891Mb
+INFO: using inputs from: \\?\E:\SELab\lab4\project\.cifuzz-corpus\com.campusmarket.fuzz.ItemFormFuzzTest\saveArbitraryDraft
+INFO: using inputs from: E:\SELab\lab4\project\src\test\resources\com\campusmarket\fuzz\ItemFormFuzzTestInputs\saveArbitraryDraft
+INFO: using inputs from: C:\Users\Catakiki\AppData\Local\Temp\jazzer-java-seeds12879042501012031287
+INFO: Instrumented com.campusmarket.util.Money (took 10 ms, size +42%)
+INFO: Instrumented com.campusmarket.service.ItemService$ValidForm (took 7 ms, size +7%)
+INFO: Instrumented com.campusmarket.model.Item (took 14 ms, size +5%)
+#12	INITED cov: 171 ft: 178 corp: 10/132b exec/s: 0 rss: 892Mb
+#65536	pulse  cov: 171 ft: 178 corp: 10/132b lim: 697 exec/s: 32768 rss: 906Mb
+#131072	pulse  cov: 171 ft: 178 corp: 10/132b lim: 1350 exec/s: 43690 rss: 906Mb
+#262144	pulse  cov: 171 ft: 178 corp: 10/132b lim: 2655 exec/s: 37449 rss: 906Mb
+#524288	pulse  cov: 171 ft: 178 corp: 10/132b lim: 4096 exec/s: 40329 rss: 906Mb
+#1048576	pulse  cov: 171 ft: 178 corp: 10/132b lim: 4096 exec/s: 41943 rss: 906Mb
+#2097152	pulse  cov: 171 ft: 178 corp: 10/132b lim: 4096 exec/s: 42799 rss: 906Mb
+#2558347	DONE   cov: 171 ft: 178 corp: 10/132b lim: 4096 exec/s: 41940 rss: 906Mb
+Done 2558347 runs in 61 second(s)
+保存成功 347990 次，业务提示 2210358 次
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 64.37 s -- in com.campusmarket.fuzz.ItemFormFuzzTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:08 min
+[INFO] Finished at: 2026-12-03T15:06:20+08:00
+[INFO] ------------------------------------------------------------------------

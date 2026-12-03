@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LogType.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.model</a> &gt; <span class="el_source">LogType.java</span></div><h1>LogType.java</h1><pre class="source lang-java linenums">package com.campusmarket.model;
+
+/**
+ * 操作日志类型，覆盖需求 REQ-012 列出的全部关键操作。
+ */
+<span class="nc" id="L6">public enum LogType {</span>
+<span class="nc" id="L7">  REGISTER(&quot;用户注册&quot;),</span>
+<span class="nc" id="L8">  SAVE_DRAFT(&quot;保存草稿&quot;),</span>
+<span class="nc" id="L9">  SUBMIT_REVIEW(&quot;提交审核&quot;),</span>
+<span class="nc" id="L10">  REVIEW_PASS(&quot;审核通过&quot;),</span>
+<span class="nc" id="L11">  REVIEW_REJECT(&quot;审核驳回&quot;),</span>
+<span class="nc" id="L12">  UPDATE_ITEM(&quot;修改商品&quot;),</span>
+<span class="nc" id="L13">  OFF_SHELF(&quot;卖家下架&quot;),</span>
+<span class="nc" id="L14">  RESERVE(&quot;发起预约&quot;),</span>
+<span class="nc" id="L15">  CONFIRM(&quot;确认预约&quot;),</span>
+<span class="nc" id="L16">  REJECT(&quot;拒绝预约&quot;),</span>
+<span class="nc" id="L17">  CANCEL(&quot;取消预约&quot;),</span>
+<span class="nc" id="L18">  TERMINATE(&quot;终止交易&quot;),</span>
+<span class="nc" id="L19">  COMPLETE(&quot;确认完成&quot;),</span>
+<span class="nc" id="L20">  EXPIRE(&quot;超时释放&quot;),</span>
+<span class="nc" id="L21">  REPORT(&quot;提交举报&quot;),</span>
+<span class="nc" id="L22">  REPORT_DISMISS(&quot;驳回举报&quot;),</span>
+<span class="nc" id="L23">  FORCE_OFF_SHELF(&quot;违规下架&quot;);</span>
+
+  private final String label;
+
+<span class="nc" id="L27">  LogType(String label) {</span>
+<span class="nc" id="L28">    this.label = label;</span>
+<span class="nc" id="L29">  }</span>
+
+  /** 返回中文名称。 */
+  public String label() {
+<span class="nc" id="L33">    return label;</span>
+  }
+
+  @Override
+  public String toString() {
+<span class="nc" id="L38">    return label;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

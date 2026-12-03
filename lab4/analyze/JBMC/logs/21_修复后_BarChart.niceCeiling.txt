@@ -1,0 +1,91 @@
+$ jbmc com.campusmarket.ui.admin.BarChart --classpath E:/SELab/lab4/project/target/classes --function com.campusmarket.ui.admin.BarChart.niceCeiling --disable-uncaught-exception-check --unwind 64 --unwinding-assertions
+JBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 windows
+Parsing ...
+Trying to load Java main class: com.campusmarket.ui.admin.BarChart
+Found Java main class: com.campusmarket.ui.admin.BarChart
+Converting
+stub class symbol java::java.lang.Object already exists
+Java: added 167 String or Class constant symbols
+Generating GOTO Program
+Running GOTO functions transformation passes
+Running with 16 object bits, 48 offset bits (default)
+Starting Bounded Model Checking
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 1 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 2 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 3 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 4 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 5 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 6 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 7 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 8 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 9 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 10 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 11 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 12 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 13 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 14 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 15 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 16 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 17 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 18 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 19 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 20 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 21 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 22 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 23 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 24 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 25 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 26 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 27 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 28 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 29 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 30 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 31 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 32 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 33 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 34 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 35 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 36 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 37 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 38 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 39 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 40 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 41 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 42 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 43 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 44 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 45 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 46 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 47 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 48 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 49 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 50 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 51 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 52 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 53 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 54 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 55 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 56 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 57 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 58 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 59 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Unwinding loop java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J.0 iteration 60 file com/campusmarket/ui/admin/BarChart.java line 123 function java::com.campusmarket.ui.admin.BarChart.niceCeiling:(J)J bytecode-index 14 thread 0
+Runtime Symex: 0.0197689s
+size of program expression: 392 steps
+simple slicing removed 0 assignments
+Generated 0 VCC(s), 0 remaining after simplification
+Runtime Postprocess Equation: 2.66e-05s
+
+** Results:
+[array-create-negative-size.1] Array size should be >= 0: SUCCESS
+[array-create-negative-size.2] Array size should be >= 0: SUCCESS
+[array-create-negative-size.3] Array size should be >= 0: SUCCESS
+[array-create-negative-size.4] Array size should be >= 0: SUCCESS
+[array-create-negative-size.5] Array size should be >= 0: SUCCESS
+[array-create-negative-size.6] Array size should be >= 0: SUCCESS
+[array-create-negative-size.7] Array size should be >= 0: SUCCESS
+[array-create-negative-size.8] Array size should be >= 0: SUCCESS
+[array-create-negative-size.9] Array size should be >= 0: SUCCESS
+
+** 0 of 9 failed (1 iterations)
+VERIFICATION SUCCESSFUL

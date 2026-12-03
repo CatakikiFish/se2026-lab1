@@ -1,0 +1,73 @@
+diff --git a/src/main/java/com/campusmarket/model/ItemQuery.java b/src/main/java/com/campusmarket/model/ItemQuery.java
+index aa5bc5d..319aa46 100644
+--- a/src/main/java/com/campusmarket/model/ItemQuery.java
++++ b/src/main/java/com/campusmarket/model/ItemQuery.java
+@@ -29,7 +29,7 @@ public record ItemQuery(String keyword, Category category, BigDecimal minPrice,
+         ? EnumSet.of(ItemStatus.PUBLISHED) : EnumSet.copyOf(statuses);
+     sort = sort == null ? Sort.NEWEST : sort;
+     page = Math.max(page, 1);
+-    size = size <= 0 ? DEFAULT_SIZE : size;
++    size = size < 0 ? DEFAULT_SIZE : size;
+   }
+ 
+   /** 默认条件：已发布的商品，按最新发布排序，第一页。 */
+diff --git a/src/main/java/com/campusmarket/repository/Database.java b/src/main/java/com/campusmarket/repository/Database.java
+index df71c82..b44dfb4 100644
+--- a/src/main/java/com/campusmarket/repository/Database.java
++++ b/src/main/java/com/campusmarket/repository/Database.java
+@@ -206,7 +206,14 @@ public final class Database implements AutoCloseable {
+ 
+   /** 查询单个整数值（例如 COUNT、SUM），NULL 视为 0。 */
+   public long queryLong(String sql, Object... params) {
+-    return queryOne(sql, rs -> rs.getLong(1), params).orElse(0L);
++    return inTransaction(() -> {
++      try {
++        ResultSet rs = prepare(sql, params, false).executeQuery();
++        return rs.next() ? rs.getLong(1) : 0L;
++      } catch (SQLException e) {
++        throw translate(sql, e);
++      }
++    });
+   }
+ 
+   private PreparedStatement prepare(String sql, Object[] params, boolean keys)
+diff --git a/src/main/java/com/campusmarket/repository/ItemRepository.java b/src/main/java/com/campusmarket/repository/ItemRepository.java
+index 43712e8..fb469aa 100644
+--- a/src/main/java/com/campusmarket/repository/ItemRepository.java
++++ b/src/main/java/com/campusmarket/repository/ItemRepository.java
+@@ -137,7 +137,7 @@ public class ItemRepository {
+       long total = db.queryLong("SELECT COUNT(*) FROM items i" + where, params.toArray());
+       List<Object> pageParams = new ArrayList<>(params);
+       pageParams.add(query.size());
+-      pageParams.add((long) (query.page() - 1) * query.size());
++      pageParams.add((long) ((query.page() - 1) * query.size()));
+       List<Item> rows = db.query(SELECT + where + order + " LIMIT ? OFFSET ?",
+           ItemRepository::map, pageParams.toArray());
+       return new PageResult<>(rows, total, query.page(), query.size());
+diff --git a/src/main/java/com/campusmarket/service/LogService.java b/src/main/java/com/campusmarket/service/LogService.java
+index 5f232b2..cbf9cec 100644
+--- a/src/main/java/com/campusmarket/service/LogService.java
++++ b/src/main/java/com/campusmarket/service/LogService.java
+@@ -44,8 +44,8 @@ public class LogService {
+    */
+   public void record(User actor, LogType type, String targetType, long targetId, Long itemId,
+       String from, String to, String reason) {
++    String operatorName = actor.nickname() + "（" + actor.account() + "）";
+     Long operatorId = actor == null ? null : actor.id();
+-    String operatorName = actor == null ? SYSTEM : actor.nickname() + "（" + actor.account() + "）";
+     logs.insert(new OperationLog(0, operatorId, operatorName, type, targetType, targetId, itemId,
+         from, to, reason, LocalDateTime.now(clock)));
+   }
+diff --git a/src/main/java/com/campusmarket/service/StatsService.java b/src/main/java/com/campusmarket/service/StatsService.java
+index 57a2020..1183d33 100644
+--- a/src/main/java/com/campusmarket/service/StatsService.java
++++ b/src/main/java/com/campusmarket/service/StatsService.java
+@@ -62,7 +62,7 @@ public class StatsService {
+           continue;
+         }
+         long itemCount = counts.getOrDefault(c, 0L);
+-        long[] done = completed.getOrDefault(c, new long[] {0, 0});
++        long[] done = completed.getOrDefault(c, new long[] {0});
+         rows.add(new PlatformStats.CategoryRow(c, itemCount, done[0], Money.fromCents(done[1])));
+         totalItems += itemCount;
+         totalCompleted += done[0];

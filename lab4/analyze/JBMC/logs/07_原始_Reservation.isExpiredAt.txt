@@ -1,0 +1,130 @@
+$ jbmc com.campusmarket.model.Reservation --classpath E:/SELab/_build/lab4/original/target/classes --function com.campusmarket.model.Reservation.isExpiredAt --disable-uncaught-exception-check --unwind 5
+JBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 windows
+Parsing ...
+Trying to load Java main class: com.campusmarket.model.Reservation
+Found Java main class: com.campusmarket.model.Reservation
+Converting
+stub class symbol java::java.lang.Object already exists
+Java: added 60 String or Class constant symbols
+Generating GOTO Program
+Running GOTO functions transformation passes
+Running with 16 object bits, 48 offset bits (default)
+Starting Bounded Model Checking
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ReservationStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.CancelType.<clinit_wrapper> iteration 1
+Runtime Symex: 0.0356608s
+size of program expression: 1418 steps
+simple slicing removed 28 assignments
+Generated 59 VCC(s), 1 remaining after simplification
+Runtime Postprocess Equation: 8.27e-05s
+Passing problem to string refinement loop with MiniSAT 2.2.1 without simplifier
+converting SSA
+Runtime Convert SSA: 0.0022432s
+Running string refinement loop with MiniSAT 2.2.1 without simplifier
+12352 variables, 10301 clauses
+SAT checker: instance is SATISFIABLE
+BV-Refinement: got SAT, and it simulates => SAT
+Total iterations: 1
+Runtime Solver: 0.0057433s
+Runtime decision procedure: 0.0080763s
+
+** Results:
+[array-create-negative-size.1] Array size should be >= 0: SUCCESS
+[array-create-negative-size.2] Array size should be >= 0: SUCCESS
+[array-create-negative-size.3] Array size should be >= 0: SUCCESS
+[array-create-negative-size.4] Array size should be >= 0: SUCCESS
+[array-create-negative-size.5] Array size should be >= 0: SUCCESS
+[array-create-negative-size.6] Array size should be >= 0: SUCCESS
+[array-create-negative-size.7] Array size should be >= 0: SUCCESS
+[array-create-negative-size.8] Array size should be >= 0: SUCCESS
+[array-create-negative-size.9] Array size should be >= 0: SUCCESS
+com/campusmarket/model/CancelType.java function java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.array-create-negative-size.1] line 6 Array size should be >= 0: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.array-index-out-of-bounds-high.1] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.array-index-out-of-bounds-high.2] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.array-index-out-of-bounds-high.3] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.array-index-out-of-bounds-high.4] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.array-index-out-of-bounds-high.5] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.array-index-out-of-bounds-low.1] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.array-index-out-of-bounds-low.2] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.array-index-out-of-bounds-low.3] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.array-index-out-of-bounds-low.4] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.array-index-out-of-bounds-low.5] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.null-pointer-exception.1] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.null-pointer-exception.2] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.null-pointer-exception.3] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.null-pointer-exception.4] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.CancelType.$values:()[Lcom/campusmarket/model/CancelType;.null-pointer-exception.5] line 6 Null pointer check: SUCCESS
+
+com/campusmarket/model/CancelType.java function java::com.campusmarket.model.CancelType.<clinit>:()V
+[java::com.campusmarket.model.CancelType.<clinit>:()V.null-pointer-exception.1] line 7 Null pointer check: SUCCESS
+[java::com.campusmarket.model.CancelType.<clinit>:()V.null-pointer-exception.2] line 8 Null pointer check: SUCCESS
+[java::com.campusmarket.model.CancelType.<clinit>:()V.null-pointer-exception.3] line 9 Null pointer check: SUCCESS
+[java::com.campusmarket.model.CancelType.<clinit>:()V.null-pointer-exception.4] line 10 Null pointer check: SUCCESS
+[java::com.campusmarket.model.CancelType.<clinit>:()V.null-pointer-exception.5] line 11 Null pointer check: SUCCESS
+
+com/campusmarket/model/CancelType.java function java::com.campusmarket.model.CancelType.<init>:(Ljava/lang/String;ILjava/lang/String;)V
+[java::com.campusmarket.model.CancelType.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.1] line 15 Null pointer check: SUCCESS
+[java::com.campusmarket.model.CancelType.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.2] line 16 Null pointer check: SUCCESS
+
+com/campusmarket/model/Reservation.java function java::com.campusmarket.model.Reservation.isExpiredAt:(Ljava/time/LocalDateTime;)Z
+[java::com.campusmarket.model.Reservation.isExpiredAt:(Ljava/time/LocalDateTime;)Z.null-pointer-exception.1] line 38 Null pointer check: SUCCESS
+[java::com.campusmarket.model.Reservation.isExpiredAt:(Ljava/time/LocalDateTime;)Z.null-pointer-exception.2] line 38 Null pointer check: SUCCESS
+[java::com.campusmarket.model.Reservation.isExpiredAt:(Ljava/time/LocalDateTime;)Z.null-pointer-exception.3] line 38 Null pointer check: FAILURE
+
+com/campusmarket/model/ReservationStatus.java function java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.array-create-negative-size.1] line 6 Array size should be >= 0: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.array-index-out-of-bounds-high.1] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.array-index-out-of-bounds-high.2] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.array-index-out-of-bounds-high.3] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.array-index-out-of-bounds-high.4] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.array-index-out-of-bounds-low.1] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.array-index-out-of-bounds-low.2] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.array-index-out-of-bounds-low.3] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.array-index-out-of-bounds-low.4] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.null-pointer-exception.1] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.null-pointer-exception.2] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.null-pointer-exception.3] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.$values:()[Lcom/campusmarket/model/ReservationStatus;.null-pointer-exception.4] line 6 Null pointer check: SUCCESS
+
+com/campusmarket/model/ReservationStatus.java function java::com.campusmarket.model.ReservationStatus.<clinit>:()V
+[java::com.campusmarket.model.ReservationStatus.<clinit>:()V.null-pointer-exception.1] line 7 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.<clinit>:()V.null-pointer-exception.2] line 8 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.<clinit>:()V.null-pointer-exception.3] line 9 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.<clinit>:()V.null-pointer-exception.4] line 10 Null pointer check: SUCCESS
+
+com/campusmarket/model/ReservationStatus.java function java::com.campusmarket.model.ReservationStatus.<init>:(Ljava/lang/String;ILjava/lang/String;)V
+[java::com.campusmarket.model.ReservationStatus.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.1] line 14 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ReservationStatus.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.2] line 15 Null pointer check: SUCCESS
+
+** 1 of 54 failed (2 iterations)
+VERIFICATION FAILED

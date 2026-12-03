@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StatsService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.service</a> &gt; <span class="el_source">StatsService.java</span></div><h1>StatsService.java</h1><pre class="source lang-java linenums">package com.campusmarket.service;
+
+import com.campusmarket.exception.BusinessException;
+import com.campusmarket.model.Category;
+import com.campusmarket.model.ItemStatus;
+import com.campusmarket.model.PlatformStats;
+import com.campusmarket.model.User;
+import com.campusmarket.model.UserStats;
+import com.campusmarket.repository.Database;
+import com.campusmarket.repository.ItemRepository;
+import com.campusmarket.repository.ReservationRepository;
+import com.campusmarket.util.Money;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 统计服务（REQ-011）。只有“已完成”的预约计入成交件数与金额。
+ */
+public class StatsService {
+
+  private final Database db;
+  private final ItemRepository items;
+  private final ReservationRepository reservations;
+
+  /** 创建统计服务。 */
+<span class="nc" id="L30">  public StatsService(Database db, ItemRepository items, ReservationRepository reservations) {</span>
+<span class="nc" id="L31">    this.db = db;</span>
+<span class="nc" id="L32">    this.items = items;</span>
+<span class="nc" id="L33">    this.reservations = reservations;</span>
+<span class="nc" id="L34">  }</span>
+
+  /**
+   * 平台统计。
+   *
+   * @param category 分类过滤，为 null 时统计全部分类
+   * @param status 商品状态过滤，只影响商品总数，为 null 时不限
+   * @param from 起始日期（含），为 null 时不限
+   * @param to 截止日期（含），为 null 时不限
+   * @return 统计结果
+   */
+  public PlatformStats platformStats(User admin, Category category, ItemStatus status,
+      LocalDate from, LocalDate to) {
+<span class="nc" id="L47">    Guards.requireAdmin(admin);</span>
+<span class="nc bnc" id="L48" title="All 6 branches missed.">    if (from != null &amp;&amp; to != null &amp;&amp; from.isAfter(to)) {</span>
+<span class="nc" id="L49">      throw BusinessException.validation(&quot;起始日期不能晚于截止日期&quot;);</span>
+    }
+<span class="nc bnc" id="L51" title="All 2 branches missed.">    LocalDateTime start = from == null ? null : from.atStartOfDay();</span>
+<span class="nc bnc" id="L52" title="All 2 branches missed.">    LocalDateTime end = to == null ? null : to.plusDays(1).atStartOfDay();</span>
+<span class="nc" id="L53">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L54">      Map&lt;Category, Long&gt; counts = items.countByCategory(status, start, end);</span>
+<span class="nc" id="L55">      Map&lt;Category, long[]&gt; completed = reservations.completedByCategory(category, start, end);</span>
+<span class="nc" id="L56">      List&lt;PlatformStats.CategoryRow&gt; rows = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L57">      long totalItems = 0;</span>
+<span class="nc" id="L58">      long totalCompleted = 0;</span>
+<span class="nc" id="L59">      long totalCents = 0;</span>
+<span class="nc bnc" id="L60" title="All 2 branches missed.">      for (Category c : Category.values()) {</span>
+<span class="nc bnc" id="L61" title="All 4 branches missed.">        if (category != null &amp;&amp; c != category) {</span>
+<span class="nc" id="L62">          continue;</span>
+        }
+<span class="nc" id="L64">        long itemCount = counts.getOrDefault(c, 0L);</span>
+<span class="nc" id="L65">        long[] done = completed.getOrDefault(c, new long[] {0, 0});</span>
+<span class="nc" id="L66">        rows.add(new PlatformStats.CategoryRow(c, itemCount, done[0], Money.fromCents(done[1])));</span>
+<span class="nc" id="L67">        totalItems += itemCount;</span>
+<span class="nc" id="L68">        totalCompleted += done[0];</span>
+<span class="nc" id="L69">        totalCents += done[1];</span>
+      }
+<span class="nc" id="L71">      return new PlatformStats(totalItems, totalCompleted, Money.fromCents(totalCents),</span>
+<span class="nc" id="L72">          reservations.countActive(), rows);</span>
+    });
+  }
+
+  /**
+   * 个人统计：作为卖家与作为买家的汇总数据。
+   *
+   * @return 统计结果
+   */
+  public UserStats userStats(User actor) {
+<span class="nc" id="L82">    Guards.requireTrader(actor);</span>
+<span class="nc" id="L83">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L84">      Map&lt;ItemStatus, Long&gt; byStatus = items.countBySellerGroupByStatus(actor.id());</span>
+<span class="nc" id="L85">      long sold = reservations.countCompletedBySeller(actor.id());</span>
+<span class="nc" id="L86">      BigDecimal soldAmount = reservations.sumCompletedBySeller(actor.id());</span>
+<span class="nc" id="L87">      long reserved = reservations.countConfirmedByBuyer(actor.id());</span>
+<span class="nc" id="L88">      long bought = reservations.countCompletedByBuyer(actor.id());</span>
+<span class="nc" id="L89">      BigDecimal spent = reservations.sumCompletedByBuyer(actor.id());</span>
+<span class="nc" id="L90">      return new UserStats(byStatus, sold, soldAmount, reserved, bought, spent);</span>
+    });
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,2887 @@
+$ jbmc PagingHarness --classpath E:/SELab/_build/lab4/jbmc-work/harness-original;E:/SELab/_build/lab4/original/target/classes --function PagingHarness.check --disable-uncaught-exception-check --unwind 5 --trace
+JBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 windows
+Parsing ...
+Trying to load Java main class: PagingHarness
+Found Java main class: PagingHarness
+Converting
+stub class symbol java::java.lang.Object already exists
+Java: added 101 String or Class constant symbols
+Generating GOTO Program
+Running GOTO functions transformation passes
+Running with 16 object bits, 48 offset bits (default)
+Starting Bounded Model Checking
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemStatus.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemQuery$Sort.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemQuery$Sort.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemQuery$Sort.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemQuery$Sort.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemQuery$Sort.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemQuery$Sort.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemQuery$Sort.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemQuery$Sort.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemQuery$Sort.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemQuery$Sort.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.ItemQuery$Sort.<clinit_wrapper> iteration 1
+Unwinding recursion java::PagingHarness.<clinit_wrapper> iteration 1
+aborting path on assume(false) at file PagingHarness.java line 18 function java::PagingHarness.check:(IIJ)V bytecode-index 39 thread 0
+Runtime Symex: 0.0484477s
+size of program expression: 1776 steps
+simple slicing removed 98 assignments
+Generated 90 VCC(s), 2 remaining after simplification
+Runtime Postprocess Equation: 9.23e-05s
+Passing problem to string refinement loop with MiniSAT 2.2.1 without simplifier
+converting SSA
+Runtime Convert SSA: 0.002479s
+Running string refinement loop with MiniSAT 2.2.1 without simplifier
+33677 variables, 103063 clauses
+SAT checker: instance is SATISFIABLE
+BV-Refinement: got SAT, and it simulates => SAT
+Total iterations: 1
+Runtime Solver: 0.0249716s
+Runtime decision procedure: 0.0275534s
+Building error trace
+Running string refinement loop with MiniSAT 2.2.1 without simplifier
+33677 variables, 87216 clauses
+SAT checker inconsistent: instance is UNSATISFIABLE
+BV-Refinement: got UNSAT, and the proof passes => UNSAT
+Total iterations: 1
+Runtime Solver: 0.0006318s
+Runtime decision procedure: 0.0006803s
+
+** Results:
+[array-create-negative-size.1] Array size should be >= 0: SUCCESS
+[array-create-negative-size.2] Array size should be >= 0: SUCCESS
+[array-create-negative-size.3] Array size should be >= 0: SUCCESS
+[array-create-negative-size.4] Array size should be >= 0: SUCCESS
+[array-create-negative-size.5] Array size should be >= 0: SUCCESS
+[array-create-negative-size.6] Array size should be >= 0: SUCCESS
+[array-create-negative-size.7] Array size should be >= 0: SUCCESS
+[array-create-negative-size.8] Array size should be >= 0: SUCCESS
+[array-create-negative-size.9] Array size should be >= 0: SUCCESS
+function java::java.lang.String.trim:()Ljava/lang/String;
+[java::java.lang.String.trim:()Ljava/lang/String;.1] assertion: SUCCESS
+[java::java.lang.String.trim:()Ljava/lang/String;.2] assertion: SUCCESS
+[java::java.lang.String.trim:()Ljava/lang/String;.3] assertion: SUCCESS
+
+PagingHarness.java function java::PagingHarness.<clinit>:()V
+[java::PagingHarness.<clinit>:()V.null-pointer-exception.1] line 9 Null pointer check: SUCCESS
+
+PagingHarness.java function java::PagingHarness.check:(IIJ)V
+[java::PagingHarness.check:(IIJ)V.null-pointer-exception.1] line 15 Null pointer check: SUCCESS
+[java::PagingHarness.check:(IIJ)V.null-pointer-exception.2] line 16 Null pointer check: SUCCESS
+[java::PagingHarness.check:(IIJ)V.null-pointer-exception.3] line 16 Null pointer check: SUCCESS
+[java::PagingHarness.check:(IIJ)V.null-pointer-exception.4] line 16 Null pointer check: SUCCESS
+[java::PagingHarness.check:(IIJ)V.null-pointer-exception.5] line 17 Null pointer check: SUCCESS
+[java::PagingHarness.check:(IIJ)V.assertion.1] line 18 assertion at file PagingHarness.java line 18 function java::PagingHarness.check:(IIJ)V bytecode-index 39: FAILURE
+[java::PagingHarness.check:(IIJ)V.null-pointer-exception.6] line 18 Null pointer check: SUCCESS
+
+com/campusmarket/model/ItemQuery.java function java::com.campusmarket.model.ItemQuery$Sort.$values:()[Lcom/campusmarket/model/ItemQuery$Sort;
+[java::com.campusmarket.model.ItemQuery$Sort.$values:()[Lcom/campusmarket/model/ItemQuery$Sort;.array-create-negative-size.1] line 48 Array size should be >= 0: SUCCESS
+[java::com.campusmarket.model.ItemQuery$Sort.$values:()[Lcom/campusmarket/model/ItemQuery$Sort;.array-index-out-of-bounds-high.1] line 48 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ItemQuery$Sort.$values:()[Lcom/campusmarket/model/ItemQuery$Sort;.array-index-out-of-bounds-high.2] line 48 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ItemQuery$Sort.$values:()[Lcom/campusmarket/model/ItemQuery$Sort;.array-index-out-of-bounds-high.3] line 48 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ItemQuery$Sort.$values:()[Lcom/campusmarket/model/ItemQuery$Sort;.array-index-out-of-bounds-low.1] line 48 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ItemQuery$Sort.$values:()[Lcom/campusmarket/model/ItemQuery$Sort;.array-index-out-of-bounds-low.2] line 48 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ItemQuery$Sort.$values:()[Lcom/campusmarket/model/ItemQuery$Sort;.array-index-out-of-bounds-low.3] line 48 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ItemQuery$Sort.$values:()[Lcom/campusmarket/model/ItemQuery$Sort;.null-pointer-exception.1] line 48 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery$Sort.$values:()[Lcom/campusmarket/model/ItemQuery$Sort;.null-pointer-exception.2] line 48 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery$Sort.$values:()[Lcom/campusmarket/model/ItemQuery$Sort;.null-pointer-exception.3] line 48 Null pointer check: SUCCESS
+
+com/campusmarket/model/ItemQuery.java function java::com.campusmarket.model.ItemQuery$Sort.<clinit>:()V
+[java::com.campusmarket.model.ItemQuery$Sort.<clinit>:()V.null-pointer-exception.1] line 49 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery$Sort.<clinit>:()V.null-pointer-exception.2] line 50 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery$Sort.<clinit>:()V.null-pointer-exception.3] line 51 Null pointer check: SUCCESS
+
+com/campusmarket/model/ItemQuery.java function java::com.campusmarket.model.ItemQuery$Sort.<init>:(Ljava/lang/String;ILjava/lang/String;)V
+[java::com.campusmarket.model.ItemQuery$Sort.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.1] line 55 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery$Sort.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.2] line 56 Null pointer check: SUCCESS
+
+com/campusmarket/model/ItemQuery.java function java::com.campusmarket.model.ItemQuery.<init>:(Ljava/lang/String;Lcom/campusmarket/model/Category;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/util/Set;Lcom/campusmarket/model/ItemQuery$Sort;II)V
+[java::com.campusmarket.model.ItemQuery.<init>:(Ljava/lang/String;Lcom/campusmarket/model/Category;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/util/Set;Lcom/campusmarket/model/ItemQuery$Sort;II)V.null-pointer-exception.1] line 26 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery.<init>:(Ljava/lang/String;Lcom/campusmarket/model/Category;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/util/Set;Lcom/campusmarket/model/ItemQuery$Sort;II)V.null-pointer-exception.4] line 26 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery.<init>:(Ljava/lang/String;Lcom/campusmarket/model/Category;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/util/Set;Lcom/campusmarket/model/ItemQuery$Sort;II)V.null-pointer-exception.5] line 26 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery.<init>:(Ljava/lang/String;Lcom/campusmarket/model/Category;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/util/Set;Lcom/campusmarket/model/ItemQuery$Sort;II)V.null-pointer-exception.6] line 26 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery.<init>:(Ljava/lang/String;Lcom/campusmarket/model/Category;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/util/Set;Lcom/campusmarket/model/ItemQuery$Sort;II)V.null-pointer-exception.7] line 26 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery.<init>:(Ljava/lang/String;Lcom/campusmarket/model/Category;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/util/Set;Lcom/campusmarket/model/ItemQuery$Sort;II)V.null-pointer-exception.8] line 26 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery.<init>:(Ljava/lang/String;Lcom/campusmarket/model/Category;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/util/Set;Lcom/campusmarket/model/ItemQuery$Sort;II)V.null-pointer-exception.9] line 26 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery.<init>:(Ljava/lang/String;Lcom/campusmarket/model/Category;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/util/Set;Lcom/campusmarket/model/ItemQuery$Sort;II)V.null-pointer-exception.10] line 26 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery.<init>:(Ljava/lang/String;Lcom/campusmarket/model/Category;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/util/Set;Lcom/campusmarket/model/ItemQuery$Sort;II)V.null-pointer-exception.11] line 26 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery.<init>:(Ljava/lang/String;Lcom/campusmarket/model/Category;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/util/Set;Lcom/campusmarket/model/ItemQuery$Sort;II)V.null-pointer-exception.2] line 27 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemQuery.<init>:(Ljava/lang/String;Lcom/campusmarket/model/Category;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/util/Set;Lcom/campusmarket/model/ItemQuery$Sort;II)V.null-pointer-exception.3] line 28 Null pointer check: SUCCESS
+
+com/campusmarket/model/ItemQuery.java function java::com.campusmarket.model.ItemQuery.page:()I
+[java::com.campusmarket.model.ItemQuery.page:()I.null-pointer-exception.1] line 19 Null pointer check: SUCCESS
+
+com/campusmarket/model/ItemQuery.java function java::com.campusmarket.model.ItemQuery.size:()I
+[java::com.campusmarket.model.ItemQuery.size:()I.null-pointer-exception.1] line 19 Null pointer check: SUCCESS
+
+com/campusmarket/model/ItemStatus.java function java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-create-negative-size.1] line 10 Array size should be >= 0: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-high.1] line 10 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-high.2] line 10 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-high.3] line 10 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-high.4] line 10 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-high.5] line 10 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-high.6] line 10 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-high.7] line 10 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-low.1] line 10 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-low.2] line 10 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-low.3] line 10 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-low.4] line 10 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-low.5] line 10 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-low.6] line 10 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.array-index-out-of-bounds-low.7] line 10 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.null-pointer-exception.1] line 10 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.null-pointer-exception.2] line 10 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.null-pointer-exception.3] line 10 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.null-pointer-exception.4] line 10 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.null-pointer-exception.5] line 10 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.null-pointer-exception.6] line 10 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.$values:()[Lcom/campusmarket/model/ItemStatus;.null-pointer-exception.7] line 10 Null pointer check: SUCCESS
+
+com/campusmarket/model/ItemStatus.java function java::com.campusmarket.model.ItemStatus.<clinit>:()V
+[java::com.campusmarket.model.ItemStatus.<clinit>:()V.null-pointer-exception.1] line 11 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.<clinit>:()V.null-pointer-exception.2] line 12 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.<clinit>:()V.null-pointer-exception.3] line 13 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.<clinit>:()V.null-pointer-exception.4] line 14 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.<clinit>:()V.null-pointer-exception.5] line 15 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.<clinit>:()V.null-pointer-exception.6] line 16 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.<clinit>:()V.null-pointer-exception.7] line 17 Null pointer check: SUCCESS
+
+com/campusmarket/model/ItemStatus.java function java::com.campusmarket.model.ItemStatus.<init>:(Ljava/lang/String;ILjava/lang/String;)V
+[java::com.campusmarket.model.ItemStatus.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.1] line 30 Null pointer check: SUCCESS
+[java::com.campusmarket.model.ItemStatus.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.2] line 31 Null pointer check: SUCCESS
+
+com/campusmarket/model/PageResult.java function java::com.campusmarket.model.PageResult.<init>:(Ljava/util/List;JII)V
+[java::com.campusmarket.model.PageResult.<init>:(Ljava/util/List;JII)V.null-pointer-exception.1] line 17 Null pointer check: SUCCESS
+[java::com.campusmarket.model.PageResult.<init>:(Ljava/util/List;JII)V.null-pointer-exception.2] line 17 Null pointer check: SUCCESS
+[java::com.campusmarket.model.PageResult.<init>:(Ljava/util/List;JII)V.null-pointer-exception.3] line 17 Null pointer check: SUCCESS
+[java::com.campusmarket.model.PageResult.<init>:(Ljava/util/List;JII)V.null-pointer-exception.4] line 17 Null pointer check: SUCCESS
+[java::com.campusmarket.model.PageResult.<init>:(Ljava/util/List;JII)V.null-pointer-exception.5] line 17 Null pointer check: SUCCESS
+
+com/campusmarket/model/PageResult.java function java::com.campusmarket.model.PageResult.totalPages:()I
+[java::com.campusmarket.model.PageResult.totalPages:()I.integer-divide-by-zero.1] line 23 Denominator should be nonzero: SUCCESS
+[java::com.campusmarket.model.PageResult.totalPages:()I.null-pointer-exception.1] line 23 Null pointer check: SUCCESS
+[java::com.campusmarket.model.PageResult.totalPages:()I.null-pointer-exception.2] line 23 Null pointer check: SUCCESS
+[java::com.campusmarket.model.PageResult.totalPages:()I.null-pointer-exception.3] line 23 Null pointer check: SUCCESS
+
+Trace for java::PagingHarness.check:(IIJ)V.assertion.1:
+
+State 3 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  __CPROVER_rounding_mode=0 (00000000 00000000 00000000 00000000)
+
+State 4 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  @inflight_exception=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 5 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  $assertionsDisabled=false (00000000)
+
+State 6 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  java$$PagingHarness$$clinit_already_run=false (0)
+
+State 7 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PagingHarness@class_model.@class_identifier="java::java.lang.Class" (?)
+
+State 8 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  $VALUES=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 9 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  NEWEST=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 10 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE_ASC=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 11 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE_DESC=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 12 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  java$$com_campusmarket_model_ItemQuery$Sort$$clinit_already_run=false (0)
+
+State 13 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  $VALUES=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 14 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 15 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 16 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  DRAFT=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 17 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF_SHELF=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 18 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 19 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 20 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 21 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  TRANSITIONS=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 22 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  java$$com_campusmarket_model_ItemStatus$$clinit_already_run=false (0)
+
+State 23 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  com.campusmarket.model.ItemStatus@class_model.@class_identifier="java::java.lang.Class" (?)
+
+State 24 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  java.lang.String.Literal..@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 25 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  java.lang.String.Literal..length=0 (00000000 00000000 00000000 00000000)
+
+State 26 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  java.lang.String.Literal..data=_constarray (?)
+
+State 27 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 28 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED.length=9 (00000000 00000000 00000000 00001001)
+
+State 29 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED.data=COMPLETED_constarray (?)
+
+State 30 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED_constarray={ 'C', 'O', 'M', 'P', 'L', 'E', 'T', 'E', 'D' } ({ 00000000 01000011, 00000000 01001111, 00000000 01001101, 00000000 01010000, 00000000 01001100, 00000000 01000101, 00000000 01010100, 00000000 01000101, 00000000 01000100 })
+
+State 31 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED_constarray[0L]='C' (00000000 01000011)
+
+State 32 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED_constarray[1L]='O' (00000000 01001111)
+
+State 33 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED_constarray[2L]='M' (00000000 01001101)
+
+State 34 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED_constarray[3L]='P' (00000000 01010000)
+
+State 35 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED_constarray[4L]='L' (00000000 01001100)
+
+State 36 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED_constarray[5L]='E' (00000000 01000101)
+
+State 37 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED_constarray[6L]='T' (00000000 01010100)
+
+State 38 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED_constarray[7L]='E' (00000000 01000101)
+
+State 39 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED_constarray[8L]='D' (00000000 01000100)
+
+State 40 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  COMPLETED_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 41 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 42 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED.length=9 (00000000 00000000 00000000 00001001)
+
+State 43 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED.data=CONFIRMED_constarray (?)
+
+State 44 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED_constarray={ 'C', 'O', 'N', 'F', 'I', 'R', 'M', 'E', 'D' } ({ 00000000 01000011, 00000000 01001111, 00000000 01001110, 00000000 01000110, 00000000 01001001, 00000000 01010010, 00000000 01001101, 00000000 01000101, 00000000 01000100 })
+
+State 45 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED_constarray[0L]='C' (00000000 01000011)
+
+State 46 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED_constarray[1L]='O' (00000000 01001111)
+
+State 47 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED_constarray[2L]='N' (00000000 01001110)
+
+State 48 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED_constarray[3L]='F' (00000000 01000110)
+
+State 49 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED_constarray[4L]='I' (00000000 01001001)
+
+State 50 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED_constarray[5L]='R' (00000000 01010010)
+
+State 51 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED_constarray[6L]='M' (00000000 01001101)
+
+State 52 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED_constarray[7L]='E' (00000000 01000101)
+
+State 53 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED_constarray[8L]='D' (00000000 01000100)
+
+State 54 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  CONFIRMED_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 55 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  DRAFT.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 56 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  DRAFT.length=5 (00000000 00000000 00000000 00000101)
+
+State 57 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  DRAFT.data=DRAFT_constarray (?)
+
+State 58 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  DRAFT_constarray={ 'D', 'R', 'A', 'F', 'T' } ({ 00000000 01000100, 00000000 01010010, 00000000 01000001, 00000000 01000110, 00000000 01010100 })
+
+State 59 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  DRAFT_constarray[0L]='D' (00000000 01000100)
+
+State 60 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  DRAFT_constarray[1L]='R' (00000000 01010010)
+
+State 61 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  DRAFT_constarray[2L]='A' (00000000 01000001)
+
+State 62 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  DRAFT_constarray[3L]='F' (00000000 01000110)
+
+State 63 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  DRAFT_constarray[4L]='T' (00000000 01010100)
+
+State 64 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  DRAFT_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 65 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  NEWEST.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 66 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  NEWEST.length=6 (00000000 00000000 00000000 00000110)
+
+State 67 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  NEWEST.data=NEWEST_constarray (?)
+
+State 68 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  NEWEST_constarray={ 'N', 'E', 'W', 'E', 'S', 'T' } ({ 00000000 01001110, 00000000 01000101, 00000000 01010111, 00000000 01000101, 00000000 01010011, 00000000 01010100 })
+
+State 69 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  NEWEST_constarray[0L]='N' (00000000 01001110)
+
+State 70 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  NEWEST_constarray[1L]='E' (00000000 01000101)
+
+State 71 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  NEWEST_constarray[2L]='W' (00000000 01010111)
+
+State 72 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  NEWEST_constarray[3L]='E' (00000000 01000101)
+
+State 73 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  NEWEST_constarray[4L]='S' (00000000 01010011)
+
+State 74 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  NEWEST_constarray[5L]='T' (00000000 01010100)
+
+State 75 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  NEWEST_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 76 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 77 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF.length=9 (00000000 00000000 00000000 00001001)
+
+State 78 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF.data=OFF__SHELF_constarray (?)
+
+State 79 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF_constarray={ 'O', 'F', 'F', '_', 'S', 'H', 'E', 'L', 'F' } ({ 00000000 01001111, 00000000 01000110, 00000000 01000110, 00000000 01011111, 00000000 01010011, 00000000 01001000, 00000000 01000101, 00000000 01001100, 00000000 01000110 })
+
+State 80 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF_constarray[0L]='O' (00000000 01001111)
+
+State 81 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF_constarray[1L]='F' (00000000 01000110)
+
+State 82 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF_constarray[2L]='F' (00000000 01000110)
+
+State 83 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF_constarray[3L]='_' (00000000 01011111)
+
+State 84 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF_constarray[4L]='S' (00000000 01010011)
+
+State 85 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF_constarray[5L]='H' (00000000 01001000)
+
+State 86 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF_constarray[6L]='E' (00000000 01000101)
+
+State 87 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF_constarray[7L]='L' (00000000 01001100)
+
+State 88 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF_constarray[8L]='F' (00000000 01000110)
+
+State 89 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  OFF__SHELF_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 90 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 91 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING.length=7 (00000000 00000000 00000000 00000111)
+
+State 92 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING.data=PENDING_constarray (?)
+
+State 93 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING_constarray={ 'P', 'E', 'N', 'D', 'I', 'N', 'G' } ({ 00000000 01010000, 00000000 01000101, 00000000 01001110, 00000000 01000100, 00000000 01001001, 00000000 01001110, 00000000 01000111 })
+
+State 94 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING_constarray[0L]='P' (00000000 01010000)
+
+State 95 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING_constarray[1L]='E' (00000000 01000101)
+
+State 96 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING_constarray[2L]='N' (00000000 01001110)
+
+State 97 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING_constarray[3L]='D' (00000000 01000100)
+
+State 98 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING_constarray[4L]='I' (00000000 01001001)
+
+State 99 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING_constarray[5L]='N' (00000000 01001110)
+
+State 100 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING_constarray[6L]='G' (00000000 01000111)
+
+State 101 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PENDING_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 102 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 103 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC.length=9 (00000000 00000000 00000000 00001001)
+
+State 104 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC.data=PRICE__ASC_constarray (?)
+
+State 105 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC_constarray={ 'P', 'R', 'I', 'C', 'E', '_', 'A', 'S', 'C' } ({ 00000000 01010000, 00000000 01010010, 00000000 01001001, 00000000 01000011, 00000000 01000101, 00000000 01011111, 00000000 01000001, 00000000 01010011, 00000000 01000011 })
+
+State 106 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC_constarray[0L]='P' (00000000 01010000)
+
+State 107 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC_constarray[1L]='R' (00000000 01010010)
+
+State 108 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC_constarray[2L]='I' (00000000 01001001)
+
+State 109 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC_constarray[3L]='C' (00000000 01000011)
+
+State 110 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC_constarray[4L]='E' (00000000 01000101)
+
+State 111 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC_constarray[5L]='_' (00000000 01011111)
+
+State 112 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC_constarray[6L]='A' (00000000 01000001)
+
+State 113 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC_constarray[7L]='S' (00000000 01010011)
+
+State 114 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC_constarray[8L]='C' (00000000 01000011)
+
+State 115 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__ASC_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 116 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 117 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC.length=10 (00000000 00000000 00000000 00001010)
+
+State 118 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC.data=PRICE__DESC_constarray (?)
+
+State 119 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC_constarray={ 'P', 'R', 'I', 'C', 'E', '_', 'D', 'E', 'S', 'C' } ({ 00000000 01010000, 00000000 01010010, 00000000 01001001, 00000000 01000011, 00000000 01000101, 00000000 01011111, 00000000 01000100, 00000000 01000101, 00000000 01010011, 00000000 01000011 })
+
+State 120 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC_constarray[0L]='P' (00000000 01010000)
+
+State 121 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC_constarray[1L]='R' (00000000 01010010)
+
+State 122 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC_constarray[2L]='I' (00000000 01001001)
+
+State 123 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC_constarray[3L]='C' (00000000 01000011)
+
+State 124 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC_constarray[4L]='E' (00000000 01000101)
+
+State 125 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC_constarray[5L]='_' (00000000 01011111)
+
+State 126 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC_constarray[6L]='D' (00000000 01000100)
+
+State 127 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC_constarray[7L]='E' (00000000 01000101)
+
+State 128 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC_constarray[8L]='S' (00000000 01010011)
+
+State 129 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC_constarray[9L]='C' (00000000 01000011)
+
+State 130 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PRICE__DESC_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 131 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 132 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED.length=9 (00000000 00000000 00000000 00001001)
+
+State 133 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED.data=PUBLISHED_constarray (?)
+
+State 134 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED_constarray={ 'P', 'U', 'B', 'L', 'I', 'S', 'H', 'E', 'D' } ({ 00000000 01010000, 00000000 01010101, 00000000 01000010, 00000000 01001100, 00000000 01001001, 00000000 01010011, 00000000 01001000, 00000000 01000101, 00000000 01000100 })
+
+State 135 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED_constarray[0L]='P' (00000000 01010000)
+
+State 136 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED_constarray[1L]='U' (00000000 01010101)
+
+State 137 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED_constarray[2L]='B' (00000000 01000010)
+
+State 138 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED_constarray[3L]='L' (00000000 01001100)
+
+State 139 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED_constarray[4L]='I' (00000000 01001001)
+
+State 140 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED_constarray[5L]='S' (00000000 01010011)
+
+State 141 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED_constarray[6L]='H' (00000000 01001000)
+
+State 142 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED_constarray[7L]='E' (00000000 01000101)
+
+State 143 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED_constarray[8L]='D' (00000000 01000100)
+
+State 144 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  PUBLISHED_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 145 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 146 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED.length=8 (00000000 00000000 00000000 00001000)
+
+State 147 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED.data=RESERVED_constarray (?)
+
+State 148 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED_constarray={ 'R', 'E', 'S', 'E', 'R', 'V', 'E', 'D' } ({ 00000000 01010010, 00000000 01000101, 00000000 01010011, 00000000 01000101, 00000000 01010010, 00000000 01010110, 00000000 01000101, 00000000 01000100 })
+
+State 149 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED_constarray[0L]='R' (00000000 01010010)
+
+State 150 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED_constarray[1L]='E' (00000000 01000101)
+
+State 151 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED_constarray[2L]='S' (00000000 01010011)
+
+State 152 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED_constarray[3L]='E' (00000000 01000101)
+
+State 153 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED_constarray[4L]='R' (00000000 01010010)
+
+State 154 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED_constarray[5L]='V' (00000000 01010110)
+
+State 155 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED_constarray[6L]='E' (00000000 01000101)
+
+State 156 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED_constarray[7L]='D' (00000000 01000100)
+
+State 157 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  RESERVED_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 158 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _constarray={  } ( })
+
+State 159 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 160 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98.length=6 (00000000 00000000 00000000 00000110)
+
+State 161 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98.data=_e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98_constarray (?)
+
+State 162 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98_constarray={ '\u4ef7', '\u683c', '\u4ece', '\u4f4e', '\u5230', '\u9ad8' } ({ 01001110 11110111, 01101000 00111100, 01001110 11001110, 01001111 01001110, 01010010 00110000, 10011010 11011000 })
+
+State 163 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98_constarray[0L]='\u4ef7' (01001110 11110111)
+
+State 164 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98_constarray[1L]='\u683c' (01101000 00111100)
+
+State 165 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98_constarray[2L]='\u4ece' (01001110 11001110)
+
+State 166 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98_constarray[3L]='\u4f4e' (01001111 01001110)
+
+State 167 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98_constarray[4L]='\u5230' (01010010 00110000)
+
+State 168 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98_constarray[5L]='\u9ad8' (10011010 11011000)
+
+State 169 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 170 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 171 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e.length=6 (00000000 00000000 00000000 00000110)
+
+State 172 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e.data=_e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e_constarray (?)
+
+State 173 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e_constarray={ '\u4ef7', '\u683c', '\u4ece', '\u9ad8', '\u5230', '\u4f4e' } ({ 01001110 11110111, 01101000 00111100, 01001110 11001110, 10011010 11011000, 01010010 00110000, 01001111 01001110 })
+
+State 174 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e_constarray[0L]='\u4ef7' (01001110 11110111)
+
+State 175 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e_constarray[1L]='\u683c' (01101000 00111100)
+
+State 176 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e_constarray[2L]='\u4ece' (01001110 11001110)
+
+State 177 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e_constarray[3L]='\u9ad8' (10011010 11011000)
+
+State 178 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e_constarray[4L]='\u5230' (01010010 00110000)
+
+State 179 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e_constarray[5L]='\u4f4e' (01001111 01001110)
+
+State 180 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 181 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e4_b8_8b_e6_9e_b6.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 182 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e4_b8_8b_e6_9e_b6.length=3 (00000000 00000000 00000000 00000011)
+
+State 183 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e4_b8_8b_e6_9e_b6.data=_e5_b7_b2_e4_b8_8b_e6_9e_b6_constarray (?)
+
+State 184 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e4_b8_8b_e6_9e_b6_constarray={ '\u5df2', '\u4e0b', '\u67b6' } ({ 01011101 11110010, 01001110 00001011, 01100111 10110110 })
+
+State 185 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e4_b8_8b_e6_9e_b6_constarray[0L]='\u5df2' (01011101 11110010)
+
+State 186 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e4_b8_8b_e6_9e_b6_constarray[1L]='\u4e0b' (01001110 00001011)
+
+State 187 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e4_b8_8b_e6_9e_b6_constarray[2L]='\u67b6' (01100111 10110110)
+
+State 188 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e4_b8_8b_e6_9e_b6_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 189 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_8f_91_e5_b8_83.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 190 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_8f_91_e5_b8_83.length=3 (00000000 00000000 00000000 00000011)
+
+State 191 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_8f_91_e5_b8_83.data=_e5_b7_b2_e5_8f_91_e5_b8_83_constarray (?)
+
+State 192 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_8f_91_e5_b8_83_constarray={ '\u5df2', '\u53d1', '\u5e03' } ({ 01011101 11110010, 01010011 11010001, 01011110 00000011 })
+
+State 193 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_8f_91_e5_b8_83_constarray[0L]='\u5df2' (01011101 11110010)
+
+State 194 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_8f_91_e5_b8_83_constarray[1L]='\u53d1' (01010011 11010001)
+
+State 195 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_8f_91_e5_b8_83_constarray[2L]='\u5e03' (01011110 00000011)
+
+State 196 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_8f_91_e5_b8_83_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 197 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_ae_8c_e6_88_90.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 198 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_ae_8c_e6_88_90.length=3 (00000000 00000000 00000000 00000011)
+
+State 199 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_ae_8c_e6_88_90.data=_e5_b7_b2_e5_ae_8c_e6_88_90_constarray (?)
+
+State 200 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_ae_8c_e6_88_90_constarray={ '\u5df2', '\u5b8c', '\u6210' } ({ 01011101 11110010, 01011011 10001100, 01100010 00010000 })
+
+State 201 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_ae_8c_e6_88_90_constarray[0L]='\u5df2' (01011101 11110010)
+
+State 202 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_ae_8c_e6_88_90_constarray[1L]='\u5b8c' (01011011 10001100)
+
+State 203 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_ae_8c_e6_88_90_constarray[2L]='\u6210' (01100010 00010000)
+
+State 204 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e5_ae_8c_e6_88_90_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 205 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e7_a1_ae_e8_ae_a4.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 206 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e7_a1_ae_e8_ae_a4.length=3 (00000000 00000000 00000000 00000011)
+
+State 207 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e7_a1_ae_e8_ae_a4.data=_e5_b7_b2_e7_a1_ae_e8_ae_a4_constarray (?)
+
+State 208 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e7_a1_ae_e8_ae_a4_constarray={ '\u5df2', '\u786e', '\u8ba4' } ({ 01011101 11110010, 01111000 01101110, 10001011 10100100 })
+
+State 209 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e7_a1_ae_e8_ae_a4_constarray[0L]='\u5df2' (01011101 11110010)
+
+State 210 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e7_a1_ae_e8_ae_a4_constarray[1L]='\u786e' (01111000 01101110)
+
+State 211 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e7_a1_ae_e8_ae_a4_constarray[2L]='\u8ba4' (10001011 10100100)
+
+State 212 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e7_a1_ae_e8_ae_a4_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 213 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e9_a2_84_e7_ba_a6.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 214 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e9_a2_84_e7_ba_a6.length=3 (00000000 00000000 00000000 00000011)
+
+State 215 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e9_a2_84_e7_ba_a6.data=_e5_b7_b2_e9_a2_84_e7_ba_a6_constarray (?)
+
+State 216 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e9_a2_84_e7_ba_a6_constarray={ '\u5df2', '\u9884', '\u7ea6' } ({ 01011101 11110010, 10011000 10000100, 01111110 10100110 })
+
+State 217 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e9_a2_84_e7_ba_a6_constarray[0L]='\u5df2' (01011101 11110010)
+
+State 218 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e9_a2_84_e7_ba_a6_constarray[1L]='\u9884' (10011000 10000100)
+
+State 219 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e9_a2_84_e7_ba_a6_constarray[2L]='\u7ea6' (01111110 10100110)
+
+State 220 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_b7_b2_e9_a2_84_e7_ba_a6_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 221 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_be_85_e5_ae_a1_e6_a0_b8.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 222 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_be_85_e5_ae_a1_e6_a0_b8.length=3 (00000000 00000000 00000000 00000011)
+
+State 223 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_be_85_e5_ae_a1_e6_a0_b8.data=_e5_be_85_e5_ae_a1_e6_a0_b8_constarray (?)
+
+State 224 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_be_85_e5_ae_a1_e6_a0_b8_constarray={ '\u5f85', '\u5ba1', '\u6838' } ({ 01011111 10000101, 01011011 10100001, 01101000 00111000 })
+
+State 225 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_be_85_e5_ae_a1_e6_a0_b8_constarray[0L]='\u5f85' (01011111 10000101)
+
+State 226 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_be_85_e5_ae_a1_e6_a0_b8_constarray[1L]='\u5ba1' (01011011 10100001)
+
+State 227 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_be_85_e5_ae_a1_e6_a0_b8_constarray[2L]='\u6838' (01101000 00111000)
+
+State 228 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e5_be_85_e5_ae_a1_e6_a0_b8_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 229 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 230 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201.length=8 (00000000 00000000 00000000 00001000)
+
+State 231 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201.data=_e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201_constarray (?)
+
+State 232 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201_constarray={ '\u603b', '\u9875', '\u6570', '\u81f3', '\u5c11', '\u4e3a', ' ', '1' } ({ 01100000 00111011, 10011000 01110101, 01100101 01110000, 10000001 11110011, 01011100 00010001, 01001110 00111010, 00000000 00100000, 00000000 00110001 })
+
+State 233 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201_constarray[0L]='\u603b' (01100000 00111011)
+
+State 234 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201_constarray[1L]='\u9875' (10011000 01110101)
+
+State 235 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201_constarray[2L]='\u6570' (01100101 01110000)
+
+State 236 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201_constarray[3L]='\u81f3' (10000001 11110011)
+
+State 237 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201_constarray[4L]='\u5c11' (01011100 00010001)
+
+State 238 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201_constarray[5L]='\u4e3a' (01001110 00111010)
+
+State 239 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201_constarray[6L]=' ' (00000000 00100000)
+
+State 240 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201_constarray[7L]='1' (00000000 00110001)
+
+State 241 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 242 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_9c_80_e6_96_b0_e5_8f_91_e5_b8_83.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 243 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_9c_80_e6_96_b0_e5_8f_91_e5_b8_83.length=4 (00000000 00000000 00000000 00000100)
+
+State 244 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_9c_80_e6_96_b0_e5_8f_91_e5_b8_83.data=_e6_9c_80_e6_96_b0_e5_8f_91_e5_b8_83_constarray (?)
+
+State 245 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_9c_80_e6_96_b0_e5_8f_91_e5_b8_83_constarray={ '\u6700', '\u65b0', '\u53d1', '\u5e03' } ({ 01100111 00000000, 01100101 10110000, 01010011 11010001, 01011110 00000011 })
+
+State 246 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_9c_80_e6_96_b0_e5_8f_91_e5_b8_83_constarray[0L]='\u6700' (01100111 00000000)
+
+State 247 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_9c_80_e6_96_b0_e5_8f_91_e5_b8_83_constarray[1L]='\u65b0' (01100101 10110000)
+
+State 248 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_9c_80_e6_96_b0_e5_8f_91_e5_b8_83_constarray[2L]='\u53d1' (01010011 11010001)
+
+State 249 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_9c_80_e6_96_b0_e5_8f_91_e5_b8_83_constarray[3L]='\u5e03' (01011110 00000011)
+
+State 250 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e6_9c_80_e6_96_b0_e5_8f_91_e5_b8_83_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 251 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e8_8d_89_e7_a8_bf.@java.lang.Object.@class_identifier="java::java.lang.String" (?)
+
+State 252 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e8_8d_89_e7_a8_bf.length=2 (00000000 00000000 00000000 00000010)
+
+State 253 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e8_8d_89_e7_a8_bf.data=_e8_8d_89_e7_a8_bf_constarray (?)
+
+State 254 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e8_8d_89_e7_a8_bf_constarray={ '\u8349', '\u7a3f' } ({ 10000011 01001001, 01111010 00111111 })
+
+State 255 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e8_8d_89_e7_a8_bf_constarray[0L]='\u8349' (10000011 01001001)
+
+State 256 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e8_8d_89_e7_a8_bf_constarray[1L]='\u7a3f' (01111010 00111111)
+
+State 257 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _e8_8d_89_e7_a8_bf_return_value=0 (00000000 00000000 00000000 00000000)
+
+State 258 function __CPROVER_initialize thread 0
+----------------------------------------------------
+  _return_value=0 (00000000 00000000 00000000 00000000)
+
+State 260 function __CPROVER__start thread 0
+----------------------------------------------------
+  uncaught_exception'=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 262 file PagingHarness.java function __CPROVER__start line 12 thread 0
+----------------------------------------------------
+  page=0 (00000000 00000000 00000000 00000000)
+
+State 263 file PagingHarness.java function __CPROVER__start line 12 thread 0
+----------------------------------------------------
+  INPUT page: 0 (00000000 00000000 00000000 00000000)
+
+State 265 file PagingHarness.java function __CPROVER__start line 12 thread 0
+----------------------------------------------------
+  size=0 (00000000 00000000 00000000 00000000)
+
+State 266 file PagingHarness.java function __CPROVER__start line 12 thread 0
+----------------------------------------------------
+  INPUT size: 0 (00000000 00000000 00000000 00000000)
+
+State 268 file PagingHarness.java function __CPROVER__start line 12 thread 0
+----------------------------------------------------
+  total=0L (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 269 file PagingHarness.java function __CPROVER__start line 12 thread 0
+----------------------------------------------------
+  INPUT total: 0L (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 272 file PagingHarness.java function __CPROVER__start line 12 thread 0
+----------------------------------------------------
+  page=0 (00000000 00000000 00000000 00000000)
+
+State 273 file PagingHarness.java function __CPROVER__start line 12 thread 0
+----------------------------------------------------
+  size=0 (00000000 00000000 00000000 00000000)
+
+State 274 file PagingHarness.java function __CPROVER__start line 12 thread 0
+----------------------------------------------------
+  total=0L (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 276 function PagingHarness.check(int, int, long) thread 0
+----------------------------------------------------
+  pages=0 (00000000 00000000 00000000 00000000)
+
+State 277 function PagingHarness.check(int, int, long) thread 0
+----------------------------------------------------
+  result=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 278 function PagingHarness.check(int, int, long) thread 0
+----------------------------------------------------
+  query=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 285 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object={ .@java.lang.Record={ .@class_identifier="java::java.lang.Class" },
+    .keyword=null, .category=null, .minPrice=null,
+    .maxPrice=null, .statuses=null, .sort=null,
+    .page=0, .size=0 } ({ { ? }, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 })
+
+State 286 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.@java.lang.Record={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 287 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.@java.lang.Record.@class_identifier="java::java.lang.Class" (?)
+
+State 288 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.keyword=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 289 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.category=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 290 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.minPrice=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 291 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.maxPrice=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 292 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.statuses=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 293 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.sort=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 294 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.page=0 (00000000 00000000 00000000 00000000)
+
+State 295 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.size=0 (00000000 00000000 00000000 00000000)
+
+State 296 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  new_tmp0=&dynamic_object (00000000 00011000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 297 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.@java.lang.Record.@class_identifier="java::com.campusmarket.model.ItemQuery" (?)
+
+State 298 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.keyword=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 299 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.category=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 300 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.minPrice=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 301 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.maxPrice=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 302 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.statuses=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 303 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.sort=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 304 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.page=0 (00000000 00000000 00000000 00000000)
+
+State 305 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  dynamic_object.size=0 (00000000 00000000 00000000 00000000)
+
+State 308 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  this=&dynamic_object (00000000 00011000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 309 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  keyword=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 310 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  category=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 311 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  minPrice=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 312 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  maxPrice=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 313 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  statuses=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 314 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  sort=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 315 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  page=0 (00000000 00000000 00000000 00000000)
+
+State 316 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  size=0 (00000000 00000000 00000000 00000000)
+
+State 323 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 26 thread 0
+----------------------------------------------------
+  this=&dynamic_object.@java.lang.Record (00000000 00011000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 324 function java.lang.Record.<init>() thread 0
+----------------------------------------------------
+  to_construct=&dynamic_object.@java.lang.Record (00000000 00011000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 327 function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) thread 0
+----------------------------------------------------
+  $stack_tmp0=&java.lang.String.Literal. (00000000 00011001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 329 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 27 thread 0
+----------------------------------------------------
+  keyword=&java.lang.String.Literal. (00000000 00011001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 335 function java::com.campusmarket.model.ItemStatus.<clinit_wrapper> thread 0
+----------------------------------------------------
+  java$$com_campusmarket_model_ItemStatus$$clinit_already_run=true (1)
+
+State 358 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 11 thread 0
+----------------------------------------------------
+  dynamic_object$0={ .@java.lang.Enum={ .@class_identifier="java::java.lang.Class" },
+    .label=null } ({ { ? }, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 })
+
+State 359 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 11 thread 0
+----------------------------------------------------
+  dynamic_object$0.@java.lang.Enum={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 360 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 11 thread 0
+----------------------------------------------------
+  dynamic_object$0.@java.lang.Enum.@class_identifier="java::java.lang.Class" (?)
+
+State 361 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 11 thread 0
+----------------------------------------------------
+  dynamic_object$0.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 362 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 11 thread 0
+----------------------------------------------------
+  new_tmp0=&dynamic_object$0 (00000000 00011010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 363 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 11 thread 0
+----------------------------------------------------
+  dynamic_object$0.@java.lang.Enum.@class_identifier="java::com.campusmarket.model.ItemStatus" (?)
+
+State 364 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 11 thread 0
+----------------------------------------------------
+  dynamic_object$0.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 367 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 11 thread 0
+----------------------------------------------------
+  this=&dynamic_object$0 (00000000 00011010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 368 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 11 thread 0
+----------------------------------------------------
+  arg1a=&DRAFT (00000000 00011011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 369 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 11 thread 0
+----------------------------------------------------
+  arg2i=0 (00000000 00000000 00000000 00000000)
+
+State 370 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 11 thread 0
+----------------------------------------------------
+  label=&_e8_8d_89_e7_a8_bf (00000000 00011100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 373 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  this=(struct java.lang.Enum *)&dynamic_object$0.@java.lang.Enum.@class_identifier (00000000 00011010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 374 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=&DRAFT (00000000 00011011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 375 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=0 (00000000 00000000 00000000 00000000)
+
+State 376 function java.lang.Enum.<init>() thread 0
+----------------------------------------------------
+  to_construct=(struct java.lang.Enum *)&dynamic_object$0.@java.lang.Enum.@class_identifier (00000000 00011010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 378 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 31 thread 0
+----------------------------------------------------
+  dynamic_object$0.label=&_e8_8d_89_e7_a8_bf (00000000 00011100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 384 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 11 thread 0
+----------------------------------------------------
+  DRAFT=&dynamic_object$0 (00000000 00011010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 389 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 12 thread 0
+----------------------------------------------------
+  dynamic_object$1={ .@java.lang.Enum={ .@class_identifier="java::java.lang.Class" },
+    .label=null } ({ { ? }, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 })
+
+State 390 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 12 thread 0
+----------------------------------------------------
+  dynamic_object$1.@java.lang.Enum={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 391 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 12 thread 0
+----------------------------------------------------
+  dynamic_object$1.@java.lang.Enum.@class_identifier="java::java.lang.Class" (?)
+
+State 392 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 12 thread 0
+----------------------------------------------------
+  dynamic_object$1.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 393 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 12 thread 0
+----------------------------------------------------
+  new_tmp1=&dynamic_object$1 (00000000 00011101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 394 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 12 thread 0
+----------------------------------------------------
+  dynamic_object$1.@java.lang.Enum.@class_identifier="java::com.campusmarket.model.ItemStatus" (?)
+
+State 395 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 12 thread 0
+----------------------------------------------------
+  dynamic_object$1.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 398 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 12 thread 0
+----------------------------------------------------
+  this=&dynamic_object$1 (00000000 00011101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 399 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 12 thread 0
+----------------------------------------------------
+  arg1a=&PENDING (00000000 00011110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 400 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 12 thread 0
+----------------------------------------------------
+  arg2i=1 (00000000 00000000 00000000 00000001)
+
+State 401 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 12 thread 0
+----------------------------------------------------
+  label=&_e5_be_85_e5_ae_a1_e6_a0_b8 (00000000 00011111 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 404 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  this=(struct java.lang.Enum *)&dynamic_object$1.@java.lang.Enum.@class_identifier (00000000 00011101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 405 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=&PENDING (00000000 00011110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 406 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=1 (00000000 00000000 00000000 00000001)
+
+State 407 function java.lang.Enum.<init>() thread 0
+----------------------------------------------------
+  to_construct=(struct java.lang.Enum *)&dynamic_object$1.@java.lang.Enum.@class_identifier (00000000 00011101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 409 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 31 thread 0
+----------------------------------------------------
+  dynamic_object$1.label=&_e5_be_85_e5_ae_a1_e6_a0_b8 (00000000 00011111 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 415 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 12 thread 0
+----------------------------------------------------
+  PENDING=&dynamic_object$1 (00000000 00011101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 420 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 13 thread 0
+----------------------------------------------------
+  dynamic_object$2={ .@java.lang.Enum={ .@class_identifier="java::java.lang.Class" },
+    .label=null } ({ { ? }, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 })
+
+State 421 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 13 thread 0
+----------------------------------------------------
+  dynamic_object$2.@java.lang.Enum={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 422 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 13 thread 0
+----------------------------------------------------
+  dynamic_object$2.@java.lang.Enum.@class_identifier="java::java.lang.Class" (?)
+
+State 423 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 13 thread 0
+----------------------------------------------------
+  dynamic_object$2.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 424 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 13 thread 0
+----------------------------------------------------
+  new_tmp2=&dynamic_object$2 (00000000 00100000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 425 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 13 thread 0
+----------------------------------------------------
+  dynamic_object$2.@java.lang.Enum.@class_identifier="java::com.campusmarket.model.ItemStatus" (?)
+
+State 426 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 13 thread 0
+----------------------------------------------------
+  dynamic_object$2.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 429 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 13 thread 0
+----------------------------------------------------
+  this=&dynamic_object$2 (00000000 00100000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 430 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 13 thread 0
+----------------------------------------------------
+  arg1a=&PUBLISHED (00000000 00100001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 431 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 13 thread 0
+----------------------------------------------------
+  arg2i=2 (00000000 00000000 00000000 00000010)
+
+State 432 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 13 thread 0
+----------------------------------------------------
+  label=&_e5_b7_b2_e5_8f_91_e5_b8_83 (00000000 00100010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 435 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  this=(struct java.lang.Enum *)&dynamic_object$2.@java.lang.Enum.@class_identifier (00000000 00100000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 436 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=&PUBLISHED (00000000 00100001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 437 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=2 (00000000 00000000 00000000 00000010)
+
+State 438 function java.lang.Enum.<init>() thread 0
+----------------------------------------------------
+  to_construct=(struct java.lang.Enum *)&dynamic_object$2.@java.lang.Enum.@class_identifier (00000000 00100000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 440 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 31 thread 0
+----------------------------------------------------
+  dynamic_object$2.label=&_e5_b7_b2_e5_8f_91_e5_b8_83 (00000000 00100010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 446 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 13 thread 0
+----------------------------------------------------
+  PUBLISHED=&dynamic_object$2 (00000000 00100000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 451 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 14 thread 0
+----------------------------------------------------
+  dynamic_object$3={ .@java.lang.Enum={ .@class_identifier="java::java.lang.Class" },
+    .label=null } ({ { ? }, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 })
+
+State 452 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 14 thread 0
+----------------------------------------------------
+  dynamic_object$3.@java.lang.Enum={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 453 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 14 thread 0
+----------------------------------------------------
+  dynamic_object$3.@java.lang.Enum.@class_identifier="java::java.lang.Class" (?)
+
+State 454 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 14 thread 0
+----------------------------------------------------
+  dynamic_object$3.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 455 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 14 thread 0
+----------------------------------------------------
+  new_tmp3=&dynamic_object$3 (00000000 00100011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 456 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 14 thread 0
+----------------------------------------------------
+  dynamic_object$3.@java.lang.Enum.@class_identifier="java::com.campusmarket.model.ItemStatus" (?)
+
+State 457 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 14 thread 0
+----------------------------------------------------
+  dynamic_object$3.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 460 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 14 thread 0
+----------------------------------------------------
+  this=&dynamic_object$3 (00000000 00100011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 461 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 14 thread 0
+----------------------------------------------------
+  arg1a=&RESERVED (00000000 00100100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 462 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 14 thread 0
+----------------------------------------------------
+  arg2i=3 (00000000 00000000 00000000 00000011)
+
+State 463 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 14 thread 0
+----------------------------------------------------
+  label=&_e5_b7_b2_e9_a2_84_e7_ba_a6 (00000000 00100101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 466 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  this=(struct java.lang.Enum *)&dynamic_object$3.@java.lang.Enum.@class_identifier (00000000 00100011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 467 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=&RESERVED (00000000 00100100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 468 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=3 (00000000 00000000 00000000 00000011)
+
+State 469 function java.lang.Enum.<init>() thread 0
+----------------------------------------------------
+  to_construct=(struct java.lang.Enum *)&dynamic_object$3.@java.lang.Enum.@class_identifier (00000000 00100011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 471 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 31 thread 0
+----------------------------------------------------
+  dynamic_object$3.label=&_e5_b7_b2_e9_a2_84_e7_ba_a6 (00000000 00100101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 477 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 14 thread 0
+----------------------------------------------------
+  RESERVED=&dynamic_object$3 (00000000 00100011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 482 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 15 thread 0
+----------------------------------------------------
+  dynamic_object$4={ .@java.lang.Enum={ .@class_identifier="java::java.lang.Class" },
+    .label=null } ({ { ? }, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 })
+
+State 483 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 15 thread 0
+----------------------------------------------------
+  dynamic_object$4.@java.lang.Enum={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 484 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 15 thread 0
+----------------------------------------------------
+  dynamic_object$4.@java.lang.Enum.@class_identifier="java::java.lang.Class" (?)
+
+State 485 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 15 thread 0
+----------------------------------------------------
+  dynamic_object$4.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 486 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 15 thread 0
+----------------------------------------------------
+  new_tmp4=&dynamic_object$4 (00000000 00100110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 487 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 15 thread 0
+----------------------------------------------------
+  dynamic_object$4.@java.lang.Enum.@class_identifier="java::com.campusmarket.model.ItemStatus" (?)
+
+State 488 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 15 thread 0
+----------------------------------------------------
+  dynamic_object$4.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 491 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 15 thread 0
+----------------------------------------------------
+  this=&dynamic_object$4 (00000000 00100110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 492 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 15 thread 0
+----------------------------------------------------
+  arg1a=&CONFIRMED (00000000 00100111 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 493 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 15 thread 0
+----------------------------------------------------
+  arg2i=4 (00000000 00000000 00000000 00000100)
+
+State 494 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 15 thread 0
+----------------------------------------------------
+  label=&_e5_b7_b2_e7_a1_ae_e8_ae_a4 (00000000 00101000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 497 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  this=(struct java.lang.Enum *)&dynamic_object$4.@java.lang.Enum.@class_identifier (00000000 00100110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 498 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=&CONFIRMED (00000000 00100111 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 499 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=4 (00000000 00000000 00000000 00000100)
+
+State 500 function java.lang.Enum.<init>() thread 0
+----------------------------------------------------
+  to_construct=(struct java.lang.Enum *)&dynamic_object$4.@java.lang.Enum.@class_identifier (00000000 00100110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 502 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 31 thread 0
+----------------------------------------------------
+  dynamic_object$4.label=&_e5_b7_b2_e7_a1_ae_e8_ae_a4 (00000000 00101000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 508 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 15 thread 0
+----------------------------------------------------
+  CONFIRMED=&dynamic_object$4 (00000000 00100110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 513 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 16 thread 0
+----------------------------------------------------
+  dynamic_object$5={ .@java.lang.Enum={ .@class_identifier="java::java.lang.Class" },
+    .label=null } ({ { ? }, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 })
+
+State 514 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 16 thread 0
+----------------------------------------------------
+  dynamic_object$5.@java.lang.Enum={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 515 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 16 thread 0
+----------------------------------------------------
+  dynamic_object$5.@java.lang.Enum.@class_identifier="java::java.lang.Class" (?)
+
+State 516 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 16 thread 0
+----------------------------------------------------
+  dynamic_object$5.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 517 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 16 thread 0
+----------------------------------------------------
+  new_tmp5=&dynamic_object$5 (00000000 00101001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 518 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 16 thread 0
+----------------------------------------------------
+  dynamic_object$5.@java.lang.Enum.@class_identifier="java::com.campusmarket.model.ItemStatus" (?)
+
+State 519 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 16 thread 0
+----------------------------------------------------
+  dynamic_object$5.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 522 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 16 thread 0
+----------------------------------------------------
+  this=&dynamic_object$5 (00000000 00101001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 523 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 16 thread 0
+----------------------------------------------------
+  arg1a=&COMPLETED (00000000 00101010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 524 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 16 thread 0
+----------------------------------------------------
+  arg2i=5 (00000000 00000000 00000000 00000101)
+
+State 525 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 16 thread 0
+----------------------------------------------------
+  label=&_e5_b7_b2_e5_ae_8c_e6_88_90 (00000000 00101011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 528 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  this=(struct java.lang.Enum *)&dynamic_object$5.@java.lang.Enum.@class_identifier (00000000 00101001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 529 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=&COMPLETED (00000000 00101010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 530 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=5 (00000000 00000000 00000000 00000101)
+
+State 531 function java.lang.Enum.<init>() thread 0
+----------------------------------------------------
+  to_construct=(struct java.lang.Enum *)&dynamic_object$5.@java.lang.Enum.@class_identifier (00000000 00101001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 533 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 31 thread 0
+----------------------------------------------------
+  dynamic_object$5.label=&_e5_b7_b2_e5_ae_8c_e6_88_90 (00000000 00101011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 539 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 16 thread 0
+----------------------------------------------------
+  COMPLETED=&dynamic_object$5 (00000000 00101001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 544 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 17 thread 0
+----------------------------------------------------
+  dynamic_object$6={ .@java.lang.Enum={ .@class_identifier="java::java.lang.Class" },
+    .label=null } ({ { ? }, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 })
+
+State 545 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 17 thread 0
+----------------------------------------------------
+  dynamic_object$6.@java.lang.Enum={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 546 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 17 thread 0
+----------------------------------------------------
+  dynamic_object$6.@java.lang.Enum.@class_identifier="java::java.lang.Class" (?)
+
+State 547 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 17 thread 0
+----------------------------------------------------
+  dynamic_object$6.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 548 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 17 thread 0
+----------------------------------------------------
+  new_tmp6=&dynamic_object$6 (00000000 00101100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 549 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 17 thread 0
+----------------------------------------------------
+  dynamic_object$6.@java.lang.Enum.@class_identifier="java::com.campusmarket.model.ItemStatus" (?)
+
+State 550 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 17 thread 0
+----------------------------------------------------
+  dynamic_object$6.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 553 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 17 thread 0
+----------------------------------------------------
+  this=&dynamic_object$6 (00000000 00101100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 554 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 17 thread 0
+----------------------------------------------------
+  arg1a=&OFF__SHELF (00000000 00101101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 555 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 17 thread 0
+----------------------------------------------------
+  arg2i=6 (00000000 00000000 00000000 00000110)
+
+State 556 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 17 thread 0
+----------------------------------------------------
+  label=&_e5_b7_b2_e4_b8_8b_e6_9e_b6 (00000000 00101110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 559 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  this=(struct java.lang.Enum *)&dynamic_object$6.@java.lang.Enum.@class_identifier (00000000 00101100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 560 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=&OFF__SHELF (00000000 00101101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 561 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 30 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=6 (00000000 00000000 00000000 00000110)
+
+State 562 function java.lang.Enum.<init>() thread 0
+----------------------------------------------------
+  to_construct=(struct java.lang.Enum *)&dynamic_object$6.@java.lang.Enum.@class_identifier (00000000 00101100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 564 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus(java.lang.String, int, java.lang.String) line 31 thread 0
+----------------------------------------------------
+  dynamic_object$6.label=&_e5_b7_b2_e4_b8_8b_e6_9e_b6 (00000000 00101110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 570 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 17 thread 0
+----------------------------------------------------
+  OFF_SHELF=&dynamic_object$6 (00000000 00101100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 578 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7={ .@java.lang.Object={ .@class_identifier="java::java.lang.Class" },
+    .length=0, .data=null, .@element_class_identifier="java::java.lang.Class",
+    .@array_dimensions=0 } ({ { ? }, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, ?, 00000000 00000000 00000000 00000000 })
+
+State 579 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.@java.lang.Object={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 580 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.@java.lang.Object.@class_identifier="java::java.lang.Class" (?)
+
+State 581 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.length=0 (00000000 00000000 00000000 00000000)
+
+State 582 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.data=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 583 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.@element_class_identifier="java::java.lang.Class" (?)
+
+State 584 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.@array_dimensions=0 (00000000 00000000 00000000 00000000)
+
+State 585 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  newarray_tmp0=&dynamic_object$7 (00000000 00101111 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 586 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.@java.lang.Object.@class_identifier="java::array[reference]" (?)
+
+State 587 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.length=0 (00000000 00000000 00000000 00000000)
+
+State 588 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.data=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 589 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.@element_class_identifier="" (?)
+
+State 590 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.@array_dimensions=0 (00000000 00000000 00000000 00000000)
+
+State 591 function com.campusmarket.model.ItemStatus.$values() thread 0
+----------------------------------------------------
+  dynamic_object$7.@array_dimensions=1 (00000000 00000000 00000000 00000001)
+
+State 592 function com.campusmarket.model.ItemStatus.$values() thread 0
+----------------------------------------------------
+  dynamic_object$7.@element_class_identifier="java::com.campusmarket.model.ItemStatus" (?)
+
+State 593 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.length=7 (00000000 00000000 00000000 00000111)
+
+State 595 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  tmp_new_data_array=dynamic_array (00000000 00110000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 596 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_object$7.data=&((void *)dynamic_array[0L]) (00000000 00110000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 597 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_array={ null, null, null, null, null, null, null } ({ 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 })
+
+State 598 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_array[0L]=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 599 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_array[1L]=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 600 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_array[2L]=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 601 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_array[3L]=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 602 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_array[4L]=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 603 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_array[5L]=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 604 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  dynamic_array[6L]=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 609 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  (void *)dynamic_array[0L]=(void *)&dynamic_object$0 (?)
+
+State 614 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  (void *)dynamic_array[1L]=(void *)&dynamic_object$1 (?)
+
+State 619 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  (void *)dynamic_array[2L]=(void *)&dynamic_object$2 (?)
+
+State 624 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  (void *)dynamic_array[3L]=(void *)&dynamic_object$3 (?)
+
+State 629 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  (void *)dynamic_array[4L]=(void *)&dynamic_object$4 (?)
+
+State 634 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  (void *)dynamic_array[5L]=(void *)&dynamic_object$5 (?)
+
+State 639 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.$values() line 10 thread 0
+----------------------------------------------------
+  (void *)dynamic_array[6L]=(void *)&dynamic_object$6 (?)
+
+State 642 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 10 thread 0
+----------------------------------------------------
+  return_tmp7=&dynamic_object$7 (00000000 00101111 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 647 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 10 thread 0
+----------------------------------------------------
+  $VALUES=&dynamic_object$7 (00000000 00101111 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 662 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 20 thread 0
+----------------------------------------------------
+  stub_ignored_arg0=(struct java.lang.Enum *)&dynamic_object$1.@java.lang.Enum.@class_identifier (00000000 00011101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 663 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 20 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=(struct java.lang.Enum *)&dynamic_object$6.@java.lang.Enum.@class_identifier (00000000 00101100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 666 function java.util.EnumSet.of() thread 0
+----------------------------------------------------
+  to_return=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 670 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 20 thread 0
+----------------------------------------------------
+  return_tmp8=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 685 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 21 thread 0
+----------------------------------------------------
+  stub_ignored_arg0=(struct java.lang.Enum *)&dynamic_object$2.@java.lang.Enum.@class_identifier (00000000 00100000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 686 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 21 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=(struct java.lang.Enum *)&dynamic_object$0.@java.lang.Enum.@class_identifier (00000000 00011010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 689 function java.util.EnumSet.of() thread 0
+----------------------------------------------------
+  to_return=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 693 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 21 thread 0
+----------------------------------------------------
+  return_tmp9=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 712 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 22 thread 0
+----------------------------------------------------
+  stub_ignored_arg0=(struct java.lang.Enum *)&dynamic_object$1.@java.lang.Enum.@class_identifier (00000000 00011101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 713 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 22 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=(struct java.lang.Enum *)&dynamic_object$3.@java.lang.Enum.@class_identifier (00000000 00100011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 714 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 22 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=(struct java.lang.Enum *)&dynamic_object$6.@java.lang.Enum.@class_identifier (00000000 00101100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 717 function java.util.EnumSet.of() thread 0
+----------------------------------------------------
+  to_return=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 721 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 22 thread 0
+----------------------------------------------------
+  return_tmp10=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 740 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 23 thread 0
+----------------------------------------------------
+  stub_ignored_arg0=(struct java.lang.Enum *)&dynamic_object$2.@java.lang.Enum.@class_identifier (00000000 00100000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 741 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 23 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=(struct java.lang.Enum *)&dynamic_object$4.@java.lang.Enum.@class_identifier (00000000 00100110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 742 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 23 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=(struct java.lang.Enum *)&dynamic_object$6.@java.lang.Enum.@class_identifier (00000000 00101100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 745 function java.util.EnumSet.of() thread 0
+----------------------------------------------------
+  to_return=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 749 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 23 thread 0
+----------------------------------------------------
+  return_tmp11=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 768 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 24 thread 0
+----------------------------------------------------
+  stub_ignored_arg0=(struct java.lang.Enum *)&dynamic_object$2.@java.lang.Enum.@class_identifier (00000000 00100000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 769 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 24 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=(struct java.lang.Enum *)&dynamic_object$5.@java.lang.Enum.@class_identifier (00000000 00101001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 770 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 24 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=(struct java.lang.Enum *)&dynamic_object$6.@java.lang.Enum.@class_identifier (00000000 00101100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 773 function java.util.EnumSet.of() thread 0
+----------------------------------------------------
+  to_return=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 777 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 24 thread 0
+----------------------------------------------------
+  return_tmp12=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 784 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 25 thread 0
+----------------------------------------------------
+  stub_ignored_arg0=&com.campusmarket.model.ItemStatus@class_model (00000000 00110110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 787 function java.util.EnumSet.noneOf() thread 0
+----------------------------------------------------
+  to_return=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 791 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 25 thread 0
+----------------------------------------------------
+  return_tmp13=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 798 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 26 thread 0
+----------------------------------------------------
+  stub_ignored_arg0=&com.campusmarket.model.ItemStatus@class_model (00000000 00110110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 801 function java.util.EnumSet.noneOf() thread 0
+----------------------------------------------------
+  to_return=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 805 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 26 thread 0
+----------------------------------------------------
+  return_tmp14=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 808 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg0=(struct java.lang.Object *)&dynamic_object$0.@java.lang.Enum.@class_identifier (00000000 00011010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 809 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 810 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=(struct java.lang.Object *)&dynamic_object$1.@java.lang.Enum.@class_identifier (00000000 00011101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 811 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg3=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 812 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg4=(struct java.lang.Object *)&dynamic_object$2.@java.lang.Enum.@class_identifier (00000000 00100000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 813 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg5=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 814 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg6=(struct java.lang.Object *)&dynamic_object$3.@java.lang.Enum.@class_identifier (00000000 00100011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 815 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg7=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 816 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg8=(struct java.lang.Object *)&dynamic_object$4.@java.lang.Enum.@class_identifier (00000000 00100110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 817 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg9=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 818 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg10=(struct java.lang.Object *)&dynamic_object$5.@java.lang.Enum.@class_identifier (00000000 00101001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 819 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg11=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 820 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg12=(struct java.lang.Object *)&dynamic_object$6.@java.lang.Enum.@class_identifier (00000000 00101100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 821 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  stub_ignored_arg13=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 824 function java.util.Map.of() thread 0
+----------------------------------------------------
+  to_return=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 828 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  return_tmp15=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 833 file com/campusmarket/model/ItemStatus.java function com.campusmarket.model.ItemStatus.<clinit>() line 19 thread 0
+----------------------------------------------------
+  TRANSITIONS=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 838 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 29 thread 0
+----------------------------------------------------
+  stub_ignored_arg0=(struct java.lang.Enum *)&dynamic_object$2.@java.lang.Enum.@class_identifier (00000000 00100000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 841 function java.util.EnumSet.of() thread 0
+----------------------------------------------------
+  to_return=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 845 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 29 thread 0
+----------------------------------------------------
+  return_tmp3=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 846 function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) thread 0
+----------------------------------------------------
+  $stack_tmp4=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 848 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 29 thread 0
+----------------------------------------------------
+  statuses=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 853 function java::com.campusmarket.model.ItemQuery$Sort.<clinit_wrapper> thread 0
+----------------------------------------------------
+  java$$com_campusmarket_model_ItemQuery$Sort$$clinit_already_run=true (1)
+
+State 864 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 49 thread 0
+----------------------------------------------------
+  dynamic_object$17={ .@java.lang.Enum={ .@class_identifier="java::java.lang.Class" },
+    .label=null } ({ { ? }, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 })
+
+State 865 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 49 thread 0
+----------------------------------------------------
+  dynamic_object$17.@java.lang.Enum={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 866 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 49 thread 0
+----------------------------------------------------
+  dynamic_object$17.@java.lang.Enum.@class_identifier="java::java.lang.Class" (?)
+
+State 867 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 49 thread 0
+----------------------------------------------------
+  dynamic_object$17.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 868 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 49 thread 0
+----------------------------------------------------
+  new_tmp0=&dynamic_object$17 (00000000 00111011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 869 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 49 thread 0
+----------------------------------------------------
+  dynamic_object$17.@java.lang.Enum.@class_identifier="java::com.campusmarket.model.ItemQuery$Sort" (?)
+
+State 870 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 49 thread 0
+----------------------------------------------------
+  dynamic_object$17.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 873 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 49 thread 0
+----------------------------------------------------
+  this=&dynamic_object$17 (00000000 00111011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 874 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 49 thread 0
+----------------------------------------------------
+  arg1a=&NEWEST (00000000 00111100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 875 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 49 thread 0
+----------------------------------------------------
+  arg2i=0 (00000000 00000000 00000000 00000000)
+
+State 876 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 49 thread 0
+----------------------------------------------------
+  label=&_e6_9c_80_e6_96_b0_e5_8f_91_e5_b8_83 (00000000 00111101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 879 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort(java.lang.String, int, java.lang.String) line 55 thread 0
+----------------------------------------------------
+  this=(struct java.lang.Enum *)&dynamic_object$17.@java.lang.Enum.@class_identifier (00000000 00111011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 880 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort(java.lang.String, int, java.lang.String) line 55 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=&NEWEST (00000000 00111100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 881 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort(java.lang.String, int, java.lang.String) line 55 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=0 (00000000 00000000 00000000 00000000)
+
+State 882 function java.lang.Enum.<init>() thread 0
+----------------------------------------------------
+  to_construct=(struct java.lang.Enum *)&dynamic_object$17.@java.lang.Enum.@class_identifier (00000000 00111011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 884 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort(java.lang.String, int, java.lang.String) line 56 thread 0
+----------------------------------------------------
+  dynamic_object$17.label=&_e6_9c_80_e6_96_b0_e5_8f_91_e5_b8_83 (00000000 00111101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 890 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 49 thread 0
+----------------------------------------------------
+  NEWEST=&dynamic_object$17 (00000000 00111011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 895 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 50 thread 0
+----------------------------------------------------
+  dynamic_object$18={ .@java.lang.Enum={ .@class_identifier="java::java.lang.Class" },
+    .label=null } ({ { ? }, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 })
+
+State 896 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 50 thread 0
+----------------------------------------------------
+  dynamic_object$18.@java.lang.Enum={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 897 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 50 thread 0
+----------------------------------------------------
+  dynamic_object$18.@java.lang.Enum.@class_identifier="java::java.lang.Class" (?)
+
+State 898 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 50 thread 0
+----------------------------------------------------
+  dynamic_object$18.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 899 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 50 thread 0
+----------------------------------------------------
+  new_tmp1=&dynamic_object$18 (00000000 00111110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 900 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 50 thread 0
+----------------------------------------------------
+  dynamic_object$18.@java.lang.Enum.@class_identifier="java::com.campusmarket.model.ItemQuery$Sort" (?)
+
+State 901 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 50 thread 0
+----------------------------------------------------
+  dynamic_object$18.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 904 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 50 thread 0
+----------------------------------------------------
+  this=&dynamic_object$18 (00000000 00111110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 905 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 50 thread 0
+----------------------------------------------------
+  arg1a=&PRICE__ASC (00000000 00111111 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 906 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 50 thread 0
+----------------------------------------------------
+  arg2i=1 (00000000 00000000 00000000 00000001)
+
+State 907 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 50 thread 0
+----------------------------------------------------
+  label=&_e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98 (00000000 01000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 910 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort(java.lang.String, int, java.lang.String) line 55 thread 0
+----------------------------------------------------
+  this=(struct java.lang.Enum *)&dynamic_object$18.@java.lang.Enum.@class_identifier (00000000 00111110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 911 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort(java.lang.String, int, java.lang.String) line 55 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=&PRICE__ASC (00000000 00111111 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 912 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort(java.lang.String, int, java.lang.String) line 55 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=1 (00000000 00000000 00000000 00000001)
+
+State 913 function java.lang.Enum.<init>() thread 0
+----------------------------------------------------
+  to_construct=(struct java.lang.Enum *)&dynamic_object$18.@java.lang.Enum.@class_identifier (00000000 00111110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 915 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort(java.lang.String, int, java.lang.String) line 56 thread 0
+----------------------------------------------------
+  dynamic_object$18.label=&_e4_bb_b7_e6_a0_bc_e4_bb_8e_e4_bd_8e_e5_88_b0_e9_ab_98 (00000000 01000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 921 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 50 thread 0
+----------------------------------------------------
+  PRICE_ASC=&dynamic_object$18 (00000000 00111110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 926 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 51 thread 0
+----------------------------------------------------
+  dynamic_object$19={ .@java.lang.Enum={ .@class_identifier="java::java.lang.Class" },
+    .label=null } ({ { ? }, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 })
+
+State 927 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 51 thread 0
+----------------------------------------------------
+  dynamic_object$19.@java.lang.Enum={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 928 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 51 thread 0
+----------------------------------------------------
+  dynamic_object$19.@java.lang.Enum.@class_identifier="java::java.lang.Class" (?)
+
+State 929 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 51 thread 0
+----------------------------------------------------
+  dynamic_object$19.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 930 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 51 thread 0
+----------------------------------------------------
+  new_tmp2=&dynamic_object$19 (00000000 01000001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 931 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 51 thread 0
+----------------------------------------------------
+  dynamic_object$19.@java.lang.Enum.@class_identifier="java::com.campusmarket.model.ItemQuery$Sort" (?)
+
+State 932 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 51 thread 0
+----------------------------------------------------
+  dynamic_object$19.label=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 935 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 51 thread 0
+----------------------------------------------------
+  this=&dynamic_object$19 (00000000 01000001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 936 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 51 thread 0
+----------------------------------------------------
+  arg1a=&PRICE__DESC (00000000 01000010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 937 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 51 thread 0
+----------------------------------------------------
+  arg2i=2 (00000000 00000000 00000000 00000010)
+
+State 938 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 51 thread 0
+----------------------------------------------------
+  label=&_e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e (00000000 01000011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 941 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort(java.lang.String, int, java.lang.String) line 55 thread 0
+----------------------------------------------------
+  this=(struct java.lang.Enum *)&dynamic_object$19.@java.lang.Enum.@class_identifier (00000000 01000001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 942 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort(java.lang.String, int, java.lang.String) line 55 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=&PRICE__DESC (00000000 01000010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 943 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort(java.lang.String, int, java.lang.String) line 55 thread 0
+----------------------------------------------------
+  stub_ignored_arg2=2 (00000000 00000000 00000000 00000010)
+
+State 944 function java.lang.Enum.<init>() thread 0
+----------------------------------------------------
+  to_construct=(struct java.lang.Enum *)&dynamic_object$19.@java.lang.Enum.@class_identifier (00000000 01000001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 946 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort(java.lang.String, int, java.lang.String) line 56 thread 0
+----------------------------------------------------
+  dynamic_object$19.label=&_e4_bb_b7_e6_a0_bc_e4_bb_8e_e9_ab_98_e5_88_b0_e4_bd_8e (00000000 01000011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 952 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 51 thread 0
+----------------------------------------------------
+  PRICE_DESC=&dynamic_object$19 (00000000 01000001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 960 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20={ .@java.lang.Object={ .@class_identifier="java::java.lang.Class" },
+    .length=0, .data=null, .@element_class_identifier="java::java.lang.Class",
+    .@array_dimensions=0 } ({ { ? }, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, ?, 00000000 00000000 00000000 00000000 })
+
+State 961 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.@java.lang.Object={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 962 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.@java.lang.Object.@class_identifier="java::java.lang.Class" (?)
+
+State 963 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.length=0 (00000000 00000000 00000000 00000000)
+
+State 964 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.data=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 965 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.@element_class_identifier="java::java.lang.Class" (?)
+
+State 966 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.@array_dimensions=0 (00000000 00000000 00000000 00000000)
+
+State 967 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  newarray_tmp0=&dynamic_object$20 (00000000 01000100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 968 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.@java.lang.Object.@class_identifier="java::array[reference]" (?)
+
+State 969 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.length=0 (00000000 00000000 00000000 00000000)
+
+State 970 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.data=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 971 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.@element_class_identifier="" (?)
+
+State 972 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.@array_dimensions=0 (00000000 00000000 00000000 00000000)
+
+State 973 function com.campusmarket.model.ItemQuery$Sort.$values() thread 0
+----------------------------------------------------
+  dynamic_object$20.@array_dimensions=1 (00000000 00000000 00000000 00000001)
+
+State 974 function com.campusmarket.model.ItemQuery$Sort.$values() thread 0
+----------------------------------------------------
+  dynamic_object$20.@element_class_identifier="java::com.campusmarket.model.ItemQuery$Sort" (?)
+
+State 975 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.length=3 (00000000 00000000 00000000 00000011)
+
+State 977 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  tmp_new_data_array=dynamic_array$0 (00000000 01000101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 978 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_object$20.data=&((void *)dynamic_array$0[0L]) (00000000 01000101 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 979 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_array$0={ null, null, null } ({ 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 })
+
+State 980 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_array$0[0L]=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 981 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_array$0[1L]=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 982 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  dynamic_array$0[2L]=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 987 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  (void *)dynamic_array$0[0L]=(void *)&dynamic_object$17 (?)
+
+State 992 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  (void *)dynamic_array$0[1L]=(void *)&dynamic_object$18 (?)
+
+State 997 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.$values() line 48 thread 0
+----------------------------------------------------
+  (void *)dynamic_array$0[2L]=(void *)&dynamic_object$19 (?)
+
+State 1000 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 48 thread 0
+----------------------------------------------------
+  return_tmp3=&dynamic_object$20 (00000000 01000100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1005 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery$Sort.<clinit>() line 48 thread 0
+----------------------------------------------------
+  $VALUES=&dynamic_object$20 (00000000 01000100 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1008 function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) thread 0
+----------------------------------------------------
+  $stack_tmp6=&dynamic_object$17 (00000000 00111011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1011 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 30 thread 0
+----------------------------------------------------
+  sort=&dynamic_object$17 (00000000 00111011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1014 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 31 thread 0
+----------------------------------------------------
+  stub_ignored_arg0=0 (00000000 00000000 00000000 00000000)
+
+State 1015 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 31 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=1 (00000000 00000000 00000000 00000001)
+
+State 1016 function java.lang.Math.max() thread 0
+----------------------------------------------------
+  to_return=0 (00000000 00000000 00000000 00000000)
+
+State 1019 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 31 thread 0
+----------------------------------------------------
+  return_tmp7=0 (00000000 00000000 00000000 00000000)
+
+State 1020 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 31 thread 0
+----------------------------------------------------
+  page=0 (00000000 00000000 00000000 00000000)
+
+State 1022 function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) thread 0
+----------------------------------------------------
+  $stack_tmp8=8 (00000000 00000000 00000000 00001000)
+
+State 1024 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 32 thread 0
+----------------------------------------------------
+  size=8 (00000000 00000000 00000000 00001000)
+
+State 1025 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 26 thread 0
+----------------------------------------------------
+  dynamic_object.keyword=&java.lang.String.Literal. (00000000 00011001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1026 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 26 thread 0
+----------------------------------------------------
+  dynamic_object.category=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1027 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 26 thread 0
+----------------------------------------------------
+  dynamic_object.minPrice=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1028 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 26 thread 0
+----------------------------------------------------
+  dynamic_object.maxPrice=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1029 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 26 thread 0
+----------------------------------------------------
+  dynamic_object.statuses=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1030 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 26 thread 0
+----------------------------------------------------
+  dynamic_object.sort=&dynamic_object$17 (00000000 00111011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1031 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 26 thread 0
+----------------------------------------------------
+  dynamic_object.page=0 (00000000 00000000 00000000 00000000)
+
+State 1032 file com/campusmarket/model/ItemQuery.java function com.campusmarket.model.ItemQuery(java.lang.String, com.campusmarket.model.Category, java.math.BigDecimal, java.math.BigDecimal, java.util.Set, com.campusmarket.model.ItemQuery$Sort, int, int) line 26 thread 0
+----------------------------------------------------
+  dynamic_object.size=8 (00000000 00000000 00000000 00001000)
+
+State 1034 file PagingHarness.java function PagingHarness.check(int, int, long) line 15 thread 0
+----------------------------------------------------
+  query=&dynamic_object (00000000 00011000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1035 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  dynamic_object$21={ .@java.lang.Record={ .@class_identifier="java::java.lang.Class" },
+    .rows=null, .total=0L, .page=0, .size=0 } ({ { ? }, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000, 00000000 00000000 00000000 00000000 })
+
+State 1036 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  dynamic_object$21.@java.lang.Record={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 1037 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  dynamic_object$21.@java.lang.Record.@class_identifier="java::java.lang.Class" (?)
+
+State 1038 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  dynamic_object$21.rows=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1039 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  dynamic_object$21.total=0L (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1040 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  dynamic_object$21.page=0 (00000000 00000000 00000000 00000000)
+
+State 1041 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  dynamic_object$21.size=0 (00000000 00000000 00000000 00000000)
+
+State 1042 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  new_tmp1=&dynamic_object$21 (00000000 01000110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1043 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  dynamic_object$21.@java.lang.Record.@class_identifier="java::com.campusmarket.model.PageResult" (?)
+
+State 1044 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  dynamic_object$21.rows=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1045 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  dynamic_object$21.total=0L (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1046 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  dynamic_object$21.page=0 (00000000 00000000 00000000 00000000)
+
+State 1047 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  dynamic_object$21.size=0 (00000000 00000000 00000000 00000000)
+
+State 1052 function java.util.List.of() thread 0
+----------------------------------------------------
+  to_return=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1056 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  return_tmp2=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1059 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  this=&dynamic_object (00000000 00011000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1062 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  return_tmp3=0 (00000000 00000000 00000000 00000000)
+
+State 1065 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  this=&dynamic_object (00000000 00011000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1068 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  return_tmp4=8 (00000000 00000000 00000000 00001000)
+
+State 1071 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  this=&dynamic_object$21 (00000000 01000110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1072 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  rows=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1073 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  total=0L (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1074 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  page=0 (00000000 00000000 00000000 00000000)
+
+State 1075 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  size=8 (00000000 00000000 00000000 00001000)
+
+State 1079 file com/campusmarket/model/PageResult.java function com.campusmarket.model.PageResult(java.util.List, long, int, int) line 17 thread 0
+----------------------------------------------------
+  this=&dynamic_object$21.@java.lang.Record (00000000 01000110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1080 function java.lang.Record.<init>() thread 0
+----------------------------------------------------
+  to_construct=&dynamic_object$21.@java.lang.Record (00000000 01000110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1084 file com/campusmarket/model/PageResult.java function com.campusmarket.model.PageResult(java.util.List, long, int, int) line 18 thread 0
+----------------------------------------------------
+  stub_ignored_arg0=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1087 function java.util.List.copyOf() thread 0
+----------------------------------------------------
+  to_return=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1091 file com/campusmarket/model/PageResult.java function com.campusmarket.model.PageResult(java.util.List, long, int, int) line 18 thread 0
+----------------------------------------------------
+  return_tmp0=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1092 file com/campusmarket/model/PageResult.java function com.campusmarket.model.PageResult(java.util.List, long, int, int) line 18 thread 0
+----------------------------------------------------
+  rows=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1093 file com/campusmarket/model/PageResult.java function com.campusmarket.model.PageResult(java.util.List, long, int, int) line 17 thread 0
+----------------------------------------------------
+  dynamic_object$21.rows=null (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1094 file com/campusmarket/model/PageResult.java function com.campusmarket.model.PageResult(java.util.List, long, int, int) line 17 thread 0
+----------------------------------------------------
+  dynamic_object$21.total=0L (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1095 file com/campusmarket/model/PageResult.java function com.campusmarket.model.PageResult(java.util.List, long, int, int) line 17 thread 0
+----------------------------------------------------
+  dynamic_object$21.page=0 (00000000 00000000 00000000 00000000)
+
+State 1096 file com/campusmarket/model/PageResult.java function com.campusmarket.model.PageResult(java.util.List, long, int, int) line 17 thread 0
+----------------------------------------------------
+  dynamic_object$21.size=8 (00000000 00000000 00000000 00001000)
+
+State 1098 file PagingHarness.java function PagingHarness.check(int, int, long) line 16 thread 0
+----------------------------------------------------
+  result=(struct com.campusmarket.model.PageResult *)&dynamic_object$21 (00000000 01000110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1101 file PagingHarness.java function PagingHarness.check(int, int, long) line 17 thread 0
+----------------------------------------------------
+  this=&dynamic_object$21 (00000000 01000110 00000000 00000000 00000000 00000000 00000000 00000000)
+
+Assumption:
+  file com/campusmarket/model/PageResult.java line 23 function java::com.campusmarket.model.PageResult.totalPages:()I bytecode-index 13
+  (long)this->size != 0L
+
+State 1107 file com/campusmarket/model/PageResult.java function com.campusmarket.model.PageResult.totalPages() line 23 thread 0
+----------------------------------------------------
+  stub_ignored_arg0=1L (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+
+State 1108 file com/campusmarket/model/PageResult.java function com.campusmarket.model.PageResult.totalPages() line 23 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=0L (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1109 function java.lang.Math.max() thread 0
+----------------------------------------------------
+  to_return=0L (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1112 file com/campusmarket/model/PageResult.java function com.campusmarket.model.PageResult.totalPages() line 23 thread 0
+----------------------------------------------------
+  return_tmp0=0L (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1115 file PagingHarness.java function PagingHarness.check(int, int, long) line 17 thread 0
+----------------------------------------------------
+  return_tmp5=0 (00000000 00000000 00000000 00000000)
+
+State 1116 file PagingHarness.java function PagingHarness.check(int, int, long) line 17 thread 0
+----------------------------------------------------
+  pages=0 (00000000 00000000 00000000 00000000)
+
+State 1120 function java::PagingHarness.<clinit_wrapper> thread 0
+----------------------------------------------------
+  java$$PagingHarness$$clinit_already_run=true (1)
+
+State 1127 file PagingHarness.java function PagingHarness.<clinit>() line 9 thread 0
+----------------------------------------------------
+  this=&PagingHarness@class_model (00000000 01001001 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1128 function java.lang.Class.desiredAssertionStatus() thread 0
+----------------------------------------------------
+  to_return=true (00000001)
+
+State 1131 file PagingHarness.java function PagingHarness.<clinit>() line 9 thread 0
+----------------------------------------------------
+  return_tmp0=true (00000001)
+
+State 1134 function PagingHarness.<clinit>() thread 0
+----------------------------------------------------
+  $stack_tmp1=0 (00000000 00000000 00000000 00000000)
+
+State 1139 file PagingHarness.java function PagingHarness.<clinit>() line 9 thread 0
+----------------------------------------------------
+  $assertionsDisabled=false (00000000)
+
+State 1145 file PagingHarness.java function PagingHarness.check(int, int, long) line 18 thread 0
+----------------------------------------------------
+  dynamic_object$24={ .@class_identifier="java::java.lang.Class" } ({ ? })
+
+State 1146 file PagingHarness.java function PagingHarness.check(int, int, long) line 18 thread 0
+----------------------------------------------------
+  dynamic_object$24.@class_identifier="java::java.lang.Class" (?)
+
+State 1147 file PagingHarness.java function PagingHarness.check(int, int, long) line 18 thread 0
+----------------------------------------------------
+  new_tmp6=&dynamic_object$24 (00000000 01001010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1148 file PagingHarness.java function PagingHarness.check(int, int, long) line 18 thread 0
+----------------------------------------------------
+  dynamic_object$24.@class_identifier="java::java.lang.AssertionError" (?)
+
+State 1151 file PagingHarness.java function PagingHarness.check(int, int, long) line 18 thread 0
+----------------------------------------------------
+  this=&dynamic_object$24 (00000000 01001010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1152 file PagingHarness.java function PagingHarness.check(int, int, long) line 18 thread 0
+----------------------------------------------------
+  stub_ignored_arg1=&_e6_80_bb_e9_a1_b5_e6_95_b0_e8_87_b3_e5_b0_91_e4_b8_ba_201.@java.lang.Object (00000000 01001011 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 1153 function java.lang.AssertionError.<init>() thread 0
+----------------------------------------------------
+  to_construct=&dynamic_object$24 (00000000 01001010 00000000 00000000 00000000 00000000 00000000 00000000)
+
+Violated property:
+  file PagingHarness.java function PagingHarness.check(int, int, long) line 18 thread 0
+  assertion at file PagingHarness.java line 18 function java::PagingHarness.check:(IIJ)V bytecode-index 39
+  false
+
+
+
+** 1 of 88 failed (2 iterations)
+VERIFICATION FAILED

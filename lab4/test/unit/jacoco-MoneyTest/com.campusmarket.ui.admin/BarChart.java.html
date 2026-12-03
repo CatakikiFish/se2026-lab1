@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BarChart.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui.admin</a> &gt; <span class="el_source">BarChart.java</span></div><h1>BarChart.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui.admin;
+
+import com.campusmarket.ui.Theme;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JComponent;
+
+/**
+ * 简单的分组柱状图：每个分类两根柱子（商品数、成交件数）。
+ */
+public class BarChart extends JComponent {
+
+  private static final long serialVersionUID = 1L;
+<span class="nc" id="L21">  private static final Color FIRST = new Color(0x409EFF);</span>
+<span class="nc" id="L22">  private static final Color SECOND = new Color(0x67C23A);</span>
+
+<span class="nc" id="L24">  private transient List&lt;Bar&gt; bars = new ArrayList&lt;&gt;();</span>
+  private final String firstName;
+  private final String secondName;
+
+  /**
+   * 创建柱状图。
+   *
+   * @param firstName 第一组数据名称
+   * @param secondName 第二组数据名称
+   */
+<span class="nc" id="L34">  public BarChart(String firstName, String secondName) {</span>
+<span class="nc" id="L35">    this.firstName = firstName;</span>
+<span class="nc" id="L36">    this.secondName = secondName;</span>
+<span class="nc" id="L37">    setPreferredSize(new Dimension(420, 240));</span>
+<span class="nc" id="L38">  }</span>
+
+  /** 设置数据并重绘。 */
+  public void setBars(List&lt;Bar&gt; newBars) {
+<span class="nc" id="L42">    bars = List.copyOf(newBars);</span>
+<span class="nc" id="L43">    repaint();</span>
+<span class="nc" id="L44">  }</span>
+
+  @Override
+  protected void paintComponent(Graphics g) {
+<span class="nc" id="L48">    Graphics2D g2 = (Graphics2D) g.create();</span>
+<span class="nc" id="L49">    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);</span>
+<span class="nc" id="L50">    g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,</span>
+        RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+<span class="nc" id="L52">    g2.setFont(Theme.font(Font.PLAIN, 12f));</span>
+<span class="nc" id="L53">    FontMetrics fm = g2.getFontMetrics();</span>
+<span class="nc" id="L54">    int left = 36;</span>
+<span class="nc" id="L55">    int right = 12;</span>
+<span class="nc" id="L56">    int top = 30;</span>
+<span class="nc" id="L57">    int bottom = 28;</span>
+<span class="nc" id="L58">    final int w = getWidth() - left - right;</span>
+<span class="nc" id="L59">    final int h = getHeight() - top - bottom;</span>
+<span class="nc" id="L60">    paintLegend(g2, fm, left);</span>
+<span class="nc" id="L61">    long max = 1;</span>
+<span class="nc bnc" id="L62" title="All 2 branches missed.">    for (Bar bar : bars) {</span>
+<span class="nc" id="L63">      max = Math.max(max, Math.max(bar.first(), bar.second()));</span>
+<span class="nc" id="L64">    }</span>
+<span class="nc" id="L65">    max = niceCeiling(max);</span>
+<span class="nc" id="L66">    g2.setColor(Theme.BORDER);</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">    for (int i = 0; i &lt;= 4; i++) {</span>
+<span class="nc" id="L68">      int y = top + h - h * i / 4;</span>
+<span class="nc" id="L69">      g2.drawLine(left, y, left + w, y);</span>
+<span class="nc" id="L70">      String label = String.valueOf(max * i / 4);</span>
+<span class="nc" id="L71">      g2.setColor(Theme.MUTED);</span>
+<span class="nc" id="L72">      g2.drawString(label, left - 6 - fm.stringWidth(label), y + fm.getAscent() / 2 - 1);</span>
+<span class="nc" id="L73">      g2.setColor(Theme.BORDER);</span>
+    }
+<span class="nc bnc" id="L75" title="All 2 branches missed.">    if (bars.isEmpty()) {</span>
+<span class="nc" id="L76">      g2.dispose();</span>
+<span class="nc" id="L77">      return;</span>
+    }
+<span class="nc" id="L79">    int slot = w / bars.size();</span>
+<span class="nc" id="L80">    int barWidth = Math.max(6, Math.min(24, slot / 4));</span>
+<span class="nc bnc" id="L81" title="All 2 branches missed.">    for (int i = 0; i &lt; bars.size(); i++) {</span>
+<span class="nc" id="L82">      Bar bar = bars.get(i);</span>
+<span class="nc" id="L83">      int center = left + slot * i + slot / 2;</span>
+<span class="nc" id="L84">      drawBar(g2, center - barWidth - 1, barWidth, top, h, bar.first(), max, FIRST);</span>
+<span class="nc" id="L85">      drawBar(g2, center + 1, barWidth, top, h, bar.second(), max, SECOND);</span>
+<span class="nc" id="L86">      g2.setColor(Theme.TEXT);</span>
+<span class="nc" id="L87">      g2.drawString(bar.label(), center - fm.stringWidth(bar.label()) / 2,</span>
+<span class="nc" id="L88">          top + h + fm.getAscent() + 6);</span>
+    }
+<span class="nc" id="L90">    g2.dispose();</span>
+<span class="nc" id="L91">  }</span>
+
+  private void paintLegend(Graphics2D g2, FontMetrics fm, int left) {
+<span class="nc" id="L94">    int x = left;</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">    for (int i = 0; i &lt; 2; i++) {</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">      g2.setColor(i == 0 ? FIRST : SECOND);</span>
+<span class="nc" id="L97">      g2.fillRoundRect(x, 8, 10, 10, 3, 3);</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">      String name = i == 0 ? firstName : secondName;</span>
+<span class="nc" id="L99">      g2.setColor(Theme.MUTED);</span>
+<span class="nc" id="L100">      g2.drawString(name, x + 14, 8 + fm.getAscent() - 2);</span>
+<span class="nc" id="L101">      x += 14 + fm.stringWidth(name) + 18;</span>
+    }
+<span class="nc" id="L103">  }</span>
+
+  private static void drawBar(Graphics2D g2, int x, int width, int top, int h, long value,
+      long max, Color color) {
+<span class="nc" id="L107">    int barHeight = (int) Math.round((double) h * value / max);</span>
+<span class="nc" id="L108">    g2.setColor(color);</span>
+<span class="nc" id="L109">    g2.fillRoundRect(x, top + h - barHeight, width, barHeight, 4, 4);</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">    if (value &gt; 0) {</span>
+<span class="nc" id="L111">      String text = String.valueOf(value);</span>
+<span class="nc" id="L112">      FontMetrics fm = g2.getFontMetrics();</span>
+<span class="nc" id="L113">      g2.setColor(Theme.TEXT);</span>
+<span class="nc" id="L114">      g2.drawString(text, x + (width - fm.stringWidth(text)) / 2, top + h - barHeight - 3);</span>
+    }
+<span class="nc" id="L116">  }</span>
+
+  /** 取不小于 value 的刻度上限（4 的 2 的幂倍），数值极大时直接返回 value。 */
+  static long niceCeiling(long value) {
+<span class="nc" id="L120">    long step = 4;</span>
+    // 再乘 2 会超出 long 的范围时停止，否则 step 溢出后循环不会结束
+<span class="nc bnc" id="L122" title="All 4 branches missed.">    while (step &lt; value &amp;&amp; step &lt;= Long.MAX_VALUE / 2) {</span>
+<span class="nc" id="L123">      step *= 2;</span>
+    }
+<span class="nc" id="L125">    return Math.max(step, value);</span>
+  }
+
+  /**
+   * 一个分类的数据。
+   *
+   * @param label 分类名称
+   * @param first 第一组数值
+   * @param second 第二组数值
+   */
+<span class="nc" id="L135">  public record Bar(String label, long first, long second) {</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

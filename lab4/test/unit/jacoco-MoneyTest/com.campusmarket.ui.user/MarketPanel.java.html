@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MarketPanel.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui.user</a> &gt; <span class="el_source">MarketPanel.java</span></div><h1>MarketPanel.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui.user;
+
+import com.campusmarket.model.Category;
+import com.campusmarket.model.Item;
+import com.campusmarket.model.ItemQuery;
+import com.campusmarket.model.ItemStatus;
+import com.campusmarket.model.PageResult;
+import com.campusmarket.ui.Dialogs;
+import com.campusmarket.ui.Refreshable;
+import com.campusmarket.ui.Theme;
+import com.campusmarket.ui.UiContext;
+import com.campusmarket.util.Money;
+import java.awt.BorderLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.util.EnumSet;
+import java.util.Set;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextField;
+import javax.swing.JToggleButton;
+import javax.swing.SwingConstants;
+
+/**
+ * 商品市场（界面 03）：关键词、分类、价格区间、状态组合查询，卡片分页展示。
+ */
+public class MarketPanel extends JPanel implements Refreshable {
+
+  private static final long serialVersionUID = 1L;
+  private static final String CHIP_STYLE = &quot;arc: 999; borderWidth: 0; focusWidth: 0;&quot;
+      + &quot; background: #F2F3F5; selectedBackground: #409EFF; selectedForeground: #FFFFFF&quot;;
+
+  private final transient UiContext ui;
+<span class="nc" id="L41">  private final JTextField keywordField = new JTextField();</span>
+<span class="nc" id="L42">  private final JTextField minField = new JTextField();</span>
+<span class="nc" id="L43">  private final JTextField maxField = new JTextField();</span>
+<span class="nc" id="L44">  private final JCheckBox onSale = new JCheckBox(&quot;在售&quot;, true);</span>
+<span class="nc" id="L45">  private final JCheckBox reserved = new JCheckBox(&quot;已被预约&quot;);</span>
+<span class="nc" id="L46">  private final JCheckBox completed = new JCheckBox(&quot;已成交&quot;);</span>
+<span class="nc" id="L47">  private final JComboBox&lt;ItemQuery.Sort&gt; sortBox = new JComboBox&lt;&gt;(ItemQuery.Sort.values());</span>
+<span class="nc" id="L48">  private final ButtonGroup categoryGroup = new ButtonGroup();</span>
+<span class="nc" id="L49">  private final JToggleButton allCategories = chip(&quot;全部&quot;);</span>
+<span class="nc" id="L50">  private final JPanel grid = new JPanel(new GridLayout(0, 4, 16, 16));</span>
+<span class="nc" id="L51">  private final JLabel summary = new JLabel();</span>
+<span class="nc" id="L52">  private final JLabel pageLabel = new JLabel();</span>
+<span class="nc" id="L53">  private final JButton prev = Theme.plainButton(&quot;‹ 上一页&quot;);</span>
+<span class="nc" id="L54">  private final JButton next = Theme.plainButton(&quot;下一页 ›&quot;);</span>
+  private transient Category category;
+<span class="nc" id="L56">  private transient ItemQuery current = ItemQuery.defaults();</span>
+  private transient PageResult&lt;Item&gt; result;
+
+  /** 创建商品市场页面。 */
+  public MarketPanel(UiContext ui) {
+<span class="nc" id="L61">    super(new BorderLayout(0, 16));</span>
+<span class="nc" id="L62">    this.ui = ui;</span>
+<span class="nc" id="L63">    setOpaque(false);</span>
+<span class="nc" id="L64">    setBorder(BorderFactory.createEmptyBorder(16, 24, 16, 24));</span>
+<span class="nc" id="L65">    add(buildFilters(), BorderLayout.NORTH);</span>
+<span class="nc" id="L66">    add(buildResults(), BorderLayout.CENTER);</span>
+<span class="nc" id="L67">  }</span>
+
+  private JPanel buildFilters() {
+<span class="nc" id="L70">    JPanel card = Theme.card();</span>
+<span class="nc" id="L71">    card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));</span>
+
+<span class="nc" id="L73">    keywordField.putClientProperty(&quot;JTextField.placeholderText&quot;,</span>
+        &quot;搜索商品标题或描述，例如“计算器”“考研”&quot;);
+<span class="nc" id="L75">    keywordField.addActionListener(e -&gt; search(1));</span>
+<span class="nc" id="L76">    JButton searchButton = Theme.primaryButton(&quot;搜索&quot;);</span>
+<span class="nc" id="L77">    searchButton.addActionListener(e -&gt; search(1));</span>
+<span class="nc" id="L78">    JPanel searchRow = new JPanel(new BorderLayout(12, 0));</span>
+<span class="nc" id="L79">    searchRow.setOpaque(false);</span>
+<span class="nc" id="L80">    searchRow.add(keywordField, BorderLayout.CENTER);</span>
+<span class="nc" id="L81">    searchRow.add(Theme.width(searchButton, 100), BorderLayout.EAST);</span>
+<span class="nc" id="L82">    card.add(searchRow);</span>
+
+<span class="nc" id="L84">    JPanel categoryRow = Theme.row(8, label(&quot;分类&quot;));</span>
+<span class="nc" id="L85">    categoryRow.setBorder(BorderFactory.createEmptyBorder(12, 0, 0, 0));</span>
+<span class="nc" id="L86">    allCategories.setSelected(true);</span>
+<span class="nc" id="L87">    allCategories.addActionListener(e -&gt; selectCategory(null));</span>
+<span class="nc" id="L88">    categoryGroup.add(allCategories);</span>
+<span class="nc" id="L89">    categoryRow.add(allCategories);</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">    for (Category c : Category.values()) {</span>
+<span class="nc" id="L91">      JToggleButton button = chip(c.label());</span>
+<span class="nc" id="L92">      button.addActionListener(e -&gt; selectCategory(c));</span>
+<span class="nc" id="L93">      categoryGroup.add(button);</span>
+<span class="nc" id="L94">      categoryRow.add(button);</span>
+    }
+<span class="nc" id="L96">    card.add(categoryRow);</span>
+
+<span class="nc" id="L98">    minField.putClientProperty(&quot;JTextField.placeholderText&quot;, &quot;¥ 最低价&quot;);</span>
+<span class="nc" id="L99">    maxField.putClientProperty(&quot;JTextField.placeholderText&quot;, &quot;¥ 最高价&quot;);</span>
+<span class="nc" id="L100">    JButton clear = Theme.linkButton(&quot;清空条件&quot;);</span>
+<span class="nc" id="L101">    clear.addActionListener(e -&gt; clearFilters());</span>
+<span class="nc" id="L102">    sortBox.addActionListener(e -&gt; search(1));</span>
+<span class="nc" id="L103">    JPanel priceRow = Theme.row(8, label(&quot;价格&quot;), Theme.width(minField, 110), new JLabel(&quot;—&quot;),</span>
+<span class="nc" id="L104">        Theme.width(maxField, 110), spacer(), label(&quot;状态&quot;), onSale, reserved, completed,</span>
+<span class="nc" id="L105">        spacer(), label(&quot;排序&quot;), sortBox, clear);</span>
+<span class="nc" id="L106">    priceRow.setBorder(BorderFactory.createEmptyBorder(12, 0, 0, 0));</span>
+<span class="nc" id="L107">    card.add(priceRow);</span>
+<span class="nc" id="L108">    return card;</span>
+  }
+
+  private JPanel buildResults() {
+<span class="nc" id="L112">    JPanel panel = new JPanel(new BorderLayout(0, 12));</span>
+<span class="nc" id="L113">    panel.setOpaque(false);</span>
+<span class="nc" id="L114">    summary.setFont(Theme.font(Font.PLAIN, 14f));</span>
+<span class="nc" id="L115">    panel.add(summary, BorderLayout.NORTH);</span>
+
+<span class="nc" id="L117">    grid.setOpaque(false);</span>
+<span class="nc" id="L118">    JPanel gridHolder = new JPanel(new BorderLayout());</span>
+<span class="nc" id="L119">    gridHolder.setOpaque(false);</span>
+<span class="nc" id="L120">    gridHolder.add(grid, BorderLayout.NORTH);</span>
+<span class="nc" id="L121">    JScrollPane scroll = new JScrollPane(gridHolder);</span>
+<span class="nc" id="L122">    scroll.setBorder(null);</span>
+<span class="nc" id="L123">    scroll.setOpaque(false);</span>
+<span class="nc" id="L124">    scroll.getViewport().setOpaque(false);</span>
+<span class="nc" id="L125">    scroll.getVerticalScrollBar().setUnitIncrement(24);</span>
+<span class="nc" id="L126">    panel.add(scroll, BorderLayout.CENTER);</span>
+
+<span class="nc" id="L128">    prev.addActionListener(e -&gt; search(current.page() - 1));</span>
+<span class="nc" id="L129">    next.addActionListener(e -&gt; search(current.page() + 1));</span>
+<span class="nc" id="L130">    JPanel pager = new JPanel(new BorderLayout());</span>
+<span class="nc" id="L131">    pager.setOpaque(false);</span>
+<span class="nc" id="L132">    pager.add(Theme.row(8, prev, pageLabel, next), BorderLayout.EAST);</span>
+<span class="nc" id="L133">    panel.add(pager, BorderLayout.SOUTH);</span>
+<span class="nc" id="L134">    return panel;</span>
+  }
+
+  private void selectCategory(Category selected) {
+<span class="nc" id="L138">    category = selected;</span>
+<span class="nc" id="L139">    search(1);</span>
+<span class="nc" id="L140">  }</span>
+
+  private void clearFilters() {
+<span class="nc" id="L143">    keywordField.setText(&quot;&quot;);</span>
+<span class="nc" id="L144">    minField.setText(&quot;&quot;);</span>
+<span class="nc" id="L145">    maxField.setText(&quot;&quot;);</span>
+<span class="nc" id="L146">    onSale.setSelected(true);</span>
+<span class="nc" id="L147">    reserved.setSelected(false);</span>
+<span class="nc" id="L148">    completed.setSelected(false);</span>
+<span class="nc" id="L149">    allCategories.setSelected(true);</span>
+<span class="nc" id="L150">    category = null;</span>
+<span class="nc" id="L151">    sortBox.setSelectedItem(ItemQuery.Sort.NEWEST);</span>
+<span class="nc" id="L152">    search(1);</span>
+<span class="nc" id="L153">  }</span>
+
+  /** 按当前条件查询指定页。 */
+  void search(int page) {
+<span class="nc" id="L157">    Dialogs.attempt(this, () -&gt; {</span>
+<span class="nc" id="L158">      Set&lt;ItemStatus&gt; statuses = EnumSet.noneOf(ItemStatus.class);</span>
+<span class="nc bnc" id="L159" title="All 2 branches missed.">      if (onSale.isSelected()) {</span>
+<span class="nc" id="L160">        statuses.add(ItemStatus.PUBLISHED);</span>
+      }
+<span class="nc bnc" id="L162" title="All 2 branches missed.">      if (reserved.isSelected()) {</span>
+<span class="nc" id="L163">        statuses.add(ItemStatus.RESERVED);</span>
+<span class="nc" id="L164">        statuses.add(ItemStatus.CONFIRMED);</span>
+      }
+<span class="nc bnc" id="L166" title="All 2 branches missed.">      if (completed.isSelected()) {</span>
+<span class="nc" id="L167">        statuses.add(ItemStatus.COMPLETED);</span>
+      }
+<span class="nc" id="L169">      ItemQuery query = new ItemQuery(keywordField.getText(), category,</span>
+<span class="nc" id="L170">          Money.parseBound(minField.getText()), Money.parseBound(maxField.getText()), statuses,</span>
+<span class="nc" id="L171">          (ItemQuery.Sort) sortBox.getSelectedItem(), page, ItemQuery.DEFAULT_SIZE);</span>
+<span class="nc" id="L172">      result = ui.app().items().search(query);</span>
+<span class="nc" id="L173">      current = query;</span>
+<span class="nc" id="L174">      render();</span>
+<span class="nc" id="L175">    });</span>
+<span class="nc" id="L176">  }</span>
+
+  private void render() {
+<span class="nc" id="L179">    grid.removeAll();</span>
+<span class="nc" id="L180">    summary.setText(&quot;&lt;html&gt;共 &lt;b&gt;&quot; + result.total() + &quot;&lt;/b&gt; 件符合条件的商品&lt;/html&gt;&quot;);</span>
+<span class="nc bnc" id="L181" title="All 2 branches missed.">    if (result.rows().isEmpty()) {</span>
+<span class="nc" id="L182">      JLabel empty = Theme.muted(&quot;没有找到符合条件的商品，换个关键词或放宽筛选条件试试吧&quot;);</span>
+<span class="nc" id="L183">      empty.setHorizontalAlignment(SwingConstants.CENTER);</span>
+<span class="nc" id="L184">      empty.setBorder(BorderFactory.createEmptyBorder(60, 0, 60, 0));</span>
+<span class="nc" id="L185">      grid.add(empty);</span>
+    }
+<span class="nc bnc" id="L187" title="All 2 branches missed.">    for (Item item : result.rows()) {</span>
+<span class="nc" id="L188">      grid.add(new ItemCard(item, () -&gt; openDetail(item.id())));</span>
+<span class="nc" id="L189">    }</span>
+<span class="nc" id="L190">    pageLabel.setText(&quot;第 &quot; + result.page() + &quot; / &quot; + result.totalPages() + &quot; 页&quot;);</span>
+<span class="nc bnc" id="L191" title="All 2 branches missed.">    prev.setEnabled(result.page() &gt; 1);</span>
+<span class="nc bnc" id="L192" title="All 2 branches missed.">    next.setEnabled(result.page() &lt; result.totalPages());</span>
+<span class="nc" id="L193">    grid.revalidate();</span>
+<span class="nc" id="L194">    grid.repaint();</span>
+<span class="nc" id="L195">  }</span>
+
+  private void openDetail(long itemId) {
+<span class="nc" id="L198">    Dialogs.attempt(this, () -&gt; {</span>
+<span class="nc" id="L199">      Item latest = ui.app().items().get(itemId);</span>
+<span class="nc" id="L200">      new ItemDetailDialog(ui, latest).setVisible(true);</span>
+<span class="nc" id="L201">      search(current.page());</span>
+<span class="nc" id="L202">    });</span>
+<span class="nc" id="L203">  }</span>
+
+  @Override
+  public void refresh() {
+<span class="nc" id="L207">    search(current.page());</span>
+<span class="nc" id="L208">  }</span>
+
+  private static JToggleButton chip(String text) {
+<span class="nc" id="L211">    JToggleButton button = new JToggleButton(text);</span>
+<span class="nc" id="L212">    button.putClientProperty(&quot;FlatLaf.style&quot;, CHIP_STYLE);</span>
+<span class="nc" id="L213">    return button;</span>
+  }
+
+  private static JLabel label(String text) {
+<span class="nc" id="L217">    JLabel label = Theme.muted(text);</span>
+<span class="nc" id="L218">    label.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 8));</span>
+<span class="nc" id="L219">    return label;</span>
+  }
+
+  private static JLabel spacer() {
+<span class="nc" id="L223">    JLabel label = new JLabel();</span>
+<span class="nc" id="L224">    label.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));</span>
+<span class="nc" id="L225">    return label;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Item.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.model</a> &gt; <span class="el_source">Item.java</span></div><h1>Item.java</h1><pre class="source lang-java linenums">package com.campusmarket.model;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * 商品。version 字段用于乐观锁，每次状态或内容变化都会加一。
+ *
+ * @param id 商品编号
+ * @param sellerId 卖家编号
+ * @param sellerName 卖家昵称（查询时联表得到）
+ * @param title 标题
+ * @param category 分类
+ * @param price 价格，单位元，最多两位小数
+ * @param quality 成色描述
+ * @param description 详细描述
+ * @param images 图片路径列表
+ * @param status 状态
+ * @param rejectReason 最近一次审核驳回理由
+ * @param offReason 下架原因
+ * @param version 版本号
+ * @param createdAt 创建时间
+ * @param updatedAt 最近修改时间
+ */
+public record Item(long id, long sellerId, String sellerName, String title, Category category,
+    BigDecimal price, String quality, String description, List&lt;String&gt; images,
+    ItemStatus status, String rejectReason, String offReason, int version,
+    LocalDateTime createdAt, LocalDateTime updatedAt) {
+
+  /** 构造时复制图片列表，保证记录不可变。 */
+<span class="nc" id="L32">  public Item {</span>
+<span class="nc bnc" id="L33" title="All 2 branches missed.">    images = images == null ? List.of() : List.copyOf(images);</span>
+<span class="nc" id="L34">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LogService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.service</a> &gt; <span class="el_source">LogService.java</span></div><h1>LogService.java</h1><pre class="source lang-java linenums">package com.campusmarket.service;
+
+import com.campusmarket.exception.BusinessException;
+import com.campusmarket.model.LogQuery;
+import com.campusmarket.model.LogType;
+import com.campusmarket.model.OperationLog;
+import com.campusmarket.model.User;
+import com.campusmarket.repository.LogRepository;
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * 操作日志服务（REQ-012）。记录总是在调用方的事务中完成，业务回滚时日志也一起回滚。
+ */
+public class LogService {
+
+  /** 系统任务的操作人名称。 */
+  public static final String SYSTEM = &quot;系统&quot;;
+
+  /** 单次查询最多返回的条数。 */
+  public static final int QUERY_LIMIT = 500;
+
+  private final LogRepository logs;
+  private final Clock clock;
+
+  /** 创建日志服务。 */
+<span class="nc" id="L28">  public LogService(LogRepository logs, Clock clock) {</span>
+<span class="nc" id="L29">    this.logs = logs;</span>
+<span class="nc" id="L30">    this.clock = clock;</span>
+<span class="nc" id="L31">  }</span>
+
+  /**
+   * 记录一条日志。
+   *
+   * @param actor 操作人，系统任务传 null
+   * @param type 操作类型
+   * @param targetType 目标类型
+   * @param targetId 目标编号
+   * @param itemId 关联商品
+   * @param from 操作前状态
+   * @param to 操作后状态
+   * @param reason 原因说明
+   */
+  public void record(User actor, LogType type, String targetType, long targetId, Long itemId,
+      String from, String to, String reason) {
+<span class="nc bnc" id="L47" title="All 2 branches missed.">    Long operatorId = actor == null ? null : actor.id();</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">    String operatorName = actor == null ? SYSTEM : actor.nickname() + &quot;（&quot; + actor.account() + &quot;）&quot;;</span>
+<span class="nc" id="L49">    logs.insert(new OperationLog(0, operatorId, operatorName, type, targetType, targetId, itemId,</span>
+<span class="nc" id="L50">        from, to, reason, LocalDateTime.now(clock)));</span>
+<span class="nc" id="L51">  }</span>
+
+  /**
+   * 管理员按条件查询日志。
+   *
+   * @param admin 当前管理员
+   * @param query 查询条件
+   * @return 日志列表，时间倒序
+   */
+  public List&lt;OperationLog&gt; query(User admin, LogQuery query) {
+<span class="nc" id="L61">    Guards.requireAdmin(admin);</span>
+<span class="nc bnc" id="L62" title="All 6 branches missed.">    if (query.from() != null &amp;&amp; query.to() != null &amp;&amp; query.from().isAfter(query.to())) {</span>
+<span class="nc" id="L63">      throw BusinessException.validation(&quot;起始日期不能晚于截止日期&quot;);</span>
+    }
+<span class="nc" id="L65">    return logs.query(query, QUERY_LIMIT);</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

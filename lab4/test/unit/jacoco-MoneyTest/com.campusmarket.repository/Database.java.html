@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Database.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.repository</a> &gt; <span class="el_source">Database.java</span></div><h1>Database.java</h1><pre class="source lang-java linenums">package com.campusmarket.repository;
+
+import com.campusmarket.exception.DataAccessException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.Supplier;
+
+/**
+ * SQLite 数据库访问入口。
+ *
+ * &lt;p&gt;整个应用共用一个连接，所有读写都通过 {@link #inTransaction(Supplier)} 串行执行；
+ * 事务可以嵌套，只有最外层负责提交或回滚。这样“修改商品状态 + 写预约 + 写日志”
+ * 总是在同一个事务里完成，任何一步失败都会整体回滚。
+ */
+public final class Database implements AutoCloseable {
+
+  private final Connection connection;
+<span class="nc" id="L29">  private final ReentrantLock lock = new ReentrantLock(true);</span>
+  private int depth;
+
+<span class="nc" id="L32">  private Database(Connection connection) {</span>
+<span class="nc" id="L33">    this.connection = connection;</span>
+<span class="nc" id="L34">  }</span>
+
+  /**
+   * 打开数据库并初始化表结构。
+   *
+   * @param jdbcUrl 例如 jdbc:sqlite:campus-market.db 或 jdbc:sqlite::memory:
+   * @return 数据库对象
+   */
+  public static Database open(String jdbcUrl) {
+    try {
+<span class="nc" id="L44">      Connection connection = DriverManager.getConnection(jdbcUrl);</span>
+<span class="nc" id="L45">      Database database = new Database(connection);</span>
+<span class="nc" id="L46">      database.execute(&quot;PRAGMA foreign_keys = ON&quot;);</span>
+<span class="nc" id="L47">      database.execute(&quot;PRAGMA busy_timeout = 5000&quot;);</span>
+<span class="nc" id="L48">      database.initSchema();</span>
+<span class="nc" id="L49">      return database;</span>
+<span class="nc" id="L50">    } catch (SQLException e) {</span>
+<span class="nc" id="L51">      throw new DataAccessException(&quot;无法打开数据库 &quot; + jdbcUrl, e);</span>
+    }
+  }
+
+  private void initSchema() {
+    String script;
+<span class="nc" id="L57">    try (InputStream in = Database.class.getResourceAsStream(&quot;/schema.sql&quot;)) {</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">      if (in == null) {</span>
+<span class="nc" id="L59">        throw new IllegalStateException(&quot;找不到 schema.sql&quot;);</span>
+      }
+<span class="nc" id="L61">      script = new String(in.readAllBytes(), StandardCharsets.UTF_8);</span>
+<span class="nc" id="L62">    } catch (IOException e) {</span>
+<span class="nc" id="L63">      throw new DataAccessException(&quot;读取 schema.sql 失败&quot;, e);</span>
+<span class="nc" id="L64">    }</span>
+<span class="nc bnc" id="L65" title="All 2 branches missed.">    for (String sql : SqlScript.split(script)) {</span>
+<span class="nc" id="L66">      execute(sql);</span>
+<span class="nc" id="L67">    }</span>
+<span class="nc" id="L68">  }</span>
+
+  private void execute(String sql) {
+<span class="nc" id="L71">    try (Statement statement = connection.createStatement()) {</span>
+<span class="nc" id="L72">      statement.execute(sql);</span>
+<span class="nc" id="L73">    } catch (SQLException e) {</span>
+<span class="nc" id="L74">      throw new DataAccessException(&quot;执行 SQL 失败：&quot; + sql, e);</span>
+<span class="nc" id="L75">    }</span>
+<span class="nc" id="L76">  }</span>
+
+  /**
+   * 在事务中执行一段操作并返回结果。抛出任何运行时异常都会导致回滚。
+   *
+   * @param work 要执行的操作
+   * @param &lt;T&gt; 结果类型
+   * @return 操作结果
+   */
+  public &lt;T&gt; T inTransaction(Supplier&lt;T&gt; work) {
+<span class="nc" id="L86">    lock.lock();</span>
+    try {
+<span class="nc" id="L88">      begin();</span>
+      T result;
+      try {
+<span class="nc" id="L91">        result = work.get();</span>
+<span class="nc" id="L92">      } catch (RuntimeException | Error e) {</span>
+<span class="nc" id="L93">        end(false);</span>
+<span class="nc" id="L94">        throw e;</span>
+<span class="nc" id="L95">      }</span>
+<span class="nc" id="L96">      end(true);</span>
+<span class="nc" id="L97">      return result;</span>
+    } finally {
+<span class="nc" id="L99">      lock.unlock();</span>
+    }
+  }
+
+  /** 在事务中执行一段没有返回值的操作。 */
+  public void run(Runnable work) {
+<span class="nc" id="L105">    inTransaction(() -&gt; {</span>
+<span class="nc" id="L106">      work.run();</span>
+<span class="nc" id="L107">      return null;</span>
+    });
+<span class="nc" id="L109">  }</span>
+
+  private void begin() {
+<span class="nc bnc" id="L112" title="All 2 branches missed.">    if (depth == 0) {</span>
+      try {
+<span class="nc" id="L114">        connection.setAutoCommit(false);</span>
+<span class="nc" id="L115">      } catch (SQLException e) {</span>
+<span class="nc" id="L116">        throw new DataAccessException(&quot;开启事务失败&quot;, e);</span>
+<span class="nc" id="L117">      }</span>
+    }
+<span class="nc" id="L119">    depth++;</span>
+<span class="nc" id="L120">  }</span>
+
+  private void end(boolean success) {
+<span class="nc" id="L123">    depth--;</span>
+<span class="nc bnc" id="L124" title="All 2 branches missed.">    if (depth &gt; 0) {</span>
+<span class="nc" id="L125">      return;</span>
+    }
+    try {
+<span class="nc bnc" id="L128" title="All 2 branches missed.">      if (success) {</span>
+<span class="nc" id="L129">        connection.commit();</span>
+      } else {
+<span class="nc" id="L131">        connection.rollback();</span>
+      }
+<span class="nc" id="L133">    } catch (SQLException e) {</span>
+<span class="nc" id="L134">      throw new DataAccessException(&quot;提交或回滚事务失败&quot;, e);</span>
+    } finally {
+      try {
+<span class="nc" id="L137">        connection.setAutoCommit(true);</span>
+<span class="nc" id="L138">      } catch (SQLException e) {</span>
+        // 连接已不可用时无法恢复自动提交，保留原始异常即可
+<span class="nc" id="L140">        depth = 0;</span>
+<span class="nc" id="L141">      }</span>
+    }
+<span class="nc" id="L143">  }</span>
+
+  /**
+   * 执行 INSERT/UPDATE/DELETE。
+   *
+   * @return 受影响的行数
+   */
+  public int update(String sql, Object... params) {
+<span class="nc" id="L151">    return inTransaction(() -&gt; {</span>
+<span class="nc" id="L152">      try (PreparedStatement ps = prepare(sql, params, false)) {</span>
+<span class="nc" id="L153">        return ps.executeUpdate();</span>
+<span class="nc" id="L154">      } catch (SQLException e) {</span>
+<span class="nc" id="L155">        throw translate(sql, e);</span>
+      }
+    });
+  }
+
+  /**
+   * 执行 INSERT 并返回自增主键。
+   *
+   * @return 新记录主键
+   */
+  public long insert(String sql, Object... params) {
+<span class="nc" id="L166">    return inTransaction(() -&gt; {</span>
+<span class="nc" id="L167">      try (PreparedStatement ps = prepare(sql, params, true)) {</span>
+<span class="nc" id="L168">        ps.executeUpdate();</span>
+<span class="nc" id="L169">        try (ResultSet keys = ps.getGeneratedKeys()) {</span>
+<span class="nc bnc" id="L170" title="All 2 branches missed.">          if (!keys.next()) {</span>
+<span class="nc" id="L171">            throw new DataAccessException(&quot;未返回自增主键：&quot; + sql, null);</span>
+          }
+<span class="nc" id="L173">          return keys.getLong(1);</span>
+        }
+<span class="nc" id="L175">      } catch (SQLException e) {</span>
+<span class="nc" id="L176">        throw translate(sql, e);</span>
+      }
+    });
+  }
+
+  /**
+   * 查询多行。
+   *
+   * @return 结果列表，可能为空
+   */
+  public &lt;T&gt; List&lt;T&gt; query(String sql, RowMapper&lt;T&gt; mapper, Object... params) {
+<span class="nc" id="L187">    return inTransaction(() -&gt; {</span>
+<span class="nc" id="L188">      try (PreparedStatement ps = prepare(sql, params, false);</span>
+<span class="nc" id="L189">          ResultSet rs = ps.executeQuery()) {</span>
+<span class="nc" id="L190">        List&lt;T&gt; rows = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L191" title="All 2 branches missed.">        while (rs.next()) {</span>
+<span class="nc" id="L192">          rows.add(mapper.map(rs));</span>
+        }
+<span class="nc" id="L194">        return rows;</span>
+<span class="nc" id="L195">      } catch (SQLException e) {</span>
+<span class="nc" id="L196">        throw translate(sql, e);</span>
+      }
+    });
+  }
+
+  /** 查询单行，没有结果时返回空。 */
+  public &lt;T&gt; Optional&lt;T&gt; queryOne(String sql, RowMapper&lt;T&gt; mapper, Object... params) {
+<span class="nc" id="L203">    List&lt;T&gt; rows = query(sql, mapper, params);</span>
+<span class="nc bnc" id="L204" title="All 2 branches missed.">    return rows.isEmpty() ? Optional.empty() : Optional.of(rows.get(0));</span>
+  }
+
+  /** 查询单个整数值（例如 COUNT、SUM），NULL 视为 0。 */
+  public long queryLong(String sql, Object... params) {
+<span class="nc" id="L209">    return queryOne(sql, rs -&gt; rs.getLong(1), params).orElse(0L);</span>
+  }
+
+  private PreparedStatement prepare(String sql, Object[] params, boolean keys)
+      throws SQLException {
+<span class="nc bnc" id="L214" title="All 2 branches missed.">    PreparedStatement ps = keys</span>
+<span class="nc" id="L215">        ? connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)</span>
+<span class="nc" id="L216">        : connection.prepareStatement(sql);</span>
+    try {
+<span class="nc bnc" id="L218" title="All 2 branches missed.">      for (int i = 0; i &lt; params.length; i++) {</span>
+<span class="nc" id="L219">        ps.setObject(i + 1, params[i]);</span>
+      }
+<span class="nc" id="L221">      return ps;</span>
+<span class="nc" id="L222">    } catch (SQLException e) {</span>
+      // 设置参数失败时调用方拿不到 ps，必须在这里关闭
+<span class="nc" id="L224">      ps.close();</span>
+<span class="nc" id="L225">      throw e;</span>
+    }
+  }
+
+  private static RuntimeException translate(String sql, SQLException e) {
+<span class="nc bnc" id="L230" title="All 2 branches missed.">    String message = e.getMessage() == null ? &quot;&quot; : e.getMessage();</span>
+<span class="nc bnc" id="L231" title="All 2 branches missed.">    if (message.contains(&quot;UNIQUE constraint failed&quot;)) {</span>
+<span class="nc" id="L232">      return new UniqueViolationException(message, e);</span>
+    }
+<span class="nc" id="L234">    return new DataAccessException(&quot;SQL 执行失败：&quot; + sql, e);</span>
+  }
+
+  @Override
+  public void close() {
+    try {
+<span class="nc" id="L240">      connection.close();</span>
+<span class="nc" id="L241">    } catch (SQLException e) {</span>
+<span class="nc" id="L242">      throw new DataAccessException(&quot;关闭数据库失败&quot;, e);</span>
+<span class="nc" id="L243">    }</span>
+<span class="nc" id="L244">  }</span>
+
+  /**
+   * 把结果集的一行映射为对象。
+   *
+   * @param &lt;T&gt; 对象类型
+   */
+  @FunctionalInterface
+  public interface RowMapper&lt;T&gt; {
+
+    /** 映射当前行。 */
+    T map(ResultSet rs) throws SQLException;
+  }
+
+  /**
+   * 违反唯一约束，例如同一商品出现第二条有效预约。
+   */
+  public static final class UniqueViolationException extends DataAccessException {
+
+    private static final long serialVersionUID = 1L;
+
+    UniqueViolationException(String message, Throwable cause) {
+<span class="nc" id="L266">      super(message, cause);</span>
+<span class="nc" id="L267">    }</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,231 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.campusmarket:campus-market >-------------------
+[INFO] Building 校园二手交易平台 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ campus-market ---
+[INFO] Deleting E:\SELab\lab4\project\target
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (google-style) @ campus-market ---
+[INFO] Starting audit...
+Audit done.
+[INFO] You have 0 Checkstyle violations.
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ campus-market ---
+[INFO] argLine set to -javaagent:C:\\Users\\Catakiki\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=E:\\SELab\\lab4\\project\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ campus-market ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ campus-market ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 74 source files with javac [debug release 21] to target\classes
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/ItemImage.java:[35,21] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/LoginFrame.java:[42,29] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/MainFrame.java:[55,41] non-transient instance field of a serializable class declared with a non-serializable type
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/MainFrame.java:[56,44] non-transient instance field of a serializable class declared with a non-serializable type
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/MainFrame.java:[72,29] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/RegisterDialog.java:[48,19] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/SideNavPage.java:[33,41] non-transient instance field of a serializable class declared with a non-serializable type
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/SideNavPage.java:[34,44] non-transient instance field of a serializable class declared with a non-serializable type
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/SideNavPage.java:[35,30] non-transient instance field of a serializable class declared with a non-serializable type
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/SideNavPage.java:[41,14] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/StatTile.java:[26,18] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/TablePage.java:[45,18] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/admin/BarChart.java:[37,21] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/admin/LogPanel.java:[54,29] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/admin/PlatformStatsPanel.java:[58,18] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/admin/ReportHandlePanel.java:[39,30] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/admin/ReviewPanel.java:[56,8] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/user/AccountPanel.java:[40,18] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/user/ItemCard.java:[34,18] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/user/ItemDetailDialog.java:[44,19] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/user/MarketPanel.java:[63,14] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/user/MyItemsPanel.java:[41,30] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/user/MyReservationsPanel.java:[38,30] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/user/ReceivedReservationsPanel.java:[38,30] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/user/ReportDialog.java:[39,19] possible 'this' escape before subclass is fully initialized
+[WARNING] /E:/SELab/lab4/project/src/main/java/com/campusmarket/ui/user/UserStatsPanel.java:[41,14] possible 'this' escape before subclass is fully initialized
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ campus-market ---
+[INFO] Copying 10 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ campus-market ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 20 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ campus-market ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.campusmarket.DemoDataTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.857 s -- in com.campusmarket.DemoDataTest
+[INFO] Running com.campusmarket.fuzz.ItemFormFuzzTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\Catakiki\AppData\Local\Temp\byteBuddyAgent17189551697965396827.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+INFO: Loaded 773 hooks from com.code_intelligence.jazzer.runtime.TraceCmpHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.runtime.TraceDivHooks
+INFO: Loaded 2 hooks from com.code_intelligence.jazzer.runtime.TraceIndirHooks
+INFO: Loaded 4 hooks from com.code_intelligence.jazzer.runtime.NativeLibHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.runtime.JazzerApiHooks
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.BigDecimal
+INFO: Loaded 2 hooks from com.code_intelligence.jazzer.sanitizers.ClojureLangHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.sanitizers.Deserialization
+INFO: Loaded 24 hooks from com.code_intelligence.jazzer.sanitizers.ExpressionLanguageInjection
+INFO: Loaded 31 hooks from com.code_intelligence.jazzer.sanitizers.FilePathTraversal
+INFO: Loaded 70 hooks from com.code_intelligence.jazzer.sanitizers.LdapInjection
+INFO: Loaded 46 hooks from com.code_intelligence.jazzer.sanitizers.NamingContextLookup
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.OsCommandInjection
+INFO: Loaded 48 hooks from com.code_intelligence.jazzer.sanitizers.ReflectiveCall
+INFO: Loaded 8 hooks from com.code_intelligence.jazzer.sanitizers.RegexInjection
+INFO: Loaded 16 hooks from com.code_intelligence.jazzer.sanitizers.RegexRoadblocks
+INFO: Loaded 12 hooks from com.code_intelligence.jazzer.sanitizers.ScriptEngineInjection
+INFO: Loaded 3 hooks from com.code_intelligence.jazzer.sanitizers.ServerSideRequestForgery
+INFO: Loaded 43 hooks from com.code_intelligence.jazzer.sanitizers.SqlInjection
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.TemplateInjection
+INFO: Loaded 63 hooks from com.code_intelligence.jazzer.sanitizers.UnsafeSanitizer
+INFO: Loaded 6 hooks from com.code_intelligence.jazzer.sanitizers.XPathInjection
+INFO: Loaded 20 hooks from com.code_intelligence.jazzer.sanitizers.XmlParserSsrfGuidance
+INFO: Instrumented com.campusmarket.model.PlatformStats$CategoryRow with custom hooks only (took 77 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.PlatformStats with custom hooks only (took 5 ms, size +0%)
+INFO: Instrumented com.campusmarket.repository.ItemRepository$1 with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.ItemQuery$Sort with custom hooks only (took 4 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.ReportStatus with custom hooks only (took 4 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.CancelType with custom hooks only (took 4 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.ReservationService$1 with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.ReservationStatus with custom hooks only (took 5 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.ItemService$ValidForm with custom hooks only (took 5 ms, size +0%)
+INFO: Instrumented com.campusmarket.util.Money with custom hooks only (took 10 ms, size +19%)
+INFO: Instrumented com.campusmarket.model.LogType with custom hooks only (took 4 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.Guards with custom hooks only (took 5 ms, size +0%)
+INFO: Instrumented com.campusmarket.util.Times with custom hooks only (took 5 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.Role with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented org.mindrot.jbcrypt.BCrypt with custom hooks only (took 10 ms, size +0%)
+INFO: Instrumented com.campusmarket.repository.Database$RowMapper with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented com.campusmarket.DemoData with custom hooks only (took 4 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.StatsService with custom hooks only (took 6 ms, size +0%)
+INFO: Instrumented com.campusmarket.repository.ReportRepository with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.ReportService with custom hooks only (took 4 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.IdempotencyGuard with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.ItemService with custom hooks only (took 9 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.PasswordHasher with custom hooks only (took 3 ms, size +12%)
+INFO: Instrumented com.campusmarket.service.AuthService with custom hooks only (took 4 ms, size +4%)
+INFO: Instrumented com.campusmarket.repository.LogRepository with custom hooks only (took 2 ms, size +-1%)
+INFO: Instrumented com.campusmarket.service.LogService with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented com.campusmarket.repository.RequestRepository with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented com.campusmarket.repository.UserRepository with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented com.campusmarket.repository.SqlScript with custom hooks only (took 2 ms, size +14%)
+INFO: Instrumented com.campusmarket.repository.Database$UniqueViolationException with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented com.campusmarket.exception.DataAccessException with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented com.campusmarket.util.TimesTest with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented com.campusmarket.util.MoneyTest with custom hooks only (took 6 ms, size +14%)
+INFO: Instrumented com.campusmarket.ui.admin.BarChartTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented com.campusmarket.repository.ReservationRepository with custom hooks only (took 6 ms, size +0%)
+INFO: Instrumented com.campusmarket.repository.Database with custom hooks only (took 8 ms, size +5%)
+INFO: Instrumented com.campusmarket.repository.ItemRepository with custom hooks only (took 6 ms, size +2%)
+INFO: Instrumented com.campusmarket.service.ReservationService with custom hooks only (took 12 ms, size +0%)
+INFO: Instrumented com.campusmarket.AppContext with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented com.campusmarket.TradeFlowIntegrationTest with custom hooks only (took 6 ms, size +3%)
+INFO: Instrumented com.campusmarket.model.OperationLog with custom hooks only (took 4 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.StatsAndLogServiceTest with custom hooks only (took 7 ms, size +5%)
+INFO: Instrumented com.campusmarket.model.User with custom hooks only (took 4 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.ReservationServiceTest with custom hooks only (took 14 ms, size +2%)
+INFO: Instrumented com.campusmarket.model.Report with custom hooks only (took 4 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.ReportServiceTest with custom hooks only (took 7 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.PasswordHasherTest with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.PageResult with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.ItemServiceTest with custom hooks only (took 17 ms, size +4%)
+INFO: Instrumented com.campusmarket.model.Item with custom hooks only (took 6 ms, size +0%)
+INFO: Instrumented com.campusmarket.exception.ErrorCode with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.ItemForm with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.Category with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.Session with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented com.campusmarket.service.AuthServiceTest with custom hooks only (took 8 ms, size +0%)
+INFO: Instrumented com.campusmarket.TestSupport with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented com.campusmarket.repository.SqlScriptTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented com.campusmarket.repository.DatabaseTest with custom hooks only (took 5 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.ItemStatusTest with custom hooks only (took 3 ms, size +7%)
+INFO: Instrumented com.campusmarket.model.ItemQuery with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.ItemStatus with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.ItemQueryTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented com.campusmarket.fuzz.SearchPriceFuzzTest with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented com.campusmarket.fuzz.PasswordHasherFuzzTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented com.campusmarket.exception.BusinessException with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented com.campusmarket.fuzz.ItemFormFuzzTest with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.Reservation with custom hooks only (took 5 ms, size +0%)
+INFO: Instrumented com.campusmarket.MutableClock with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented com.campusmarket.DemoDataTest with custom hooks only (took 1 ms, size +0%)
+保存成功 0 次，业务提示 1 次
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.101 s -- in com.campusmarket.fuzz.ItemFormFuzzTest
+[INFO] Running com.campusmarket.fuzz.PasswordHasherFuzzTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.campusmarket.fuzz.PasswordHasherFuzzTest
+[INFO] Running com.campusmarket.fuzz.SearchPriceFuzzTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.516 s -- in com.campusmarket.fuzz.SearchPriceFuzzTest
+[INFO] Running com.campusmarket.model.ItemQueryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.campusmarket.model.ItemQueryTest
+[INFO] Running com.campusmarket.model.ItemStatusTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.campusmarket.model.ItemStatusTest
+[INFO] Running com.campusmarket.repository.DatabaseTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in com.campusmarket.repository.DatabaseTest
+[INFO] Running com.campusmarket.repository.SqlScriptTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.campusmarket.repository.SqlScriptTest
+[INFO] Running com.campusmarket.service.AuthServiceTest
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.886 s -- in com.campusmarket.service.AuthServiceTest
+[INFO] Running com.campusmarket.service.ItemServiceTest
+INFO: Instrumented com.campusmarket.service.ItemService$1 with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented com.campusmarket.repository.LikePattern with custom hooks only (took 2 ms, size +0%)
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.140 s -- in com.campusmarket.service.ItemServiceTest
+[INFO] Running com.campusmarket.service.PasswordHasherTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.188 s -- in com.campusmarket.service.PasswordHasherTest
+[INFO] Running com.campusmarket.service.ReportServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.888 s -- in com.campusmarket.service.ReportServiceTest
+[INFO] Running com.campusmarket.service.ReservationServiceTest
+INFO: Instrumented com.campusmarket.service.ExpiryScheduler with custom hooks only (took 3 ms, size +0%)
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.621 s -- in com.campusmarket.service.ReservationServiceTest
+[INFO] Running com.campusmarket.service.StatsAndLogServiceTest
+INFO: Instrumented com.campusmarket.model.UserStats with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented com.campusmarket.model.LogQuery with custom hooks only (took 2 ms, size +0%)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.906 s -- in com.campusmarket.service.StatsAndLogServiceTest
+[INFO] Running com.campusmarket.TradeFlowIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.841 s -- in com.campusmarket.TradeFlowIntegrationTest
+[INFO] Running com.campusmarket.ui.admin.BarChartTest
+INFO: Instrumented com.campusmarket.ui.admin.BarChart with custom hooks only (took 3 ms, size +-1%)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.160 s -- in com.campusmarket.ui.admin.BarChartTest
+[INFO] Running com.campusmarket.util.MoneyTest
+[INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in com.campusmarket.util.MoneyTest
+[INFO] Running com.campusmarket.util.TimesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.campusmarket.util.TimesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 178, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ campus-market ---
+[INFO] Building jar: E:\SELab\lab4\project\target\campus-market-1.0.0.jar
+[INFO] 
+[INFO] --- shade:3.6.0:shade (default) @ campus-market ---
+[INFO] Including org.xerial:sqlite-jdbc:jar:3.46.1.3 in the shaded jar.
+[INFO] Including org.mindrot:jbcrypt:jar:0.4 in the shaded jar.
+[INFO] Including com.formdev:flatlaf:jar:3.5.4 in the shaded jar.
+[INFO] Including org.slf4j:slf4j-nop:jar:2.0.16 in the shaded jar.
+[INFO] Including org.slf4j:slf4j-api:jar:2.0.16 in the shaded jar.
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] Replacing E:\SELab\lab4\project\target\campus-market-1.0.0.jar with E:\SELab\lab4\project\target\campus-market-1.0.0-shaded.jar
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ campus-market ---
+[INFO] Loading execution data file E:\SELab\lab4\project\target\jacoco.exec
+[INFO] Analyzed bundle '校园二手交易平台' with 81 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  39.210 s
+[INFO] Finished at: 2026-12-03T15:25:20+08:00
+[INFO] ------------------------------------------------------------------------

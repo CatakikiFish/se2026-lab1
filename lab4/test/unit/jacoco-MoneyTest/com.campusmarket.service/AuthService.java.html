@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.service</a> &gt; <span class="el_source">AuthService.java</span></div><h1>AuthService.java</h1><pre class="source lang-java linenums">package com.campusmarket.service;
+
+import com.campusmarket.exception.BusinessException;
+import com.campusmarket.exception.ErrorCode;
+import com.campusmarket.model.LogType;
+import com.campusmarket.model.Role;
+import com.campusmarket.model.User;
+import com.campusmarket.repository.Database;
+import com.campusmarket.repository.UserRepository;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
+
+/**
+ * 注册、登录与会话管理（REQ-001、REQ-015）。
+ */
+public class AuthService {
+
+  /** 会话有效期。 */
+<span class="nc" id="L24">  public static final Duration SESSION_TTL = Duration.ofHours(2);</span>
+
+<span class="nc" id="L26">  private static final Pattern STUDENT_ID = Pattern.compile(&quot;^\\d{9}$&quot;);</span>
+<span class="nc" id="L27">  private static final Pattern PHONE = Pattern.compile(&quot;^1[3-9]\\d{9}$&quot;);</span>
+<span class="nc" id="L28">  private static final Pattern PASSWORD = Pattern.compile(&quot;^(?=.*[A-Za-z])(?=.*\\d).{6,20}$&quot;);</span>
+
+  private final Database db;
+  private final UserRepository users;
+  private final LogService logs;
+  private final PasswordHasher hasher;
+  private final Clock clock;
+<span class="nc" id="L35">  private final Map&lt;String, Session&gt; sessions = new ConcurrentHashMap&lt;&gt;();</span>
+
+  /** 创建认证服务。 */
+  public AuthService(Database db, UserRepository users, LogService logs, PasswordHasher hasher,
+<span class="nc" id="L39">      Clock clock) {</span>
+<span class="nc" id="L40">    this.db = db;</span>
+<span class="nc" id="L41">    this.users = users;</span>
+<span class="nc" id="L42">    this.logs = logs;</span>
+<span class="nc" id="L43">    this.hasher = hasher;</span>
+<span class="nc" id="L44">    this.clock = clock;</span>
+<span class="nc" id="L45">  }</span>
+
+  /**
+   * 普通用户注册。账号必须是 9 位学号或 11 位手机号，且全局唯一。
+   *
+   * @return 新注册的用户
+   */
+  public User register(String account, String nickname, String password, String contact) {
+<span class="nc" id="L53">    String acc = Guards.requireText(account, &quot;请填写学号或手机号&quot;);</span>
+<span class="nc bnc" id="L54" title="All 4 branches missed.">    if (!STUDENT_ID.matcher(acc).matches() &amp;&amp; !PHONE.matcher(acc).matches()) {</span>
+<span class="nc" id="L55">      throw BusinessException.validation(&quot;账号必须是 9 位学号或 11 位手机号&quot;);</span>
+    }
+<span class="nc" id="L57">    String nick = Guards.limit(Guards.requireText(nickname, &quot;请填写昵称&quot;), 20, &quot;昵称&quot;);</span>
+<span class="nc bnc" id="L58" title="All 4 branches missed.">    if (password == null || !PASSWORD.matcher(password).matches()) {</span>
+<span class="nc" id="L59">      throw BusinessException.validation(&quot;密码需为 6~20 位，且同时包含字母和数字&quot;);</span>
+    }
+<span class="nc" id="L61">    String contactText = Guards.limit(Guards.requireText(contact,</span>
+        &quot;请填写联系方式（微信或手机号），卖家确认预约后才会展示给交易对方&quot;), 50, &quot;联系方式&quot;);
+<span class="nc" id="L63">    return db.inTransaction(() -&gt; {</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">      if (users.findByAccount(acc).isPresent()) {</span>
+<span class="nc" id="L65">        throw BusinessException.conflict(&quot;账号已存在，请直接登录&quot;);</span>
+      }
+      long id;
+      try {
+<span class="nc" id="L69">        id = users.insert(acc, nick, hasher.hash(password), contactText, Role.USER,</span>
+<span class="nc" id="L70">            LocalDateTime.now(clock));</span>
+<span class="nc" id="L71">      } catch (Database.UniqueViolationException e) {</span>
+<span class="nc" id="L72">        throw BusinessException.conflict(&quot;账号已存在，请直接登录&quot;);</span>
+<span class="nc" id="L73">      }</span>
+<span class="nc" id="L74">      User user = users.findById(id).orElseThrow();</span>
+<span class="nc" id="L75">      logs.record(user, LogType.REGISTER, &quot;USER&quot;, id, null, null, null, null);</span>
+<span class="nc" id="L76">      return user;</span>
+    });
+  }
+
+  /**
+   * 由后台预置管理员账号，不对外开放注册入口。
+   *
+   * @return 管理员用户
+   */
+  public User createAdmin(String account, String nickname, String password) {
+<span class="nc" id="L86">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L87">      long id = users.insert(account, nickname, hasher.hash(password), null, Role.ADMIN,</span>
+<span class="nc" id="L88">          LocalDateTime.now(clock));</span>
+<span class="nc" id="L89">      return users.findById(id).orElseThrow();</span>
+    });
+  }
+
+  /**
+   * 登录并发放会话凭证。
+   *
+   * @return 会话
+   */
+  public Session login(String account, String password) {
+<span class="nc" id="L99">    String acc = Guards.requireText(account, &quot;请填写账号&quot;);</span>
+<span class="nc" id="L100">    Guards.requireText(password, &quot;请填写密码&quot;);</span>
+<span class="nc" id="L101">    User user = users.findByAccount(acc).orElse(null);</span>
+<span class="nc bnc" id="L102" title="All 4 branches missed.">    if (user == null || !hasher.matches(password, user.passwordHash())) {</span>
+<span class="nc" id="L103">      throw new BusinessException(ErrorCode.UNAUTHORIZED, &quot;账号或密码错误&quot;);</span>
+    }
+<span class="nc" id="L105">    LocalDateTime now = LocalDateTime.now(clock);</span>
+    // 过期会话只有在被再次使用时才会删除，登录时顺便清理，避免越积越多
+<span class="nc bnc" id="L107" title="All 2 branches missed.">    sessions.values().removeIf(s -&gt; !now.isBefore(s.expiresAt()));</span>
+<span class="nc" id="L108">    Session session = new Session(UUID.randomUUID().toString(), user, now.plus(SESSION_TTL));</span>
+<span class="nc" id="L109">    sessions.put(session.token(), session);</span>
+<span class="nc" id="L110">    return session;</span>
+  }
+
+  /**
+   * 校验会话凭证并返回最新的用户信息。凭证不存在、伪造或过期都视为未登录。
+   *
+   * @return 当前用户
+   */
+  public User authenticate(String token) {
+<span class="nc bnc" id="L119" title="All 2 branches missed.">    Session session = token == null ? null : sessions.get(token);</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">    if (session == null) {</span>
+<span class="nc" id="L121">      throw new BusinessException(ErrorCode.UNAUTHORIZED, &quot;登录已失效，请重新登录&quot;);</span>
+    }
+<span class="nc" id="L123">    LocalDateTime now = LocalDateTime.now(clock);</span>
+<span class="nc bnc" id="L124" title="All 2 branches missed.">    if (!now.isBefore(session.expiresAt())) {</span>
+<span class="nc" id="L125">      sessions.remove(token);</span>
+<span class="nc" id="L126">      throw new BusinessException(ErrorCode.UNAUTHORIZED, &quot;登录已过期，请重新登录&quot;);</span>
+    }
+<span class="nc" id="L128">    User user = users.findById(session.user().id()).orElseThrow(</span>
+<span class="nc" id="L129">        () -&gt; new BusinessException(ErrorCode.UNAUTHORIZED, &quot;账号不存在，请重新登录&quot;));</span>
+<span class="nc" id="L130">    sessions.put(token, new Session(token, user, now.plus(SESSION_TTL)));</span>
+<span class="nc" id="L131">    return user;</span>
+  }
+
+  /** 当前保存的会话数，供测试检查过期会话是否被清理。 */
+  int sessionCount() {
+<span class="nc" id="L136">    return sessions.size();</span>
+  }
+
+  /** 退出登录。 */
+  public void logout(String token) {
+<span class="nc bnc" id="L141" title="All 2 branches missed.">    if (token != null) {</span>
+<span class="nc" id="L142">      sessions.remove(token);</span>
+    }
+<span class="nc" id="L144">  }</span>
+
+  /**
+   * 修改本人联系方式。
+   *
+   * @return 修改后的用户
+   */
+  public User updateContact(User actor, String contact) {
+<span class="nc" id="L152">    Guards.requireLogin(actor);</span>
+<span class="nc" id="L153">    String value = Guards.limit(Guards.requireText(contact, &quot;联系方式不能为空&quot;), 50, &quot;联系方式&quot;);</span>
+<span class="nc" id="L154">    users.updateContact(actor.id(), value);</span>
+<span class="nc" id="L155">    return users.findById(actor.id()).orElseThrow();</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

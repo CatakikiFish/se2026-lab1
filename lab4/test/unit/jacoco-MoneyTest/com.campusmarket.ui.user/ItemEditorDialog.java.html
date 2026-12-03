@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ItemEditorDialog.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui.user</a> &gt; <span class="el_source">ItemEditorDialog.java</span></div><h1>ItemEditorDialog.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui.user;
+
+import com.campusmarket.model.Category;
+import com.campusmarket.model.Item;
+import com.campusmarket.model.ItemForm;
+import com.campusmarket.model.ItemStatus;
+import com.campusmarket.service.ItemService;
+import com.campusmarket.ui.Dialogs;
+import com.campusmarket.ui.Theme;
+import com.campusmarket.ui.UiContext;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JDialog;
+import javax.swing.JFileChooser;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.filechooser.FileNameExtensionFilter;
+
+/**
+ * 发布与编辑商品（界面 06）。新建时可以保存草稿或直接提交审核；
+ * 编辑草稿时可以保存或提审；编辑已发布商品时保存后会重新进入待审核。
+ */
+public final class ItemEditorDialog extends JDialog {
+
+  private static final long serialVersionUID = 1L;
+<span class="nc" id="L43">  private static final String[] QUALITIES = {&quot;全新&quot;, &quot;九五新&quot;, &quot;九成新&quot;, &quot;八成新&quot;, &quot;七成新及以下&quot;};</span>
+
+  private final transient UiContext ui;
+  private final transient Item editing;
+  /** 本窗口内的请求编号，网络卡顿时重复点击只会生成一份商品。 */
+<span class="nc" id="L48">  private final String requestId = UUID.randomUUID().toString();</span>
+<span class="nc" id="L49">  private final JTextField titleField = new JTextField();</span>
+<span class="nc" id="L50">  private final JComboBox&lt;Category&gt; categoryBox = new JComboBox&lt;&gt;(Category.values());</span>
+<span class="nc" id="L51">  private final JTextField priceField = new JTextField();</span>
+<span class="nc" id="L52">  private final JComboBox&lt;String&gt; qualityBox = new JComboBox&lt;&gt;(QUALITIES);</span>
+<span class="nc" id="L53">  private final JTextArea descriptionArea = new JTextArea(5, 30);</span>
+<span class="nc" id="L54">  private final DefaultListModel&lt;String&gt; images = new DefaultListModel&lt;&gt;();</span>
+  private boolean changed;
+
+  private ItemEditorDialog(UiContext ui, Item editing) {
+<span class="nc bnc" id="L58" title="All 2 branches missed.">    super(ui.window(), editing == null ? &quot;发布闲置&quot; : &quot;编辑商品&quot;, ModalityType.APPLICATION_MODAL);</span>
+<span class="nc" id="L59">    this.ui = ui;</span>
+<span class="nc" id="L60">    this.editing = editing;</span>
+<span class="nc bnc" id="L61" title="All 2 branches missed.">    if (editing != null) {</span>
+<span class="nc" id="L62">      titleField.setText(editing.title());</span>
+<span class="nc" id="L63">      categoryBox.setSelectedItem(editing.category());</span>
+<span class="nc" id="L64">      priceField.setText(editing.price().toPlainString());</span>
+<span class="nc" id="L65">      qualityBox.setSelectedItem(editing.quality());</span>
+<span class="nc" id="L66">      descriptionArea.setText(editing.description());</span>
+<span class="nc" id="L67">      editing.images().forEach(images::addElement);</span>
+    } else {
+<span class="nc" id="L69">      categoryBox.setSelectedIndex(-1);</span>
+<span class="nc" id="L70">      qualityBox.setSelectedItem(&quot;九成新&quot;);</span>
+    }
+<span class="nc" id="L72">    setContentPane(buildContent());</span>
+<span class="nc" id="L73">    pack();</span>
+<span class="nc" id="L74">    setLocationRelativeTo(ui.window());</span>
+<span class="nc" id="L75">  }</span>
+
+  /** 新建商品。 */
+  public static ItemEditorDialog create(UiContext ui) {
+<span class="nc" id="L79">    return new ItemEditorDialog(ui, null);</span>
+  }
+
+  /** 编辑已有商品。 */
+  public static ItemEditorDialog edit(UiContext ui, Item item) {
+<span class="nc" id="L84">    return new ItemEditorDialog(ui, item);</span>
+  }
+
+  private JPanel buildContent() {
+<span class="nc" id="L88">    JPanel root = new JPanel(new BorderLayout(0, 12));</span>
+<span class="nc" id="L89">    root.setBorder(BorderFactory.createEmptyBorder(20, 28, 20, 28));</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">    root.add(Theme.title(editing == null ? &quot;发布闲置&quot; : &quot;编辑商品&quot;), BorderLayout.NORTH);</span>
+
+<span class="nc" id="L92">    final JPanel form = new JPanel(new GridBagLayout());</span>
+<span class="nc" id="L93">    titleField.putClientProperty(&quot;JTextField.placeholderText&quot;, &quot;品牌型号 + 关键信息，最多 40 字&quot;);</span>
+<span class="nc" id="L94">    priceField.putClientProperty(&quot;JTextField.placeholderText&quot;, &quot;例如 45.50，最多两位小数&quot;);</span>
+<span class="nc" id="L95">    descriptionArea.setLineWrap(true);</span>
+<span class="nc" id="L96">    descriptionArea.setWrapStyleWord(true);</span>
+<span class="nc" id="L97">    int row = 0;</span>
+<span class="nc" id="L98">    row = addRow(form, row, &quot;标题 *&quot;, titleField);</span>
+<span class="nc" id="L99">    row = addRow(form, row, &quot;分类 *&quot;, categoryBox);</span>
+<span class="nc" id="L100">    row = addRow(form, row, &quot;价格（元） *&quot;, priceField);</span>
+<span class="nc" id="L101">    row = addRow(form, row, &quot;成色&quot;, qualityBox);</span>
+<span class="nc" id="L102">    JScrollPane descScroll = new JScrollPane(descriptionArea);</span>
+<span class="nc" id="L103">    descScroll.setPreferredSize(new Dimension(380, 110));</span>
+<span class="nc" id="L104">    row = addRow(form, row, &quot;描述&quot;, descScroll);</span>
+<span class="nc" id="L105">    addRow(form, row, &quot;图片&quot;, buildImagePicker());</span>
+<span class="nc" id="L106">    root.add(form, BorderLayout.CENTER);</span>
+<span class="nc" id="L107">    root.add(buildFooter(), BorderLayout.SOUTH);</span>
+<span class="nc" id="L108">    return root;</span>
+  }
+
+  private JPanel buildImagePicker() {
+<span class="nc" id="L112">    JList&lt;String&gt; list = new JList&lt;&gt;(images);</span>
+<span class="nc" id="L113">    list.setVisibleRowCount(3);</span>
+<span class="nc" id="L114">    JScrollPane scroll = new JScrollPane(list);</span>
+<span class="nc" id="L115">    scroll.setPreferredSize(new Dimension(380, 70));</span>
+<span class="nc" id="L116">    JButton add = Theme.plainButton(&quot;添加图片&quot;);</span>
+<span class="nc" id="L117">    add.addActionListener(e -&gt; chooseImages());</span>
+<span class="nc" id="L118">    JButton remove = Theme.plainButton(&quot;移除选中&quot;);</span>
+<span class="nc" id="L119">    remove.addActionListener(e -&gt; list.getSelectedValuesList().forEach(images::removeElement));</span>
+<span class="nc" id="L120">    JPanel panel = new JPanel(new BorderLayout(0, 6));</span>
+<span class="nc" id="L121">    panel.add(scroll, BorderLayout.CENTER);</span>
+<span class="nc" id="L122">    panel.add(Theme.row(8, add, remove,</span>
+<span class="nc" id="L123">        Theme.muted(&quot;最多 &quot; + ItemService.MAX_IMAGES + &quot; 张，支持 jpg/png&quot;)), BorderLayout.SOUTH);</span>
+<span class="nc" id="L124">    return panel;</span>
+  }
+
+  private JPanel buildFooter() {
+<span class="nc" id="L128">    JPanel footer = new JPanel(new BorderLayout(0, 8));</span>
+<span class="nc bnc" id="L129" title="All 6 branches missed.">    if (editing != null &amp;&amp; editing.rejectReason() != null &amp;&amp; !editing.rejectReason().isBlank()) {</span>
+<span class="nc" id="L130">      JLabel reject = new JLabel(&quot;&lt;html&gt;上次审核驳回理由：&quot; + editing.rejectReason() + &quot;&lt;/html&gt;&quot;);</span>
+<span class="nc" id="L131">      reject.setForeground(Theme.DANGER);</span>
+<span class="nc" id="L132">      footer.add(reject, BorderLayout.NORTH);</span>
+<span class="nc bnc" id="L133" title="All 4 branches missed.">    } else if (editing != null &amp;&amp; editing.status() == ItemStatus.PUBLISHED) {</span>
+<span class="nc" id="L134">      JLabel note = new JLabel(&quot;已发布商品修改后需要重新审核，审核通过前买家看不到该商品。&quot;);</span>
+<span class="nc" id="L135">      note.setForeground(Theme.WARNING);</span>
+<span class="nc" id="L136">      footer.add(note, BorderLayout.NORTH);</span>
+    }
+<span class="nc" id="L138">    JButton cancel = Theme.plainButton(&quot;取消&quot;);</span>
+<span class="nc" id="L139">    cancel.addActionListener(e -&gt; dispose());</span>
+<span class="nc" id="L140">    JPanel buttons = Theme.row(8, cancel);</span>
+<span class="nc bnc" id="L141" title="All 4 branches missed.">    boolean draftAllowed = editing == null || editing.status() == ItemStatus.DRAFT;</span>
+<span class="nc bnc" id="L142" title="All 2 branches missed.">    if (draftAllowed) {</span>
+<span class="nc" id="L143">      JButton draft = Theme.plainButton(&quot;保存草稿&quot;);</span>
+<span class="nc" id="L144">      draft.addActionListener(e -&gt; save(false));</span>
+<span class="nc" id="L145">      buttons.add(draft);</span>
+    }
+<span class="nc" id="L147">    JButton submit = Theme.primaryButton(editing != null</span>
+<span class="nc bnc" id="L148" title="All 4 branches missed.">        &amp;&amp; editing.status() == ItemStatus.PUBLISHED ? &quot;保存并重新提审&quot; : &quot;提交审核&quot;);</span>
+<span class="nc" id="L149">    submit.addActionListener(e -&gt; save(true));</span>
+<span class="nc" id="L150">    buttons.add(submit);</span>
+<span class="nc" id="L151">    footer.add(buttons, BorderLayout.EAST);</span>
+<span class="nc" id="L152">    return footer;</span>
+  }
+
+  private void chooseImages() {
+<span class="nc" id="L156">    JFileChooser chooser = new JFileChooser();</span>
+<span class="nc" id="L157">    chooser.setMultiSelectionEnabled(true);</span>
+<span class="nc" id="L158">    chooser.setFileFilter(new FileNameExtensionFilter(&quot;图片 (jpg, png, gif)&quot;, &quot;jpg&quot;, &quot;jpeg&quot;,</span>
+        &quot;png&quot;, &quot;gif&quot;));
+<span class="nc bnc" id="L160" title="All 2 branches missed.">    if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {</span>
+<span class="nc" id="L161">      return;</span>
+    }
+<span class="nc bnc" id="L163" title="All 2 branches missed.">    for (File file : chooser.getSelectedFiles()) {</span>
+<span class="nc bnc" id="L164" title="All 2 branches missed.">      if (images.size() &gt;= ItemService.MAX_IMAGES) {</span>
+<span class="nc" id="L165">        Dialogs.info(this, &quot;图片最多上传 &quot; + ItemService.MAX_IMAGES + &quot; 张，多余的图片未添加。&quot;);</span>
+<span class="nc" id="L166">        break;</span>
+      }
+<span class="nc bnc" id="L168" title="All 2 branches missed.">      if (!images.contains(file.getAbsolutePath())) {</span>
+<span class="nc" id="L169">        images.addElement(file.getAbsolutePath());</span>
+      }
+    }
+<span class="nc" id="L172">  }</span>
+
+  private ItemForm form() {
+<span class="nc" id="L175">    List&lt;String&gt; paths = new ArrayList&lt;&gt;(Collections.list(images.elements()));</span>
+<span class="nc" id="L176">    return new ItemForm(titleField.getText(), (Category) categoryBox.getSelectedItem(),</span>
+<span class="nc" id="L177">        priceField.getText(), (String) qualityBox.getSelectedItem(), descriptionArea.getText(),</span>
+        paths);
+  }
+
+  private void save(boolean submit) {
+<span class="nc" id="L182">    Dialogs.attempt(this, () -&gt; {</span>
+<span class="nc" id="L183">      ItemService service = ui.app().items();</span>
+<span class="nc bnc" id="L184" title="All 2 branches missed.">      if (editing == null) {</span>
+<span class="nc bnc" id="L185" title="All 2 branches missed.">        if (submit) {</span>
+<span class="nc" id="L186">          service.publish(ui.user(), form(), requestId);</span>
+        } else {
+<span class="nc" id="L188">          service.saveDraft(ui.user(), form(), requestId);</span>
+        }
+      } else {
+<span class="nc" id="L191">        service.update(ui.user(), editing.id(), form(), editing.version(), submit);</span>
+      }
+<span class="nc" id="L193">      changed = true;</span>
+<span class="nc bnc" id="L194" title="All 2 branches missed.">      Dialogs.info(this, submit ? &quot;已提交审核，管理员审核通过后商品将出现在市场中。&quot; : &quot;草稿已保存。&quot;);</span>
+<span class="nc" id="L195">      dispose();</span>
+<span class="nc" id="L196">    });</span>
+<span class="nc" id="L197">  }</span>
+
+  private static int addRow(JPanel form, int row, String label, JComponent field) {
+<span class="nc" id="L200">    GridBagConstraints c = new GridBagConstraints();</span>
+<span class="nc" id="L201">    c.gridy = row;</span>
+<span class="nc" id="L202">    c.anchor = GridBagConstraints.NORTHEAST;</span>
+<span class="nc" id="L203">    c.insets = new Insets(8, 0, 8, 12);</span>
+<span class="nc" id="L204">    form.add(new JLabel(label), c);</span>
+<span class="nc" id="L205">    c.gridx = 1;</span>
+<span class="nc" id="L206">    c.anchor = GridBagConstraints.WEST;</span>
+<span class="nc" id="L207">    c.fill = GridBagConstraints.HORIZONTAL;</span>
+<span class="nc" id="L208">    c.weightx = 1;</span>
+<span class="nc" id="L209">    c.insets = new Insets(6, 0, 6, 0);</span>
+<span class="nc" id="L210">    form.add(Theme.width(field, 380), c);</span>
+<span class="nc" id="L211">    return row + 1;</span>
+  }
+
+  /**
+   * 显示对话框并等待关闭。
+   *
+   * @return 是否保存了修改
+   */
+  public boolean showDialog() {
+<span class="nc" id="L220">    setVisible(true);</span>
+<span class="nc" id="L221">    return changed;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

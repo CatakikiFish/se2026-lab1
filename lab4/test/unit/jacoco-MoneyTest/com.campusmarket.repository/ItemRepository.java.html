@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ItemRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.repository</a> &gt; <span class="el_source">ItemRepository.java</span></div><h1>ItemRepository.java</h1><pre class="source lang-java linenums">package com.campusmarket.repository;
+
+import com.campusmarket.model.Category;
+import com.campusmarket.model.Item;
+import com.campusmarket.model.ItemQuery;
+import com.campusmarket.model.ItemStatus;
+import com.campusmarket.model.PageResult;
+import com.campusmarket.util.Money;
+import com.campusmarket.util.Times;
+import java.math.BigDecimal;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+/**
+ * 商品表的读写。所有状态变更都带“原状态”条件，部分带版本号条件，用来实现乐观锁。
+ */
+public class ItemRepository {
+
+  private static final String SELECT = &quot;SELECT i.*, u.nickname AS seller_name FROM items i&quot;
+      + &quot; JOIN users u ON u.id = i.seller_id&quot;;
+
+  private final Database db;
+
+  /** 创建商品仓库。 */
+<span class="nc" id="L33">  public ItemRepository(Database db) {</span>
+<span class="nc" id="L34">    this.db = db;</span>
+<span class="nc" id="L35">  }</span>
+
+  /**
+   * 新增商品。
+   *
+   * @return 新商品编号
+   */
+  public long insert(long sellerId, String title, Category category, BigDecimal price,
+      String quality, String description, List&lt;String&gt; images, ItemStatus status,
+      LocalDateTime now) {
+<span class="nc" id="L45">    String time = Times.format(now);</span>
+<span class="nc" id="L46">    return db.insert(&quot;INSERT INTO items (seller_id, title, category, price_cents, quality,&quot;</span>
+        + &quot; description, images, status, version, created_at, updated_at)&quot;
+        + &quot; VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)&quot;,
+<span class="nc" id="L49">        sellerId, title, category.name(), Money.toCents(price), quality, description,</span>
+<span class="nc" id="L50">        String.join(&quot;\n&quot;, images), status.name(), time, time);</span>
+  }
+
+  /** 按编号查找。 */
+  public Optional&lt;Item&gt; findById(long id) {
+<span class="nc" id="L55">    return db.queryOne(SELECT + &quot; WHERE i.id = ?&quot;, ItemRepository::map, id);</span>
+  }
+
+  /**
+   * 修改商品内容，同时把状态设为 newStatus。仅当版本号与 expectedVersion 一致时才会成功。
+   *
+   * @return 是否修改成功
+   */
+  public boolean updateContent(long id, int expectedVersion, String title, Category category,
+      BigDecimal price, String quality, String description, List&lt;String&gt; images,
+      ItemStatus newStatus, LocalDateTime now) {
+<span class="nc" id="L66">    int rows = db.update(&quot;UPDATE items SET title = ?, category = ?, price_cents = ?,&quot;</span>
+        + &quot; quality = ?, description = ?, images = ?, status = ?, version = version + 1,&quot;
+        + &quot; updated_at = ? WHERE id = ? AND version = ?&quot;,
+<span class="nc" id="L69">        title, category.name(), Money.toCents(price), quality, description,</span>
+<span class="nc" id="L70">        String.join(&quot;\n&quot;, images), newStatus.name(), Times.format(now), id, expectedVersion);</span>
+<span class="nc bnc" id="L71" title="All 2 branches missed.">    return rows == 1;</span>
+  }
+
+  /**
+   * 状态流转：只有当前状态为 from（且版本号匹配，若给出）时才更新为 to。
+   *
+   * @param expectedVersion 页面上看到的版本号，为 null 时不校验版本
+   * @return 是否更新成功
+   */
+  public boolean transit(long id, ItemStatus from, ItemStatus to, Integer expectedVersion,
+      LocalDateTime now) {
+<span class="nc" id="L82">    String sql = &quot;UPDATE items SET status = ?, version = version + 1, updated_at = ?&quot;</span>
+        + &quot; WHERE id = ? AND status = ?&quot;;
+<span class="nc bnc" id="L84" title="All 2 branches missed.">    if (expectedVersion == null) {</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">      return db.update(sql, to.name(), Times.format(now), id, from.name()) == 1;</span>
+    }
+<span class="nc bnc" id="L87" title="All 2 branches missed.">    return db.update(sql + &quot; AND version = ?&quot;, to.name(), Times.format(now), id, from.name(),</span>
+        expectedVersion) == 1;
+  }
+
+  /** 记录审核驳回理由。 */
+  public void setRejectReason(long id, String reason) {
+<span class="nc" id="L93">    db.update(&quot;UPDATE items SET reject_reason = ? WHERE id = ?&quot;, reason, id);</span>
+<span class="nc" id="L94">  }</span>
+
+  /** 记录下架原因。 */
+  public void setOffReason(long id, String reason) {
+<span class="nc" id="L98">    db.update(&quot;UPDATE items SET off_reason = ? WHERE id = ?&quot;, reason, id);</span>
+<span class="nc" id="L99">  }</span>
+
+  /**
+   * 组合条件分页查询。
+   *
+   * @param query 查询条件，价格区间需已校验
+   * @return 分页结果
+   */
+  public PageResult&lt;Item&gt; search(ItemQuery query) {
+<span class="nc" id="L108">    StringBuilder where = new StringBuilder(&quot; WHERE i.status IN (&quot;);</span>
+<span class="nc" id="L109">    List&lt;Object&gt; params = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L110">    where.append(query.statuses().stream().map(s -&gt; &quot;?&quot;).collect(Collectors.joining(&quot;, &quot;)));</span>
+<span class="nc" id="L111">    where.append(&quot;)&quot;);</span>
+<span class="nc" id="L112">    query.statuses().forEach(s -&gt; params.add(s.name()));</span>
+<span class="nc bnc" id="L113" title="All 2 branches missed.">    if (!query.keyword().isEmpty()) {</span>
+<span class="nc" id="L114">      String like = LikePattern.contains(query.keyword());</span>
+<span class="nc" id="L115">      where.append(&quot; AND (i.title LIKE ? ESCAPE '\\' OR i.description LIKE ? ESCAPE '\\')&quot;);</span>
+<span class="nc" id="L116">      params.add(like);</span>
+<span class="nc" id="L117">      params.add(like);</span>
+    }
+<span class="nc bnc" id="L119" title="All 2 branches missed.">    if (query.category() != null) {</span>
+<span class="nc" id="L120">      where.append(&quot; AND i.category = ?&quot;);</span>
+<span class="nc" id="L121">      params.add(query.category().name());</span>
+    }
+<span class="nc bnc" id="L123" title="All 2 branches missed.">    if (query.minPrice() != null) {</span>
+<span class="nc" id="L124">      where.append(&quot; AND i.price_cents &gt;= ?&quot;);</span>
+<span class="nc" id="L125">      params.add(Money.toCents(query.minPrice()));</span>
+    }
+<span class="nc bnc" id="L127" title="All 2 branches missed.">    if (query.maxPrice() != null) {</span>
+<span class="nc" id="L128">      where.append(&quot; AND i.price_cents &lt;= ?&quot;);</span>
+<span class="nc" id="L129">      params.add(Money.toCents(query.maxPrice()));</span>
+    }
+<span class="nc bnc" id="L131" title="All 3 branches missed.">    String order = switch (query.sort()) {</span>
+<span class="nc" id="L132">      case PRICE_ASC -&gt; &quot; ORDER BY i.price_cents ASC, i.id DESC&quot;;</span>
+<span class="nc" id="L133">      case PRICE_DESC -&gt; &quot; ORDER BY i.price_cents DESC, i.id DESC&quot;;</span>
+<span class="nc" id="L134">      default -&gt; &quot; ORDER BY i.created_at DESC, i.id DESC&quot;;</span>
+    };
+<span class="nc" id="L136">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L137">      long total = db.queryLong(&quot;SELECT COUNT(*) FROM items i&quot; + where, params.toArray());</span>
+<span class="nc" id="L138">      List&lt;Object&gt; pageParams = new ArrayList&lt;&gt;(params);</span>
+<span class="nc" id="L139">      pageParams.add(query.size());</span>
+<span class="nc" id="L140">      pageParams.add((long) (query.page() - 1) * query.size());</span>
+<span class="nc" id="L141">      List&lt;Item&gt; rows = db.query(SELECT + where + order + &quot; LIMIT ? OFFSET ?&quot;,</span>
+<span class="nc" id="L142">          ItemRepository::map, pageParams.toArray());</span>
+<span class="nc" id="L143">      return new PageResult&lt;&gt;(rows, total, query.page(), query.size());</span>
+    });
+  }
+
+  /** 某个卖家发布的全部商品，最近修改的在前。 */
+  public List&lt;Item&gt; findBySeller(long sellerId) {
+<span class="nc" id="L149">    return db.query(SELECT + &quot; WHERE i.seller_id = ? ORDER BY i.updated_at DESC, i.id DESC&quot;,</span>
+<span class="nc" id="L150">        ItemRepository::map, sellerId);</span>
+  }
+
+  /** 某个状态下的全部商品，最早提交的在前。 */
+  public List&lt;Item&gt; findByStatus(ItemStatus status) {
+<span class="nc" id="L155">    return db.query(SELECT + &quot; WHERE i.status = ? ORDER BY i.updated_at ASC, i.id ASC&quot;,</span>
+<span class="nc" id="L156">        ItemRepository::map, status.name());</span>
+  }
+
+  /** 卖家各状态商品数。 */
+  public Map&lt;ItemStatus, Long&gt; countBySellerGroupByStatus(long sellerId) {
+<span class="nc" id="L161">    Map&lt;ItemStatus, Long&gt; counts = new EnumMap&lt;&gt;(ItemStatus.class);</span>
+<span class="nc" id="L162">    db.query(&quot;SELECT status, COUNT(*) AS n FROM items WHERE seller_id = ? GROUP BY status&quot;,</span>
+<span class="nc" id="L163">        rs -&gt; counts.put(ItemStatus.valueOf(rs.getString(&quot;status&quot;)), rs.getLong(&quot;n&quot;)),</span>
+<span class="nc" id="L164">        sellerId);</span>
+<span class="nc" id="L165">    return counts;</span>
+  }
+
+  /**
+   * 按分类统计商品数，可选按状态与创建时间过滤。
+   *
+   * @param status 状态，为 null 时不限
+   * @param from 起始时间（含），为 null 时不限
+   * @param to 截止时间（不含），为 null 时不限
+   */
+  public Map&lt;Category, Long&gt; countByCategory(ItemStatus status, LocalDateTime from,
+      LocalDateTime to) {
+<span class="nc" id="L177">    StringBuilder sql = new StringBuilder(</span>
+        &quot;SELECT category, COUNT(*) AS n FROM items WHERE 1 = 1&quot;);
+<span class="nc" id="L179">    List&lt;Object&gt; params = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L180" title="All 2 branches missed.">    if (status != null) {</span>
+<span class="nc" id="L181">      sql.append(&quot; AND status = ?&quot;);</span>
+<span class="nc" id="L182">      params.add(status.name());</span>
+    }
+<span class="nc bnc" id="L184" title="All 2 branches missed.">    if (from != null) {</span>
+<span class="nc" id="L185">      sql.append(&quot; AND created_at &gt;= ?&quot;);</span>
+<span class="nc" id="L186">      params.add(Times.format(from));</span>
+    }
+<span class="nc bnc" id="L188" title="All 2 branches missed.">    if (to != null) {</span>
+<span class="nc" id="L189">      sql.append(&quot; AND created_at &lt; ?&quot;);</span>
+<span class="nc" id="L190">      params.add(Times.format(to));</span>
+    }
+<span class="nc" id="L192">    sql.append(&quot; GROUP BY category&quot;);</span>
+<span class="nc" id="L193">    Map&lt;Category, Long&gt; counts = new EnumMap&lt;&gt;(Category.class);</span>
+<span class="nc" id="L194">    db.query(sql.toString(),</span>
+<span class="nc" id="L195">        rs -&gt; counts.put(Category.valueOf(rs.getString(&quot;category&quot;)), rs.getLong(&quot;n&quot;)),</span>
+<span class="nc" id="L196">        params.toArray());</span>
+<span class="nc" id="L197">    return counts;</span>
+  }
+
+  static Item map(ResultSet rs) throws SQLException {
+<span class="nc" id="L201">    String images = rs.getString(&quot;images&quot;);</span>
+<span class="nc bnc" id="L202" title="All 4 branches missed.">    List&lt;String&gt; imageList = images == null || images.isBlank()</span>
+<span class="nc" id="L203">        ? List.of() : Arrays.asList(images.split(&quot;\n&quot;));</span>
+<span class="nc" id="L204">    return new Item(rs.getLong(&quot;id&quot;), rs.getLong(&quot;seller_id&quot;), rs.getString(&quot;seller_name&quot;),</span>
+<span class="nc" id="L205">        rs.getString(&quot;title&quot;), Category.valueOf(rs.getString(&quot;category&quot;)),</span>
+<span class="nc" id="L206">        Money.fromCents(rs.getLong(&quot;price_cents&quot;)), rs.getString(&quot;quality&quot;),</span>
+<span class="nc" id="L207">        rs.getString(&quot;description&quot;), imageList, ItemStatus.valueOf(rs.getString(&quot;status&quot;)),</span>
+<span class="nc" id="L208">        rs.getString(&quot;reject_reason&quot;), rs.getString(&quot;off_reason&quot;), rs.getInt(&quot;version&quot;),</span>
+<span class="nc" id="L209">        Times.parse(rs.getString(&quot;created_at&quot;)), Times.parse(rs.getString(&quot;updated_at&quot;)));</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

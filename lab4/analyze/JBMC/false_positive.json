@@ -1,0 +1,38 @@
+{
+    "1": {
+        "CWE": "CWE-369",
+        "name": "integer-divide-by-zero",
+        "File": "src/main/java/com/campusmarket/model/PageResult.java",
+        "Line": "23",
+        "At": "return (int) Math.max(1, (total + size - 1) / size);",
+        "来源": "原项目代码",
+        "说明": "单独验证 totalPages 时 JBMC 让 size 取任意值，报告 size 为 0 时除以 0。实际 PageResult 只由 ItemRepository.search 创建，size 来自已经规范化的 ItemQuery，不会为 0。用 PagingHarness 加上调用上下文后，这个检查通过。"
+    },
+    "2": {
+        "CWE": "CWE-617",
+        "name": "assertion (PagingHarness 第 18 行)",
+        "File": "analyze/JBMC/harness/PagingHarness.java",
+        "Line": "18",
+        "At": "assert pages >= 1 : \"总页数至少为 1\";",
+        "来源": "原项目代码",
+        "说明": "断言 totalPages() >= 1 失败。反例显示 Math.max(1L, 0L) 返回了 0：JBMC 的模型库没有 Math.max(long, long)，用返回任意值的桩函数代替，真实程序中不会出现。"
+    },
+    "3": {
+        "CWE": "CWE-476",
+        "name": "null-pointer-exception / bad-dynamic-cast",
+        "File": "src/main/java/com/campusmarket/model/ItemStatus.java",
+        "Line": "41",
+        "At": "return TRANSITIONS.get(this).contains(target);",
+        "来源": "原项目代码",
+        "说明": "TRANSITIONS 是 Map.of 创建的不可变表，覆盖全部 7 个状态。JBMC 没有 java.util 的模型，把 Map.get 当成返回任意对象的桩函数，于是认为结果可能为 null 或类型不对。"
+    },
+    "4": {
+        "CWE": "CWE-476",
+        "name": "null-pointer-exception",
+        "File": "src/main/java/com/campusmarket/service/Guards.java",
+        "Line": "44",
+        "At": "if (item.sellerId() != actor.id()) {",
+        "来源": "原项目代码",
+        "说明": "单独验证 requireOwner 时 actor、item 可以为 null。实际调用前都已经执行过 requireTrader（拒绝 null）和 get（找不到会抛业务异常），不会传入 null。"
+    }
+}

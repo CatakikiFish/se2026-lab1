@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReservationRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.repository</a> &gt; <span class="el_source">ReservationRepository.java</span></div><h1>ReservationRepository.java</h1><pre class="source lang-java linenums">package com.campusmarket.repository;
+
+import com.campusmarket.model.CancelType;
+import com.campusmarket.model.Category;
+import com.campusmarket.model.Reservation;
+import com.campusmarket.model.ReservationStatus;
+import com.campusmarket.util.Money;
+import com.campusmarket.util.Times;
+import java.math.BigDecimal;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * 预约表的读写。
+ */
+public class ReservationRepository {
+
+  private static final String SELECT = &quot;SELECT r.*, i.title AS item_title,&quot;
+      + &quot; b.nickname AS buyer_name, s.nickname AS seller_name FROM reservations r&quot;
+      + &quot; JOIN items i ON i.id = r.item_id&quot;
+      + &quot; JOIN users b ON b.id = r.buyer_id&quot;
+      + &quot; JOIN users s ON s.id = r.seller_id&quot;;
+
+  private final Database db;
+
+  /** 创建预约仓库。 */
+<span class="nc" id="L33">  public ReservationRepository(Database db) {</span>
+<span class="nc" id="L34">    this.db = db;</span>
+<span class="nc" id="L35">  }</span>
+
+  /**
+   * 新增一条“待卖家确认”的预约。
+   *
+   * @return 新预约编号
+   * @throws Database.UniqueViolationException 该商品已存在有效预约时
+   */
+  public long insertWaiting(long itemId, long buyerId, long sellerId, BigDecimal price,
+      LocalDateTime now, LocalDateTime expireTime) {
+<span class="nc" id="L45">    return db.insert(&quot;INSERT INTO reservations (item_id, buyer_id, seller_id, price_cents,&quot;</span>
+        + &quot; status, create_time, expire_time) VALUES (?, ?, ?, ?, ?, ?, ?)&quot;,
+<span class="nc" id="L47">        itemId, buyerId, sellerId, Money.toCents(price), ReservationStatus.WAITING.name(),</span>
+<span class="nc" id="L48">        Times.format(now), Times.format(expireTime));</span>
+  }
+
+  /** 按编号查找。 */
+  public Optional&lt;Reservation&gt; findById(long id) {
+<span class="nc" id="L53">    return db.queryOne(SELECT + &quot; WHERE r.id = ?&quot;, ReservationRepository::map, id);</span>
+  }
+
+  /** 查找商品当前的有效预约。 */
+  public Optional&lt;Reservation&gt; findActiveByItem(long itemId) {
+<span class="nc" id="L58">    return db.queryOne(SELECT + &quot; WHERE r.item_id = ? AND r.status IN ('WAITING', 'CONFIRMED')&quot;,</span>
+<span class="nc" id="L59">        ReservationRepository::map, itemId);</span>
+  }
+
+  /** 买家发起的全部预约，最新的在前。 */
+  public List&lt;Reservation&gt; findByBuyer(long buyerId) {
+<span class="nc" id="L64">    return db.query(SELECT + &quot; WHERE r.buyer_id = ? ORDER BY r.create_time DESC, r.id DESC&quot;,</span>
+<span class="nc" id="L65">        ReservationRepository::map, buyerId);</span>
+  }
+
+  /** 卖家收到的全部预约，最新的在前。 */
+  public List&lt;Reservation&gt; findBySeller(long sellerId) {
+<span class="nc" id="L70">    return db.query(SELECT + &quot; WHERE r.seller_id = ? ORDER BY r.create_time DESC, r.id DESC&quot;,</span>
+<span class="nc" id="L71">        ReservationRepository::map, sellerId);</span>
+  }
+
+  /** 截至 now 已超过确认期限、仍在等待卖家确认的预约。 */
+  public List&lt;Reservation&gt; findExpired(LocalDateTime now) {
+<span class="nc" id="L76">    return db.query(SELECT + &quot; WHERE r.status = 'WAITING' AND r.expire_time &lt;= ?&quot;</span>
+<span class="nc" id="L77">        + &quot; ORDER BY r.expire_time&quot;, ReservationRepository::map, Times.format(now));</span>
+  }
+
+  /** 卖家确认，预约从 WAITING 改为 CONFIRMED。 */
+  public boolean markConfirmed(long id, LocalDateTime now) {
+<span class="nc bnc" id="L82" title="All 2 branches missed.">    return db.update(&quot;UPDATE reservations SET status = 'CONFIRMED', confirm_time = ?&quot;</span>
+<span class="nc" id="L83">        + &quot; WHERE id = ? AND status = 'WAITING'&quot;, Times.format(now), id) == 1;</span>
+  }
+
+  /** 买家确认完成，预约从 CONFIRMED 改为 COMPLETED。 */
+  public boolean markCompleted(long id, LocalDateTime now) {
+<span class="nc bnc" id="L88" title="All 2 branches missed.">    return db.update(&quot;UPDATE reservations SET status = 'COMPLETED', finish_time = ?&quot;</span>
+<span class="nc" id="L89">        + &quot; WHERE id = ? AND status = 'CONFIRMED'&quot;, Times.format(now), id) == 1;</span>
+  }
+
+  /**
+   * 取消预约：仅当当前状态为 from 时更新为 CANCELLED。
+   *
+   * @return 是否更新成功
+   */
+  public boolean markCancelled(long id, ReservationStatus from, CancelType type, String reason,
+      LocalDateTime now) {
+<span class="nc bnc" id="L99" title="All 2 branches missed.">    return db.update(&quot;UPDATE reservations SET status = 'CANCELLED', cancel_type = ?,&quot;</span>
+        + &quot; reason = ?, finish_time = ? WHERE id = ? AND status = ?&quot;,
+<span class="nc" id="L101">        type.name(), reason, Times.format(now), id, from.name()) == 1;</span>
+  }
+
+  /** 卖家维度：已完成件数。 */
+  public long countCompletedBySeller(long sellerId) {
+<span class="nc" id="L106">    return db.queryLong(&quot;SELECT COUNT(*) FROM reservations WHERE seller_id = ?&quot;</span>
+<span class="nc" id="L107">        + &quot; AND status = 'COMPLETED'&quot;, sellerId);</span>
+  }
+
+  /** 卖家维度：已完成总金额。 */
+  public BigDecimal sumCompletedBySeller(long sellerId) {
+<span class="nc" id="L112">    return Money.fromCents(db.queryLong(&quot;SELECT COALESCE(SUM(price_cents), 0) FROM reservations&quot;</span>
+<span class="nc" id="L113">        + &quot; WHERE seller_id = ? AND status = 'COMPLETED'&quot;, sellerId));</span>
+  }
+
+  /** 买家维度：预约成功（被卖家确认过）的次数，包括已确认和已完成的。 */
+  public long countConfirmedByBuyer(long buyerId) {
+<span class="nc" id="L118">    return db.queryLong(&quot;SELECT COUNT(*) FROM reservations WHERE buyer_id = ?&quot;</span>
+<span class="nc" id="L119">        + &quot; AND confirm_time IS NOT NULL&quot;, buyerId);</span>
+  }
+
+  /** 买家维度：已完成次数。 */
+  public long countCompletedByBuyer(long buyerId) {
+<span class="nc" id="L124">    return db.queryLong(&quot;SELECT COUNT(*) FROM reservations WHERE buyer_id = ?&quot;</span>
+<span class="nc" id="L125">        + &quot; AND status = 'COMPLETED'&quot;, buyerId);</span>
+  }
+
+  /** 买家维度：累计消费金额。 */
+  public BigDecimal sumCompletedByBuyer(long buyerId) {
+<span class="nc" id="L130">    return Money.fromCents(db.queryLong(&quot;SELECT COALESCE(SUM(price_cents), 0) FROM reservations&quot;</span>
+<span class="nc" id="L131">        + &quot; WHERE buyer_id = ? AND status = 'COMPLETED'&quot;, buyerId));</span>
+  }
+
+  /** 当前有效预约总数。 */
+  public long countActive() {
+<span class="nc" id="L136">    return db.queryLong(&quot;SELECT COUNT(*) FROM reservations&quot;</span>
+        + &quot; WHERE status IN ('WAITING', 'CONFIRMED')&quot;);
+  }
+
+  /**
+   * 按分类统计已完成交易的件数与金额（单位：分）。
+   *
+   * @param category 分类过滤，为 null 时不限
+   * @param from 成交时间下限（含），为 null 时不限
+   * @param to 成交时间上限（不含），为 null 时不限
+   * @return 每个分类对应的 [件数, 金额（分）]
+   */
+  public Map&lt;Category, long[]&gt; completedByCategory(Category category, LocalDateTime from,
+      LocalDateTime to) {
+<span class="nc" id="L150">    StringBuilder sql = new StringBuilder(&quot;SELECT i.category, COUNT(*) AS n,&quot;</span>
+        + &quot; SUM(r.price_cents) AS amount FROM reservations r JOIN items i ON i.id = r.item_id&quot;
+        + &quot; WHERE r.status = 'COMPLETED'&quot;);
+<span class="nc" id="L153">    List&lt;Object&gt; params = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L154" title="All 2 branches missed.">    if (category != null) {</span>
+<span class="nc" id="L155">      sql.append(&quot; AND i.category = ?&quot;);</span>
+<span class="nc" id="L156">      params.add(category.name());</span>
+    }
+<span class="nc bnc" id="L158" title="All 2 branches missed.">    if (from != null) {</span>
+<span class="nc" id="L159">      sql.append(&quot; AND r.finish_time &gt;= ?&quot;);</span>
+<span class="nc" id="L160">      params.add(Times.format(from));</span>
+    }
+<span class="nc bnc" id="L162" title="All 2 branches missed.">    if (to != null) {</span>
+<span class="nc" id="L163">      sql.append(&quot; AND r.finish_time &lt; ?&quot;);</span>
+<span class="nc" id="L164">      params.add(Times.format(to));</span>
+    }
+<span class="nc" id="L166">    sql.append(&quot; GROUP BY i.category&quot;);</span>
+<span class="nc" id="L167">    Map&lt;Category, long[]&gt; result = new EnumMap&lt;&gt;(Category.class);</span>
+<span class="nc" id="L168">    db.query(sql.toString(), rs -&gt; result.put(Category.valueOf(rs.getString(&quot;category&quot;)),</span>
+<span class="nc" id="L169">        new long[] {rs.getLong(&quot;n&quot;), rs.getLong(&quot;amount&quot;)}), params.toArray());</span>
+<span class="nc" id="L170">    return result;</span>
+  }
+
+  static Reservation map(ResultSet rs) throws SQLException {
+<span class="nc" id="L174">    String cancelType = rs.getString(&quot;cancel_type&quot;);</span>
+<span class="nc" id="L175">    return new Reservation(rs.getLong(&quot;id&quot;), rs.getLong(&quot;item_id&quot;), rs.getString(&quot;item_title&quot;),</span>
+<span class="nc" id="L176">        rs.getLong(&quot;buyer_id&quot;), rs.getString(&quot;buyer_name&quot;), rs.getLong(&quot;seller_id&quot;),</span>
+<span class="nc" id="L177">        rs.getString(&quot;seller_name&quot;), Money.fromCents(rs.getLong(&quot;price_cents&quot;)),</span>
+<span class="nc" id="L178">        ReservationStatus.valueOf(rs.getString(&quot;status&quot;)),</span>
+<span class="nc bnc" id="L179" title="All 2 branches missed.">        cancelType == null ? null : CancelType.valueOf(cancelType), rs.getString(&quot;reason&quot;),</span>
+<span class="nc" id="L180">        Times.parse(rs.getString(&quot;create_time&quot;)), Times.parse(rs.getString(&quot;expire_time&quot;)),</span>
+<span class="nc" id="L181">        Times.parse(rs.getString(&quot;confirm_time&quot;)), Times.parse(rs.getString(&quot;finish_time&quot;)));</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

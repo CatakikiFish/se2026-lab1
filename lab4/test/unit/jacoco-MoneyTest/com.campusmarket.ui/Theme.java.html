@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Theme.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui</a> &gt; <span class="el_source">Theme.java</span></div><h1>Theme.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui;
+
+import com.campusmarket.model.ItemStatus;
+import com.campusmarket.model.ReportStatus;
+import com.campusmarket.model.ReservationStatus;
+import com.campusmarket.util.Money;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.math.BigDecimal;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.UIManager;
+import javax.swing.border.Border;
+
+/**
+ * 界面统一的配色、字体与常用控件工厂，配色沿用实验二的界面设计。
+ */
+public final class Theme {
+
+  /** 主色。 */
+<span class="nc" id="L27">  public static final Color PRIMARY = new Color(0x409EFF);</span>
+  /** 浅主色背景。 */
+<span class="nc" id="L29">  public static final Color PRIMARY_LIGHT = new Color(0xECF5FF);</span>
+  /** 危险操作色。 */
+<span class="nc" id="L31">  public static final Color DANGER = new Color(0xF56C6C);</span>
+  /** 警告色。 */
+<span class="nc" id="L33">  public static final Color WARNING = new Color(0xE6A23C);</span>
+  /** 成功色。 */
+<span class="nc" id="L35">  public static final Color SUCCESS = new Color(0x67C23A);</span>
+  /** 价格色。 */
+<span class="nc" id="L37">  public static final Color PRICE = new Color(0xF0532A);</span>
+  /** 页面背景色。 */
+<span class="nc" id="L39">  public static final Color BACKGROUND = new Color(0xF2F3F5);</span>
+  /** 卡片背景色。 */
+<span class="nc" id="L41">  public static final Color CARD = Color.WHITE;</span>
+  /** 边框色。 */
+<span class="nc" id="L43">  public static final Color BORDER = new Color(0xE4E7ED);</span>
+  /** 主文字色。 */
+<span class="nc" id="L45">  public static final Color TEXT = new Color(0x303133);</span>
+  /** 次要文字色。 */
+<span class="nc" id="L47">  public static final Color MUTED = new Color(0x909399);</span>
+
+  private Theme() {
+  }
+
+  /** 基于全局默认字体派生指定样式与字号的字体。 */
+  public static Font font(int style, float size) {
+<span class="nc" id="L54">    Font base = UIManager.getFont(&quot;defaultFont&quot;);</span>
+<span class="nc bnc" id="L55" title="All 2 branches missed.">    if (base == null) {</span>
+<span class="nc" id="L56">      base = UIManager.getFont(&quot;Label.font&quot;);</span>
+    }
+<span class="nc" id="L58">    return base.deriveFont(style, size);</span>
+  }
+
+  /** 主按钮（蓝底白字）。 */
+  public static JButton primaryButton(String text) {
+<span class="nc" id="L63">    JButton button = new JButton(text);</span>
+<span class="nc" id="L64">    button.putClientProperty(&quot;FlatLaf.style&quot;,</span>
+        &quot;background: #409EFF; foreground: #FFFFFF; borderWidth: 0; focusWidth: 0;&quot;
+            + &quot; hoverBackground: #66B1FF; pressedBackground: #3A8EE6&quot;);
+<span class="nc" id="L67">    return button;</span>
+  }
+
+  /** 危险按钮（红字浅红底）。 */
+  public static JButton dangerButton(String text) {
+<span class="nc" id="L72">    JButton button = new JButton(text);</span>
+<span class="nc" id="L73">    button.putClientProperty(&quot;FlatLaf.style&quot;,</span>
+        &quot;background: #FEF0F0; foreground: #F56C6C; borderColor: #FBC4C4; focusWidth: 0&quot;);
+<span class="nc" id="L75">    return button;</span>
+  }
+
+  /** 普通按钮。 */
+  public static JButton plainButton(String text) {
+<span class="nc" id="L80">    JButton button = new JButton(text);</span>
+<span class="nc" id="L81">    button.putClientProperty(&quot;FlatLaf.style&quot;, &quot;focusWidth: 0&quot;);</span>
+<span class="nc" id="L82">    return button;</span>
+  }
+
+  /** 文字链接样式的按钮。 */
+  public static JButton linkButton(String text) {
+<span class="nc" id="L87">    JButton button = new JButton(text);</span>
+<span class="nc" id="L88">    button.putClientProperty(&quot;JButton.buttonType&quot;, &quot;borderless&quot;);</span>
+<span class="nc" id="L89">    button.setForeground(PRIMARY);</span>
+<span class="nc" id="L90">    return button;</span>
+  }
+
+  /** 卡片标题。 */
+  public static JLabel title(String text) {
+<span class="nc" id="L95">    JLabel label = new JLabel(text);</span>
+<span class="nc" id="L96">    label.setFont(font(Font.BOLD, 16f));</span>
+<span class="nc" id="L97">    label.setForeground(TEXT);</span>
+<span class="nc" id="L98">    return label;</span>
+  }
+
+  /** 次要说明文字。 */
+  public static JLabel muted(String text) {
+<span class="nc" id="L103">    JLabel label = new JLabel(text);</span>
+<span class="nc" id="L104">    label.setForeground(MUTED);</span>
+<span class="nc" id="L105">    return label;</span>
+  }
+
+  /** 价格文字，例如 ¥95.00。 */
+  public static JLabel price(BigDecimal value, float size) {
+<span class="nc" id="L110">    JLabel label = new JLabel(Money.format(value));</span>
+<span class="nc" id="L111">    label.setFont(font(Font.BOLD, size));</span>
+<span class="nc" id="L112">    label.setForeground(PRICE);</span>
+<span class="nc" id="L113">    return label;</span>
+  }
+
+  /** 状态标签。 */
+  public static JLabel tag(String text, Color color) {
+<span class="nc" id="L118">    JLabel label = new JLabel(text);</span>
+<span class="nc" id="L119">    label.setOpaque(true);</span>
+<span class="nc" id="L120">    label.setForeground(color);</span>
+<span class="nc" id="L121">    label.setBackground(blend(color, Color.WHITE, 0.88f));</span>
+<span class="nc" id="L122">    label.setFont(font(Font.PLAIN, 12f));</span>
+<span class="nc" id="L123">    label.setBorder(BorderFactory.createCompoundBorder(</span>
+<span class="nc" id="L124">        BorderFactory.createLineBorder(blend(color, Color.WHITE, 0.6f)),</span>
+<span class="nc" id="L125">        BorderFactory.createEmptyBorder(1, 6, 1, 6)));</span>
+<span class="nc" id="L126">    return label;</span>
+  }
+
+  /** 白色卡片面板。 */
+  public static JPanel card() {
+<span class="nc" id="L131">    JPanel panel = new JPanel();</span>
+<span class="nc" id="L132">    panel.setBackground(CARD);</span>
+<span class="nc" id="L133">    panel.setBorder(cardBorder(16));</span>
+<span class="nc" id="L134">    return panel;</span>
+  }
+
+  /** 卡片边框：浅灰描边加内边距。 */
+  public static Border cardBorder(int padding) {
+<span class="nc" id="L139">    return BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(BORDER),</span>
+<span class="nc" id="L140">        BorderFactory.createEmptyBorder(padding, padding, padding, padding));</span>
+  }
+
+  /** 左对齐、无间隙的透明行面板。 */
+  public static JPanel row(int gap, Component... children) {
+<span class="nc" id="L145">    JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, gap, 0));</span>
+<span class="nc" id="L146">    panel.setOpaque(false);</span>
+<span class="nc bnc" id="L147" title="All 2 branches missed.">    for (Component child : children) {</span>
+<span class="nc" id="L148">      panel.add(child);</span>
+    }
+<span class="nc" id="L150">    return panel;</span>
+  }
+
+  /** 设置控件的首选宽度。 */
+  public static &lt;T extends JComponent&gt; T width(T component, int width) {
+<span class="nc" id="L155">    Dimension size = component.getPreferredSize();</span>
+<span class="nc" id="L156">    component.setPreferredSize(new Dimension(width, size.height));</span>
+<span class="nc" id="L157">    return component;</span>
+  }
+
+  /** 商品状态对应的颜色。 */
+  public static Color colorOf(ItemStatus status) {
+<span class="nc bnc" id="L162" title="All 5 branches missed.">    return switch (status) {</span>
+<span class="nc" id="L163">      case PUBLISHED -&gt; SUCCESS;</span>
+<span class="nc" id="L164">      case PENDING, RESERVED -&gt; WARNING;</span>
+<span class="nc" id="L165">      case CONFIRMED -&gt; PRIMARY;</span>
+<span class="nc" id="L166">      case OFF_SHELF -&gt; DANGER;</span>
+<span class="nc" id="L167">      default -&gt; MUTED;</span>
+    };
+  }
+
+  /** 预约状态对应的颜色。 */
+  public static Color colorOf(ReservationStatus status) {
+<span class="nc bnc" id="L173" title="All 4 branches missed.">    return switch (status) {</span>
+<span class="nc" id="L174">      case WAITING -&gt; WARNING;</span>
+<span class="nc" id="L175">      case CONFIRMED -&gt; PRIMARY;</span>
+<span class="nc" id="L176">      case COMPLETED -&gt; SUCCESS;</span>
+<span class="nc" id="L177">      default -&gt; MUTED;</span>
+    };
+  }
+
+  /** 举报状态对应的颜色。 */
+  public static Color colorOf(ReportStatus status) {
+<span class="nc bnc" id="L183" title="All 3 branches missed.">    return switch (status) {</span>
+<span class="nc" id="L184">      case PENDING -&gt; WARNING;</span>
+<span class="nc" id="L185">      case ACCEPTED -&gt; DANGER;</span>
+<span class="nc" id="L186">      default -&gt; MUTED;</span>
+    };
+  }
+
+  /** 按比例混合两种颜色，ratio 为第二种颜色所占比例。 */
+  public static Color blend(Color a, Color b, float ratio) {
+<span class="nc" id="L192">    float keep = 1f - ratio;</span>
+<span class="nc" id="L193">    return new Color(Math.round(a.getRed() * keep + b.getRed() * ratio),</span>
+<span class="nc" id="L194">        Math.round(a.getGreen() * keep + b.getGreen() * ratio),</span>
+<span class="nc" id="L195">        Math.round(a.getBlue() * keep + b.getBlue() * ratio));</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

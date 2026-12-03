@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReservationService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.service</a> &gt; <span class="el_source">ReservationService.java</span></div><h1>ReservationService.java</h1><pre class="source lang-java linenums">package com.campusmarket.service;
+
+import com.campusmarket.exception.BusinessException;
+import com.campusmarket.model.CancelType;
+import com.campusmarket.model.Item;
+import com.campusmarket.model.ItemStatus;
+import com.campusmarket.model.LogType;
+import com.campusmarket.model.Reservation;
+import com.campusmarket.model.ReservationStatus;
+import com.campusmarket.model.User;
+import com.campusmarket.repository.Database;
+import com.campusmarket.repository.ItemRepository;
+import com.campusmarket.repository.RequestRepository;
+import com.campusmarket.repository.ReservationRepository;
+import com.campusmarket.repository.UserRepository;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * 预约交易服务（REQ-006 ~ REQ-009）。
+ *
+ * &lt;p&gt;每个方法都在一个事务中同时修改预约记录、商品状态并写日志。商品状态的修改都带
+ * “原状态”条件，预约表上还有“同一商品只能有一条有效预约”的唯一索引，两道保险共同
+ * 保证并发预约时只有一个人成功。
+ */
+public class ReservationService {
+
+  /** 卖家确认预约的期限。 */
+<span class="nc" id="L32">  public static final Duration CONFIRM_WINDOW = Duration.ofHours(48);</span>
+
+  private static final String TARGET = &quot;RESERVATION&quot;;
+  private static final String TAKEN = &quot;该商品已被他人预约&quot;;
+
+  private final Database db;
+  private final ItemRepository items;
+  private final ReservationRepository reservations;
+  private final UserRepository users;
+  private final LogService logs;
+  private final IdempotencyGuard idempotency;
+  private final Clock clock;
+
+  /** 创建预约服务。 */
+  public ReservationService(Database db, ItemRepository items, ReservationRepository reservations,
+<span class="nc" id="L47">      UserRepository users, RequestRepository requests, LogService logs, Clock clock) {</span>
+<span class="nc" id="L48">    this.db = db;</span>
+<span class="nc" id="L49">    this.items = items;</span>
+<span class="nc" id="L50">    this.reservations = reservations;</span>
+<span class="nc" id="L51">    this.users = users;</span>
+<span class="nc" id="L52">    this.logs = logs;</span>
+<span class="nc" id="L53">    this.idempotency = new IdempotencyGuard(requests, clock);</span>
+<span class="nc" id="L54">    this.clock = clock;</span>
+<span class="nc" id="L55">  }</span>
+
+  /**
+   * 买家预约商品。
+   *
+   * @param expectedVersion 买家页面上看到的商品版本号，用于识别旧页面
+   * @param requestId 请求编号，网络重发时直接返回第一次的结果
+   * @return 新建（或第一次创建）的预约
+   */
+  public Reservation reserve(User buyer, long itemId, int expectedVersion, String requestId) {
+<span class="nc" id="L65">    Guards.requireTrader(buyer);</span>
+<span class="nc" id="L66">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L67">      long id = idempotency.once(requestId, buyer.id(), &quot;RESERVE&quot;,</span>
+<span class="nc" id="L68">          () -&gt; doReserve(buyer, itemId, expectedVersion));</span>
+<span class="nc" id="L69">      return get(id);</span>
+    });
+  }
+
+  private long doReserve(User buyer, long itemId, int expectedVersion) {
+<span class="nc" id="L74">    Item item = items.findById(itemId)</span>
+<span class="nc" id="L75">        .orElseThrow(() -&gt; BusinessException.notFound(&quot;商品不存在或已被删除&quot;));</span>
+<span class="nc bnc" id="L76" title="All 2 branches missed.">    if (item.sellerId() == buyer.id()) {</span>
+<span class="nc" id="L77">      throw BusinessException.forbidden(&quot;不能预约本人发布的商品&quot;);</span>
+    }
+<span class="nc bnc" id="L79" title="All 4 branches missed.">    if (item.status() == ItemStatus.RESERVED || item.status() == ItemStatus.CONFIRMED) {</span>
+<span class="nc" id="L80">      throw BusinessException.conflict(TAKEN);</span>
+    }
+<span class="nc bnc" id="L82" title="All 2 branches missed.">    if (item.version() != expectedVersion) {</span>
+<span class="nc" id="L83">      throw Guards.staleItem();</span>
+    }
+<span class="nc bnc" id="L85" title="All 2 branches missed.">    if (item.status() != ItemStatus.PUBLISHED) {</span>
+<span class="nc" id="L86">      throw BusinessException.conflict(&quot;商品当前状态为“&quot; + item.status().label() + &quot;”，不能预约&quot;);</span>
+    }
+<span class="nc" id="L88">    LocalDateTime now = now();</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">    if (!items.transit(itemId, ItemStatus.PUBLISHED, ItemStatus.RESERVED, expectedVersion, now)) {</span>
+<span class="nc" id="L90">      throw BusinessException.conflict(TAKEN);</span>
+    }
+    long id;
+    try {
+<span class="nc" id="L94">      id = reservations.insertWaiting(itemId, buyer.id(), item.sellerId(), item.price(), now,</span>
+<span class="nc" id="L95">          now.plus(CONFIRM_WINDOW));</span>
+<span class="nc" id="L96">    } catch (Database.UniqueViolationException e) {</span>
+<span class="nc" id="L97">      throw BusinessException.conflict(TAKEN);</span>
+<span class="nc" id="L98">    }</span>
+<span class="nc" id="L99">    logs.record(buyer, LogType.RESERVE, TARGET, id, itemId, ItemStatus.PUBLISHED.label(),</span>
+<span class="nc" id="L100">        ItemStatus.RESERVED.label(), &quot;锁定价格 &quot; + item.price().toPlainString() + &quot; 元&quot;);</span>
+<span class="nc" id="L101">    return id;</span>
+  }
+
+  /**
+   * 卖家确认预约。超过 48 小时的预约会先被释放，再提示卖家刷新。
+   *
+   * @return 确认后的预约
+   */
+  public Reservation confirm(User seller, long reservationId) {
+<span class="nc" id="L110">    Guards.requireTrader(seller);</span>
+    // 超时释放单独提交，不能因为随后抛出的提示异常而被回滚
+<span class="nc" id="L112">    boolean expired = db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L113">      Reservation r = get(reservationId);</span>
+<span class="nc" id="L114">      requireSeller(seller, r);</span>
+<span class="nc bnc" id="L115" title="All 2 branches missed.">      if (r.isExpiredAt(now())) {</span>
+<span class="nc" id="L116">        expire(r);</span>
+<span class="nc" id="L117">        return true;</span>
+      }
+<span class="nc" id="L119">      return false;</span>
+    });
+<span class="nc bnc" id="L121" title="All 2 branches missed.">    if (expired) {</span>
+<span class="nc" id="L122">      throw BusinessException.stale(&quot;该预约已超过 48 小时未确认，系统已自动取消，请刷新页面&quot;);</span>
+    }
+<span class="nc" id="L124">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L125">      Reservation r = get(reservationId);</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">      if (r.status() == ReservationStatus.WAITING) {</span>
+<span class="nc" id="L127">        LocalDateTime now = now();</span>
+<span class="nc bnc" id="L128" title="All 2 branches missed.">        if (reservations.markConfirmed(reservationId, now)</span>
+<span class="nc bnc" id="L129" title="All 2 branches missed.">            &amp;&amp; items.transit(r.itemId(), ItemStatus.RESERVED, ItemStatus.CONFIRMED, null, now)) {</span>
+<span class="nc" id="L130">          logs.record(seller, LogType.CONFIRM, TARGET, reservationId, r.itemId(),</span>
+<span class="nc" id="L131">              ItemStatus.RESERVED.label(), ItemStatus.CONFIRMED.label(), null);</span>
+<span class="nc" id="L132">          return get(reservationId);</span>
+        }
+      }
+<span class="nc" id="L135">      throw BusinessException.stale(&quot;该预约已取消或已超时失效，请刷新页面&quot;);</span>
+    });
+  }
+
+  /**
+   * 卖家拒绝预约，必须填写理由。
+   *
+   * @return 取消后的预约
+   */
+  public Reservation reject(User seller, long reservationId, String reason) {
+<span class="nc" id="L145">    Guards.requireTrader(seller);</span>
+<span class="nc" id="L146">    String text = Guards.limit(Guards.requireText(reason, &quot;拒绝预约时必须填写理由&quot;), 200, &quot;理由&quot;);</span>
+<span class="nc" id="L147">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L148">      Reservation r = get(reservationId);</span>
+<span class="nc" id="L149">      requireSeller(seller, r);</span>
+<span class="nc bnc" id="L150" title="All 2 branches missed.">      if (r.status() == ReservationStatus.CONFIRMED) {</span>
+<span class="nc" id="L151">        throw BusinessException.conflict(&quot;预约已确认，如需取消请使用“终止交易”&quot;);</span>
+      }
+<span class="nc" id="L153">      cancelActive(seller, r, ReservationStatus.WAITING, ItemStatus.RESERVED,</span>
+          CancelType.SELLER_REJECT, LogType.REJECT, text);
+<span class="nc" id="L155">      return get(reservationId);</span>
+    });
+  }
+
+  /**
+   * 买家在卖家确认前取消预约。
+   *
+   * @return 取消后的预约
+   */
+  public Reservation cancel(User buyer, long reservationId) {
+<span class="nc" id="L165">    Guards.requireTrader(buyer);</span>
+<span class="nc" id="L166">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L167">      Reservation r = get(reservationId);</span>
+<span class="nc" id="L168">      requireBuyer(buyer, r);</span>
+<span class="nc bnc" id="L169" title="All 2 branches missed.">      if (r.status() == ReservationStatus.CONFIRMED) {</span>
+<span class="nc" id="L170">        throw BusinessException.conflict(&quot;卖家已确认预约，请线下协商后由卖家操作终止交易&quot;);</span>
+      }
+<span class="nc" id="L172">      cancelActive(buyer, r, ReservationStatus.WAITING, ItemStatus.RESERVED,</span>
+          CancelType.BUYER_CANCEL, LogType.CANCEL, &quot;买家主动取消&quot;);
+<span class="nc" id="L174">      return get(reservationId);</span>
+    });
+  }
+
+  /**
+   * 卖家终止已确认的交易，必须填写原因。
+   *
+   * @return 取消后的预约
+   */
+  public Reservation terminate(User seller, long reservationId, String reason) {
+<span class="nc" id="L184">    Guards.requireTrader(seller);</span>
+<span class="nc" id="L185">    String text = Guards.limit(Guards.requireText(reason, &quot;终止交易时必须填写原因&quot;), 200, &quot;原因&quot;);</span>
+<span class="nc" id="L186">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L187">      Reservation r = get(reservationId);</span>
+<span class="nc" id="L188">      requireSeller(seller, r);</span>
+<span class="nc bnc" id="L189" title="All 2 branches missed.">      if (r.status() == ReservationStatus.WAITING) {</span>
+<span class="nc" id="L190">        throw BusinessException.conflict(&quot;预约尚未确认，请使用“拒绝预约”&quot;);</span>
+      }
+<span class="nc" id="L192">      cancelActive(seller, r, ReservationStatus.CONFIRMED, ItemStatus.CONFIRMED,</span>
+          CancelType.SELLER_TERMINATE, LogType.TERMINATE, text);
+<span class="nc" id="L194">      return get(reservationId);</span>
+    });
+  }
+
+  /**
+   * 买家确认交易完成。重复点击时直接返回已完成的结果（幂等）。
+   *
+   * @return 完成后的预约
+   */
+  public Reservation complete(User buyer, long reservationId) {
+<span class="nc" id="L204">    Guards.requireTrader(buyer);</span>
+<span class="nc" id="L205">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L206">      Reservation r = get(reservationId);</span>
+<span class="nc bnc" id="L207" title="All 2 branches missed.">      if (r.buyerId() != buyer.id()) {</span>
+<span class="nc" id="L208">        throw BusinessException.forbidden(&quot;只有本单预约的买家可以确认交易完成&quot;);</span>
+      }
+<span class="nc bnc" id="L210" title="All 4 branches missed.">      switch (r.status()) {</span>
+        case COMPLETED -&gt; {
+<span class="nc" id="L212">          return r;</span>
+        }
+<span class="nc" id="L214">        case WAITING -&gt; throw BusinessException.conflict(&quot;卖家尚未确认预约，暂不能确认完成&quot;);</span>
+<span class="nc" id="L215">        case CANCELLED -&gt; throw BusinessException.stale(&quot;该预约已被取消或终止，请刷新页面&quot;);</span>
+        default -&gt; {
+          // CONFIRMED，继续执行
+        }
+      }
+<span class="nc" id="L220">      LocalDateTime now = now();</span>
+<span class="nc bnc" id="L221" title="All 2 branches missed.">      if (!reservations.markCompleted(reservationId, now)</span>
+<span class="nc bnc" id="L222" title="All 2 branches missed.">          || !items.transit(r.itemId(), ItemStatus.CONFIRMED, ItemStatus.COMPLETED, null, now)) {</span>
+<span class="nc" id="L223">        throw BusinessException.stale(&quot;预约状态已变更，请刷新页面后重试&quot;);</span>
+      }
+<span class="nc" id="L225">      logs.record(buyer, LogType.COMPLETE, TARGET, reservationId, r.itemId(),</span>
+<span class="nc" id="L226">          ItemStatus.CONFIRMED.label(), ItemStatus.COMPLETED.label(),</span>
+<span class="nc" id="L227">          &quot;成交金额 &quot; + r.price().toPlainString() + &quot; 元&quot;);</span>
+<span class="nc" id="L228">      return get(reservationId);</span>
+    });
+  }
+
+  /**
+   * 释放所有超过 48 小时未确认的预约，由定时任务调用。
+   *
+   * @return 释放的条数
+   */
+  public int releaseExpired() {
+<span class="nc" id="L238">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L239">      List&lt;Reservation&gt; expired = reservations.findExpired(now());</span>
+<span class="nc" id="L240">      expired.forEach(this::expire);</span>
+<span class="nc" id="L241">      return expired.size();</span>
+    });
+  }
+
+  /**
+   * 违规下架时终止商品上的有效预约，必须在举报处理的事务中调用。
+   *
+   * @return 被终止的预约，没有时为空
+   */
+  public Optional&lt;Reservation&gt; cancelForViolation(User admin, long itemId, String reason) {
+<span class="nc" id="L251">    Guards.requireAdmin(admin);</span>
+<span class="nc" id="L252">    return db.inTransaction(() -&gt; {</span>
+<span class="nc" id="L253">      Optional&lt;Reservation&gt; active = reservations.findActiveByItem(itemId);</span>
+<span class="nc" id="L254">      active.ifPresent(r -&gt; {</span>
+<span class="nc bnc" id="L255" title="All 2 branches missed.">        if (!reservations.markCancelled(r.id(), r.status(), CancelType.VIOLATION, reason, now())) {</span>
+<span class="nc" id="L256">          throw BusinessException.stale(&quot;预约状态已变更，请刷新页面后重试&quot;);</span>
+        }
+<span class="nc" id="L258">        logs.record(admin, LogType.CANCEL, TARGET, r.id(), itemId, r.status().label(),</span>
+<span class="nc" id="L259">            ReservationStatus.CANCELLED.label(), &quot;因商品违规下架终止：&quot; + reason);</span>
+<span class="nc" id="L260">      });</span>
+<span class="nc" id="L261">      return active;</span>
+    });
+  }
+
+  /**
+   * 查看交易对方的联系方式：只有卖家确认后、本单的买卖双方才能看到。
+   *
+   * @return 对方的联系方式
+   */
+  public String counterpartContact(User actor, long reservationId) {
+<span class="nc" id="L271">    Guards.requireTrader(actor);</span>
+<span class="nc" id="L272">    Reservation r = get(reservationId);</span>
+<span class="nc bnc" id="L273" title="All 2 branches missed.">    boolean isBuyer = r.buyerId() == actor.id();</span>
+<span class="nc bnc" id="L274" title="All 4 branches missed.">    if (!isBuyer &amp;&amp; r.sellerId() != actor.id()) {</span>
+<span class="nc" id="L275">      throw BusinessException.forbidden(&quot;只有本次交易的买卖双方可以查看联系方式&quot;);</span>
+    }
+<span class="nc bnc" id="L277" title="All 4 branches missed.">    if (r.status() != ReservationStatus.CONFIRMED &amp;&amp; r.status() != ReservationStatus.COMPLETED) {</span>
+<span class="nc" id="L278">      throw BusinessException.forbidden(&quot;卖家确认预约后才能查看对方联系方式&quot;);</span>
+    }
+<span class="nc bnc" id="L280" title="All 2 branches missed.">    long other = isBuyer ? r.sellerId() : r.buyerId();</span>
+<span class="nc" id="L281">    return users.findById(other).map(User::contact).orElse(&quot;&quot;);</span>
+  }
+
+  /** 当前用户作为买家发起的预约。 */
+  public List&lt;Reservation&gt; listAsBuyer(User actor) {
+<span class="nc" id="L286">    Guards.requireTrader(actor);</span>
+<span class="nc" id="L287">    return reservations.findByBuyer(actor.id());</span>
+  }
+
+  /** 当前用户作为卖家收到的预约。 */
+  public List&lt;Reservation&gt; listAsSeller(User actor) {
+<span class="nc" id="L292">    Guards.requireTrader(actor);</span>
+<span class="nc" id="L293">    return reservations.findBySeller(actor.id());</span>
+  }
+
+  /**
+   * 按编号获取预约。
+   *
+   * @throws BusinessException 不存在时
+   */
+  public Reservation get(long reservationId) {
+<span class="nc" id="L302">    return reservations.findById(reservationId)</span>
+<span class="nc" id="L303">        .orElseThrow(() -&gt; BusinessException.notFound(&quot;预约记录不存在&quot;));</span>
+  }
+
+  private void cancelActive(User actor, Reservation r, ReservationStatus from, ItemStatus itemFrom,
+      CancelType type, LogType logType, String reason) {
+<span class="nc bnc" id="L308" title="All 2 branches missed.">    if (r.status() != from) {</span>
+<span class="nc" id="L309">      throw BusinessException.stale(&quot;预约状态已变更，请刷新页面后重试&quot;);</span>
+    }
+<span class="nc" id="L311">    LocalDateTime now = now();</span>
+<span class="nc bnc" id="L312" title="All 2 branches missed.">    if (!reservations.markCancelled(r.id(), from, type, reason, now)</span>
+<span class="nc bnc" id="L313" title="All 2 branches missed.">        || !items.transit(r.itemId(), itemFrom, ItemStatus.PUBLISHED, null, now)) {</span>
+<span class="nc" id="L314">      throw BusinessException.stale(&quot;预约状态已变更，请刷新页面后重试&quot;);</span>
+    }
+<span class="nc" id="L316">    logs.record(actor, logType, TARGET, r.id(), r.itemId(), itemFrom.label(),</span>
+<span class="nc" id="L317">        ItemStatus.PUBLISHED.label(), reason);</span>
+<span class="nc" id="L318">  }</span>
+
+  private void expire(Reservation r) {
+<span class="nc" id="L321">    LocalDateTime now = now();</span>
+<span class="nc" id="L322">    String reason = &quot;卖家超过 &quot; + CONFIRM_WINDOW.toHours() + &quot; 小时未确认&quot;;</span>
+<span class="nc bnc" id="L323" title="All 2 branches missed.">    if (reservations.markCancelled(r.id(), ReservationStatus.WAITING, CancelType.TIMEOUT, reason,</span>
+        now)) {
+<span class="nc" id="L325">      items.transit(r.itemId(), ItemStatus.RESERVED, ItemStatus.PUBLISHED, null, now);</span>
+<span class="nc" id="L326">      logs.record(null, LogType.EXPIRE, TARGET, r.id(), r.itemId(), ItemStatus.RESERVED.label(),</span>
+<span class="nc" id="L327">          ItemStatus.PUBLISHED.label(), reason);</span>
+    }
+<span class="nc" id="L329">  }</span>
+
+  private static void requireSeller(User seller, Reservation r) {
+<span class="nc bnc" id="L332" title="All 2 branches missed.">    if (r.sellerId() != seller.id()) {</span>
+<span class="nc" id="L333">      throw BusinessException.forbidden(&quot;只能处理本人商品收到的预约&quot;);</span>
+    }
+<span class="nc" id="L335">  }</span>
+
+  private static void requireBuyer(User buyer, Reservation r) {
+<span class="nc bnc" id="L338" title="All 2 branches missed.">    if (r.buyerId() != buyer.id()) {</span>
+<span class="nc" id="L339">      throw BusinessException.forbidden(&quot;只能取消本人发起的预约&quot;);</span>
+    }
+<span class="nc" id="L341">  }</span>
+
+  private LocalDateTime now() {
+<span class="nc" id="L344">    return LocalDateTime.now(clock);</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

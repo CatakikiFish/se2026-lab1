@@ -1,0 +1,20 @@
+{
+    "1": {
+        "CWE": "CWE-89",
+        "name": "SQL_INJECTION_JDBC",
+        "File": "src/main/java/com/campusmarket/repository/Database.java",
+        "Line": "216",
+        "At": ": connection.prepareStatement(sql);",
+        "来源": "原项目代码",
+        "说明": "误报。SQL 文本全部来自仓库类中的常量和 ? 占位符，用户输入都通过 setObject 绑定为参数。工具只看到 prepareStatement 的参数不是常量，无法判断拼接内容是否可控。"
+    },
+    "2": {
+        "CWE": "CWE-22",
+        "name": "PATH_TRAVERSAL_IN",
+        "File": "src/main/java/com/campusmarket/ui/ItemImage.java",
+        "Line": "39",
+        "At": "if (!new File(path).isFile()) {",
+        "来源": "原项目代码",
+        "说明": "误报。图片路径是用户在本机文件选择框中选的文件，桌面程序没有越权读取的问题。工具把所有由字符串构造 File 的地方都当作可能的路径穿越。"
+    }
+}

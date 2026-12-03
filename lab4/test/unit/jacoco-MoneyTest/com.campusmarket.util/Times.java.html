@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Times.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.util</a> &gt; <span class="el_source">Times.java</span></div><h1>Times.java</h1><pre class="source lang-java linenums">package com.campusmarket.util;
+
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+/**
+ * 时间格式化工具。数据库中统一使用定长格式，保证字符串比较与时间先后一致。
+ */
+public final class Times {
+
+<span class="nc" id="L13">  private static final DateTimeFormatter STORAGE = DateTimeFormatter.ofPattern(</span>
+      &quot;yyyy-MM-dd HH:mm:ss&quot;);
+<span class="nc" id="L15">  private static final DateTimeFormatter SHORT = DateTimeFormatter.ofPattern(&quot;MM-dd HH:mm&quot;);</span>
+<span class="nc" id="L16">  private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&quot;);</span>
+
+  private Times() {
+  }
+
+  /** 转为数据库存储格式，null 原样返回。 */
+  public static String format(LocalDateTime time) {
+<span class="nc bnc" id="L23" title="All 2 branches missed.">    return time == null ? null : STORAGE.format(time);</span>
+  }
+
+  /** 从数据库存储格式解析，null 原样返回。 */
+  public static LocalDateTime parse(String text) {
+<span class="nc bnc" id="L28" title="All 2 branches missed.">    return text == null ? null : LocalDateTime.parse(text, STORAGE);</span>
+  }
+
+  /** 界面上的短格式，例如 11-10 14:05。 */
+  public static String shortText(LocalDateTime time) {
+<span class="nc bnc" id="L33" title="All 2 branches missed.">    return time == null ? &quot;&quot; : SHORT.format(time);</span>
+  }
+
+  /** 界面上的完整格式。 */
+  public static String fullText(LocalDateTime time) {
+<span class="nc bnc" id="L38" title="All 2 branches missed.">    return time == null ? &quot;&quot; : STORAGE.format(time);</span>
+  }
+
+  /**
+   * 解析界面输入的日期（yyyy-MM-dd），空字符串返回 null。
+   *
+   * @param text 用户输入
+   * @return 日期，或 null
+   * @throws IllegalArgumentException 格式不正确时
+   */
+  public static LocalDate parseDay(String text) {
+<span class="nc bnc" id="L49" title="All 4 branches missed.">    if (text == null || text.isBlank()) {</span>
+<span class="nc" id="L50">      return null;</span>
+    }
+    try {
+<span class="nc" id="L53">      return LocalDate.parse(text.trim(), DAY);</span>
+<span class="nc" id="L54">    } catch (java.time.format.DateTimeParseException e) {</span>
+<span class="nc" id="L55">      throw new IllegalArgumentException(&quot;日期格式应为 yyyy-MM-dd&quot;, e);</span>
+    }
+  }
+
+  /** 把剩余时长显示为“剩余 30 小时 52 分”。 */
+  public static String remaining(LocalDateTime now, LocalDateTime deadline) {
+<span class="nc" id="L61">    Duration left = Duration.between(now, deadline);</span>
+<span class="nc bnc" id="L62" title="All 4 branches missed.">    if (left.isNegative() || left.isZero()) {</span>
+<span class="nc" id="L63">      return &quot;已超时&quot;;</span>
+    }
+<span class="nc" id="L65">    return String.format(&quot;剩余 %d 小时 %d 分&quot;, left.toHours(), left.toMinutesPart());</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

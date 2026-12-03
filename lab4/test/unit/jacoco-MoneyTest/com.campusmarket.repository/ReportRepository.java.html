@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReportRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.repository</a> &gt; <span class="el_source">ReportRepository.java</span></div><h1>ReportRepository.java</h1><pre class="source lang-java linenums">package com.campusmarket.repository;
+
+import com.campusmarket.model.ItemStatus;
+import com.campusmarket.model.Report;
+import com.campusmarket.model.ReportStatus;
+import com.campusmarket.util.Times;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * 举报表的读写。
+ */
+public class ReportRepository {
+
+  private static final String SELECT = &quot;SELECT r.*, i.title AS item_title,&quot;
+      + &quot; i.status AS item_status, u.nickname AS reporter_name FROM reports r&quot;
+      + &quot; JOIN items i ON i.id = r.item_id JOIN users u ON u.id = r.reporter_id&quot;;
+
+  private final Database db;
+
+  /** 创建举报仓库。 */
+<span class="nc" id="L25">  public ReportRepository(Database db) {</span>
+<span class="nc" id="L26">    this.db = db;</span>
+<span class="nc" id="L27">  }</span>
+
+  /**
+   * 新增举报。
+   *
+   * @return 新举报编号
+   * @throws Database.UniqueViolationException 同一用户对同一商品已有未处理举报时
+   */
+  public long insert(long itemId, long reporterId, String reason, String description,
+      LocalDateTime now) {
+<span class="nc" id="L37">    return db.insert(&quot;INSERT INTO reports (item_id, reporter_id, reason, description, status,&quot;</span>
+        + &quot; create_time) VALUES (?, ?, ?, ?, 'PENDING', ?)&quot;,
+<span class="nc" id="L39">        itemId, reporterId, reason, description, Times.format(now));</span>
+  }
+
+  /** 按编号查找。 */
+  public Optional&lt;Report&gt; findById(long id) {
+<span class="nc" id="L44">    return db.queryOne(SELECT + &quot; WHERE r.id = ?&quot;, ReportRepository::map, id);</span>
+  }
+
+  /** 指定状态的举报，最早提交的在前。 */
+  public List&lt;Report&gt; findByStatus(ReportStatus status) {
+<span class="nc" id="L49">    return db.query(SELECT + &quot; WHERE r.status = ? ORDER BY r.create_time, r.id&quot;,</span>
+<span class="nc" id="L50">        ReportRepository::map, status.name());</span>
+  }
+
+  /** 全部举报，最新的在前。 */
+  public List&lt;Report&gt; findAll() {
+<span class="nc" id="L55">    return db.query(SELECT + &quot; ORDER BY r.create_time DESC, r.id DESC&quot;, ReportRepository::map);</span>
+  }
+
+  /** 某商品上全部未处理举报。 */
+  public List&lt;Report&gt; findPendingByItem(long itemId) {
+<span class="nc" id="L60">    return db.query(SELECT + &quot; WHERE r.item_id = ? AND r.status = 'PENDING'&quot;,</span>
+<span class="nc" id="L61">        ReportRepository::map, itemId);</span>
+  }
+
+  /** 该用户是否已对该商品有未处理的举报。 */
+  public boolean existsPending(long itemId, long reporterId) {
+<span class="nc bnc" id="L66" title="All 2 branches missed.">    return db.queryLong(&quot;SELECT COUNT(*) FROM reports WHERE item_id = ? AND reporter_id = ?&quot;</span>
+<span class="nc" id="L67">        + &quot; AND status = 'PENDING'&quot;, itemId, reporterId) &gt; 0;</span>
+  }
+
+  /**
+   * 处理举报：仅当当前仍为待处理时更新。
+   *
+   * @return 是否更新成功
+   */
+  public boolean markHandled(long id, ReportStatus status, String result, long handlerId,
+      LocalDateTime now) {
+<span class="nc bnc" id="L77" title="All 2 branches missed.">    return db.update(&quot;UPDATE reports SET status = ?, result = ?, handler_id = ?,&quot;</span>
+        + &quot; handle_time = ? WHERE id = ? AND status = 'PENDING'&quot;,
+<span class="nc" id="L79">        status.name(), result, handlerId, Times.format(now), id) == 1;</span>
+  }
+
+  static Report map(ResultSet rs) throws SQLException {
+<span class="nc" id="L83">    long handler = rs.getLong(&quot;handler_id&quot;);</span>
+<span class="nc bnc" id="L84" title="All 2 branches missed.">    Long handlerId = rs.wasNull() ? null : handler;</span>
+<span class="nc" id="L85">    return new Report(rs.getLong(&quot;id&quot;), rs.getLong(&quot;item_id&quot;), rs.getString(&quot;item_title&quot;),</span>
+<span class="nc" id="L86">        ItemStatus.valueOf(rs.getString(&quot;item_status&quot;)), rs.getLong(&quot;reporter_id&quot;),</span>
+<span class="nc" id="L87">        rs.getString(&quot;reporter_name&quot;), rs.getString(&quot;reason&quot;), rs.getString(&quot;description&quot;),</span>
+<span class="nc" id="L88">        ReportStatus.valueOf(rs.getString(&quot;status&quot;)), rs.getString(&quot;result&quot;), handlerId,</span>
+<span class="nc" id="L89">        Times.parse(rs.getString(&quot;create_time&quot;)), Times.parse(rs.getString(&quot;handle_time&quot;)));</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

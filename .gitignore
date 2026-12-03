@@ -10,3 +10,10 @@ report.pdf
 lab3/code/target/
 lab3/code/data/
 lab3/报告/
+lab4/project/target/
+lab4/project/data/
+lab4/project/.cifuzz-corpus/
+lab4/analyze/JBMC/.work/
+lab4/报告/
+实验4_*/
+实验4_*.zip

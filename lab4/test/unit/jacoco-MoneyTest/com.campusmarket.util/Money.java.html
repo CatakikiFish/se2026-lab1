@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Money.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.util</a> &gt; <span class="el_source">Money.java</span></div><h1>Money.java</h1><pre class="source lang-java linenums">package com.campusmarket.util;
+
+import com.campusmarket.exception.BusinessException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.regex.Pattern;
+
+/**
+ * 金额工具：解析与校验价格、元与分之间的转换、格式化显示。
+ */
+public final class Money {
+
+  /** 允许的最高价格。 */
+<span class="fc" id="L14">  public static final BigDecimal MAX_PRICE = new BigDecimal(&quot;99999.99&quot;);</span>
+
+<span class="fc" id="L16">  private static final Pattern NUMBER = Pattern.compile(&quot;^\\d+(\\.\\d+)?$&quot;);</span>
+<span class="fc" id="L17">  private static final BigDecimal HUNDRED = BigDecimal.valueOf(100);</span>
+
+  private Money() {
+  }
+
+  /**
+   * 解析并校验商品价格（REQ-002）：必须为大于 0、不超过 99999.99、最多两位小数的数字。
+   *
+   * @param text 用户输入
+   * @return 价格（两位小数）
+   * @throws BusinessException 输入不合法时，提示具体原因
+   */
+  public static BigDecimal parsePrice(String text) {
+<span class="fc bfc" id="L30" title="All 4 branches covered.">    if (text == null || text.isBlank()) {</span>
+<span class="fc" id="L31">      throw BusinessException.validation(&quot;价格不能为空&quot;);</span>
+    }
+<span class="fc" id="L33">    String value = text.trim();</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">    if (value.startsWith(&quot;-&quot;)) {</span>
+<span class="fc" id="L35">      throw BusinessException.validation(&quot;价格必须大于 0&quot;);</span>
+    }
+<span class="fc bfc" id="L37" title="All 2 branches covered.">    if (!NUMBER.matcher(value).matches()) {</span>
+<span class="fc" id="L38">      throw BusinessException.validation(&quot;价格只能填写数字，例如 45.50&quot;);</span>
+    }
+<span class="fc" id="L40">    BigDecimal price = new BigDecimal(value);</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">    if (price.scale() &gt; 2) {</span>
+<span class="fc" id="L42">      throw BusinessException.validation(&quot;价格最多保留两位小数&quot;);</span>
+    }
+<span class="fc bfc" id="L44" title="All 2 branches covered.">    if (price.signum() &lt;= 0) {</span>
+<span class="fc" id="L45">      throw BusinessException.validation(&quot;价格必须大于 0&quot;);</span>
+    }
+<span class="fc bfc" id="L47" title="All 2 branches covered.">    if (price.compareTo(MAX_PRICE) &gt; 0) {</span>
+<span class="fc" id="L48">      throw BusinessException.validation(&quot;价格不能超过 99999.99 元&quot;);</span>
+    }
+<span class="fc" id="L50">    return price.setScale(2, RoundingMode.UNNECESSARY);</span>
+  }
+
+  /**
+   * 解析查询条件中的价格上下限，空输入返回 null。
+   *
+   * @param text 用户输入
+   * @return 价格边界或 null
+   * @throws BusinessException 非数字、负数或超过最高价格时
+   */
+  public static BigDecimal parseBound(String text) {
+<span class="fc bfc" id="L61" title="All 4 branches covered.">    if (text == null || text.isBlank()) {</span>
+<span class="fc" id="L62">      return null;</span>
+    }
+<span class="fc" id="L64">    String value = text.trim();</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">    if (!NUMBER.matcher(value).matches()) {</span>
+<span class="fc" id="L66">      throw BusinessException.validation(&quot;价格区间输入不合法：请输入不小于 0 的数字&quot;);</span>
+    }
+<span class="fc" id="L68">    BigDecimal bound = new BigDecimal(value);</span>
+    // 超过最高价格的边界没有意义，而且换算成分时会超出 long 的范围
+<span class="fc bfc" id="L70" title="All 2 branches covered.">    if (bound.compareTo(MAX_PRICE) &gt; 0) {</span>
+<span class="fc" id="L71">      throw BusinessException.validation(&quot;价格区间不能超过 99999.99 元&quot;);</span>
+    }
+<span class="fc" id="L73">    return bound;</span>
+  }
+
+  /** 元转分。 */
+  public static long toCents(BigDecimal yuan) {
+<span class="fc" id="L78">    return yuan.multiply(HUNDRED).setScale(0, RoundingMode.HALF_UP).longValueExact();</span>
+  }
+
+  /** 分转元。 */
+  public static BigDecimal fromCents(long cents) {
+<span class="fc" id="L83">    return BigDecimal.valueOf(cents).divide(HUNDRED).setScale(2, RoundingMode.UNNECESSARY);</span>
+  }
+
+  /** 显示为 ¥95.00。 */
+  public static String format(BigDecimal yuan) {
+<span class="fc bfc" id="L88" title="All 2 branches covered.">    BigDecimal value = yuan == null ? BigDecimal.ZERO : yuan;</span>
+<span class="fc" id="L89">    return &quot;¥&quot; + value.setScale(2, RoundingMode.HALF_UP).toPlainString();</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

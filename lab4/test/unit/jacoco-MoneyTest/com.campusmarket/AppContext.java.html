@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AppContext.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket</a> &gt; <span class="el_source">AppContext.java</span></div><h1>AppContext.java</h1><pre class="source lang-java linenums">package com.campusmarket;
+
+import com.campusmarket.repository.Database;
+import com.campusmarket.repository.ItemRepository;
+import com.campusmarket.repository.LogRepository;
+import com.campusmarket.repository.ReportRepository;
+import com.campusmarket.repository.RequestRepository;
+import com.campusmarket.repository.ReservationRepository;
+import com.campusmarket.repository.UserRepository;
+import com.campusmarket.service.AuthService;
+import com.campusmarket.service.ItemService;
+import com.campusmarket.service.LogService;
+import com.campusmarket.service.PasswordHasher;
+import com.campusmarket.service.ReportService;
+import com.campusmarket.service.ReservationService;
+import com.campusmarket.service.StatsService;
+import java.time.Clock;
+
+/**
+ * 应用上下文：按组件图把数据库、仓库与各业务服务组装在一起。
+ */
+public final class AppContext implements AutoCloseable {
+
+  private final Database db;
+  private final Clock clock;
+  private final AuthService auth;
+  private final ItemService items;
+  private final ReservationService reservations;
+  private final ReportService reports;
+  private final StatsService stats;
+  private final LogService logs;
+
+<span class="nc" id="L33">  private AppContext(Database db, Clock clock) {</span>
+<span class="nc" id="L34">    this.db = db;</span>
+<span class="nc" id="L35">    this.clock = clock;</span>
+<span class="nc" id="L36">    final UserRepository userRepo = new UserRepository(db);</span>
+<span class="nc" id="L37">    final ItemRepository itemRepo = new ItemRepository(db);</span>
+<span class="nc" id="L38">    final ReservationRepository reservationRepo = new ReservationRepository(db);</span>
+<span class="nc" id="L39">    final RequestRepository requestRepo = new RequestRepository(db);</span>
+<span class="nc" id="L40">    this.logs = new LogService(new LogRepository(db), clock);</span>
+<span class="nc" id="L41">    this.auth = new AuthService(db, userRepo, logs, new PasswordHasher(), clock);</span>
+<span class="nc" id="L42">    this.items = new ItemService(db, itemRepo, requestRepo, logs, clock);</span>
+<span class="nc" id="L43">    this.reservations = new ReservationService(db, itemRepo, reservationRepo, userRepo,</span>
+        requestRepo, logs, clock);
+<span class="nc" id="L45">    this.reports = new ReportService(db, itemRepo, new ReportRepository(db), reservations, logs,</span>
+        clock);
+<span class="nc" id="L47">    this.stats = new StatsService(db, itemRepo, reservationRepo);</span>
+<span class="nc" id="L48">  }</span>
+
+  /**
+   * 打开数据库并组装全部服务。
+   *
+   * @param jdbcUrl 数据库地址
+   * @param clock 时钟，测试时可以传入固定或可调的时钟
+   * @return 应用上下文
+   */
+  public static AppContext open(String jdbcUrl, Clock clock) {
+<span class="nc" id="L58">    return new AppContext(Database.open(jdbcUrl), clock);</span>
+  }
+
+  /** 数据库。 */
+  public Database db() {
+<span class="nc" id="L63">    return db;</span>
+  }
+
+  /** 时钟。 */
+  public Clock clock() {
+<span class="nc" id="L68">    return clock;</span>
+  }
+
+  /** 认证服务。 */
+  public AuthService auth() {
+<span class="nc" id="L73">    return auth;</span>
+  }
+
+  /** 商品服务。 */
+  public ItemService items() {
+<span class="nc" id="L78">    return items;</span>
+  }
+
+  /** 预约服务。 */
+  public ReservationService reservations() {
+<span class="nc" id="L83">    return reservations;</span>
+  }
+
+  /** 举报服务。 */
+  public ReportService reports() {
+<span class="nc" id="L88">    return reports;</span>
+  }
+
+  /** 统计服务。 */
+  public StatsService stats() {
+<span class="nc" id="L93">    return stats;</span>
+  }
+
+  /** 日志服务。 */
+  public LogService logs() {
+<span class="nc" id="L98">    return logs;</span>
+  }
+
+  @Override
+  public void close() {
+<span class="nc" id="L103">    db.close();</span>
+<span class="nc" id="L104">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

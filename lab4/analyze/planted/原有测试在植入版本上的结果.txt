@@ -1,0 +1,19 @@
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.671 s <<< FAILURE! -- in com.campusmarket.DemoDataTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.campusmarket.model.ItemStatusTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.campusmarket.repository.DatabaseTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.456 s -- in com.campusmarket.service.AuthServiceTest
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.262 s -- in com.campusmarket.service.ItemServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.905 s -- in com.campusmarket.service.ReportServiceTest
+[ERROR] Tests run: 19, Failures: 2, Errors: 1, Skipped: 0, Time elapsed: 5.681 s <<< FAILURE! -- in com.campusmarket.service.ReservationServiceTest
+[ERROR] Tests run: 7, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 1.659 s <<< FAILURE! -- in com.campusmarket.service.StatsAndLogServiceTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.campusmarket.util.MoneyTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.campusmarket.util.TimesTest
+[ERROR]   ReservationServiceTest.confirmOnStalePageAfterTimeoutIsBlockedAndReleasePersists:250->TestSupport.assertBusiness:64 Unexpected exception type thrown, expected: <com.campusmarket.exception.BusinessException> but was: <java.lang.NullPointerException>
+[ERROR]   ReservationServiceTest.schedulerTickReleasesExpiredReservations:277 expected: <1> but was: <0>
+[ERROR]   DemoDataTest.seedsOnceAndProducesUsableAccounts:28 ? ArrayIndexOutOfBounds Index 1 out of bounds for length 1
+[ERROR]   ReservationServiceTest.reservationsExpireAfter48Hours:237 ? NullPointer Cannot invoke "com.campusmarket.model.User.nickname()" because "actor" is null
+[ERROR]   StatsAndLogServiceTest.dateRangeUsesCompletionDay:85 ? ArrayIndexOutOfBounds Index 1 out of bounds for length 1
+[ERROR]   StatsAndLogServiceTest.emptyRangeShowsZeroInsteadOfError:66 ? ArrayIndexOutOfBounds Index 1 out of bounds for length 1
+[ERROR]   StatsAndLogServiceTest.logQueryFilters:152 ? NullPointer Cannot invoke "com.campusmarket.model.User.nickname()" because "actor" is null
+[ERROR]   StatsAndLogServiceTest.platformStatsCountOnlyCompletedTrades:45 ? ArrayIndexOutOfBounds Index 1 out of bounds for length 1
+[ERROR] Tests run: 117, Failures: 2, Errors: 6, Skipped: 0

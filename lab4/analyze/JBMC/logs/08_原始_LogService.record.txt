@@ -1,0 +1,407 @@
+$ jbmc com.campusmarket.service.LogService --classpath E:/SELab/_build/lab4/original/target/classes --function com.campusmarket.service.LogService.record --disable-uncaught-exception-check --unwind 5
+JBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 windows
+Parsing ...
+Trying to load Java main class: com.campusmarket.service.LogService
+Found Java main class: com.campusmarket.service.LogService
+Converting
+stub class symbol java::java.lang.Object already exists
+Java: added 373 String or Class constant symbols
+Generating GOTO Program
+Running GOTO functions transformation passes
+Running with 16 object bits, 48 offset bits (default)
+Starting Bounded Model Checking
+Unwinding recursion java::com.campusmarket.model.Role.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.Role.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.Role.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.Role.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.Role.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.Role.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.Role.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.Role.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.model.LogType.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.util.Times.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.util.Times.<clinit_wrapper> iteration 1
+Unwinding recursion java::com.campusmarket.util.Times.<clinit_wrapper> iteration 1
+Runtime Symex: 0.099704s
+size of program expression: 3350 steps
+simple slicing removed 6 assignments
+Generated 203 VCC(s), 8 remaining after simplification
+Runtime Postprocess Equation: 0.0001884s
+Passing problem to string refinement loop with MiniSAT 2.2.1 without simplifier
+converting SSA
+Runtime Convert SSA: 0.0058414s
+Running string refinement loop with MiniSAT 2.2.1 without simplifier
+33288 variables, 30098 clauses
+SAT checker: instance is SATISFIABLE
+BV-Refinement: got SAT, and it simulates => SAT
+Total iterations: 1
+Runtime Solver: 0.0169614s
+Runtime decision procedure: 0.0229674s
+Running string refinement loop with MiniSAT 2.2.1 without simplifier
+33288 variables, 17394 clauses
+SAT checker: instance is SATISFIABLE
+BV-Refinement: got SAT, and it simulates => SAT
+Total iterations: 1
+Runtime Solver: 0.0009963s
+Runtime decision procedure: 0.0010255s
+Running string refinement loop with MiniSAT 2.2.1 without simplifier
+33288 variables, 17395 clauses
+SAT checker: instance is SATISFIABLE
+BV-Refinement: got SAT, and it simulates => SAT
+Total iterations: 1
+Runtime Solver: 0.0010425s
+Runtime decision procedure: 0.0010669s
+Running string refinement loop with MiniSAT 2.2.1 without simplifier
+33288 variables, 17396 clauses
+SAT checker: instance is SATISFIABLE
+BV-Refinement: got SAT, and it simulates => SAT
+Total iterations: 1
+Runtime Solver: 0.0011641s
+Runtime decision procedure: 0.0011901s
+Running string refinement loop with MiniSAT 2.2.1 without simplifier
+33288 variables, 16636 clauses
+SAT checker: instance is SATISFIABLE
+BV-Refinement: got SAT, and it simulates => SAT
+Total iterations: 1
+Runtime Solver: 0.0011091s
+Runtime decision procedure: 0.001139s
+Running string refinement loop with MiniSAT 2.2.1 without simplifier
+33288 variables, 16637 clauses
+SAT checker: instance is SATISFIABLE
+BV-Refinement: got SAT, and it simulates => SAT
+Total iterations: 1
+Runtime Solver: 0.0010625s
+Runtime decision procedure: 0.0010874s
+Running string refinement loop with MiniSAT 2.2.1 without simplifier
+33288 variables, 16637 clauses
+SAT checker: instance is SATISFIABLE
+BV-Refinement: got SAT, and it simulates => SAT
+Total iterations: 1
+Runtime Solver: 0.0011932s
+Runtime decision procedure: 0.001269s
+Running string refinement loop with MiniSAT 2.2.1 without simplifier
+33288 variables, 15379 clauses
+SAT checker inconsistent: instance is UNSATISFIABLE
+BV-Refinement: got UNSAT, and the proof passes => UNSAT
+Total iterations: 1
+Runtime Solver: 0.000166s
+Runtime decision procedure: 0.0001814s
+
+** Results:
+[array-create-negative-size.1] Array size should be >= 0: SUCCESS
+[array-create-negative-size.2] Array size should be >= 0: SUCCESS
+[array-create-negative-size.3] Array size should be >= 0: SUCCESS
+[array-create-negative-size.4] Array size should be >= 0: SUCCESS
+[array-create-negative-size.5] Array size should be >= 0: SUCCESS
+[array-create-negative-size.6] Array size should be >= 0: SUCCESS
+[array-create-negative-size.7] Array size should be >= 0: SUCCESS
+[array-create-negative-size.8] Array size should be >= 0: SUCCESS
+[array-create-negative-size.9] Array size should be >= 0: SUCCESS
+com/campusmarket/exception/DataAccessException.java function java::com.campusmarket.exception.DataAccessException.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V
+[java::com.campusmarket.exception.DataAccessException.<init>:(Ljava/lang/String;Ljava/lang/Throwable;)V.null-pointer-exception.1] line 17 Null pointer check: SUCCESS
+
+com/campusmarket/model/LogType.java function java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-create-negative-size.1] line 6 Array size should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.1] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.2] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.3] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.4] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.5] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.6] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.7] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.8] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.9] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.10] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.11] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.12] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.13] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.14] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.15] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.16] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-high.17] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.1] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.2] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.3] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.4] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.5] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.6] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.7] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.8] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.9] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.10] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.11] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.12] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.13] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.14] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.15] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.16] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.array-index-out-of-bounds-low.17] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.1] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.2] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.3] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.4] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.5] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.6] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.7] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.8] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.9] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.10] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.11] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.12] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.13] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.14] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.15] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.16] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.$values:()[Lcom/campusmarket/model/LogType;.null-pointer-exception.17] line 6 Null pointer check: SUCCESS
+
+com/campusmarket/model/LogType.java function java::com.campusmarket.model.LogType.<clinit>:()V
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.1] line 7 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.2] line 8 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.3] line 9 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.4] line 10 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.5] line 11 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.6] line 12 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.7] line 13 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.8] line 14 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.9] line 15 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.10] line 16 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.11] line 17 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.12] line 18 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.13] line 19 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.14] line 20 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.15] line 21 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.16] line 22 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<clinit>:()V.null-pointer-exception.17] line 23 Null pointer check: SUCCESS
+
+com/campusmarket/model/LogType.java function java::com.campusmarket.model.LogType.<init>:(Ljava/lang/String;ILjava/lang/String;)V
+[java::com.campusmarket.model.LogType.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.1] line 27 Null pointer check: SUCCESS
+[java::com.campusmarket.model.LogType.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.2] line 28 Null pointer check: SUCCESS
+
+com/campusmarket/model/OperationLog.java function java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V
+[java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V.null-pointer-exception.1] line 20 Null pointer check: SUCCESS
+[java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V.null-pointer-exception.2] line 20 Null pointer check: SUCCESS
+[java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V.null-pointer-exception.3] line 20 Null pointer check: SUCCESS
+[java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V.null-pointer-exception.4] line 20 Null pointer check: SUCCESS
+[java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V.null-pointer-exception.5] line 20 Null pointer check: SUCCESS
+[java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V.null-pointer-exception.6] line 20 Null pointer check: SUCCESS
+[java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V.null-pointer-exception.7] line 20 Null pointer check: SUCCESS
+[java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V.null-pointer-exception.8] line 20 Null pointer check: SUCCESS
+[java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V.null-pointer-exception.9] line 20 Null pointer check: SUCCESS
+[java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V.null-pointer-exception.10] line 20 Null pointer check: SUCCESS
+[java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V.null-pointer-exception.11] line 20 Null pointer check: SUCCESS
+[java::com.campusmarket.model.OperationLog.<init>:(JLjava/lang/Long;Ljava/lang/String;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/LocalDateTime;)V.null-pointer-exception.12] line 20 Null pointer check: SUCCESS
+
+com/campusmarket/model/OperationLog.java function java::com.campusmarket.model.OperationLog.fromStatus:()Ljava/lang/String;
+[java::com.campusmarket.model.OperationLog.fromStatus:()Ljava/lang/String;.null-pointer-exception.1] line 20 Null pointer check: SUCCESS
+
+com/campusmarket/model/OperationLog.java function java::com.campusmarket.model.OperationLog.itemId:()Ljava/lang/Long;
+[java::com.campusmarket.model.OperationLog.itemId:()Ljava/lang/Long;.null-pointer-exception.1] line 20 Null pointer check: SUCCESS
+
+com/campusmarket/model/OperationLog.java function java::com.campusmarket.model.OperationLog.operatorId:()Ljava/lang/Long;
+[java::com.campusmarket.model.OperationLog.operatorId:()Ljava/lang/Long;.null-pointer-exception.1] line 20 Null pointer check: SUCCESS
+
+com/campusmarket/model/OperationLog.java function java::com.campusmarket.model.OperationLog.operatorName:()Ljava/lang/String;
+[java::com.campusmarket.model.OperationLog.operatorName:()Ljava/lang/String;.null-pointer-exception.1] line 20 Null pointer check: SUCCESS
+
+com/campusmarket/model/OperationLog.java function java::com.campusmarket.model.OperationLog.reason:()Ljava/lang/String;
+[java::com.campusmarket.model.OperationLog.reason:()Ljava/lang/String;.null-pointer-exception.1] line 20 Null pointer check: SUCCESS
+
+com/campusmarket/model/OperationLog.java function java::com.campusmarket.model.OperationLog.targetId:()J
+[java::com.campusmarket.model.OperationLog.targetId:()J.null-pointer-exception.1] line 20 Null pointer check: SUCCESS
+
+com/campusmarket/model/OperationLog.java function java::com.campusmarket.model.OperationLog.targetType:()Ljava/lang/String;
+[java::com.campusmarket.model.OperationLog.targetType:()Ljava/lang/String;.null-pointer-exception.1] line 20 Null pointer check: SUCCESS
+
+com/campusmarket/model/OperationLog.java function java::com.campusmarket.model.OperationLog.time:()Ljava/time/LocalDateTime;
+[java::com.campusmarket.model.OperationLog.time:()Ljava/time/LocalDateTime;.null-pointer-exception.1] line 20 Null pointer check: SUCCESS
+
+com/campusmarket/model/OperationLog.java function java::com.campusmarket.model.OperationLog.toStatus:()Ljava/lang/String;
+[java::com.campusmarket.model.OperationLog.toStatus:()Ljava/lang/String;.null-pointer-exception.1] line 20 Null pointer check: SUCCESS
+
+com/campusmarket/model/OperationLog.java function java::com.campusmarket.model.OperationLog.type:()Lcom/campusmarket/model/LogType;
+[java::com.campusmarket.model.OperationLog.type:()Lcom/campusmarket/model/LogType;.null-pointer-exception.1] line 20 Null pointer check: SUCCESS
+
+com/campusmarket/model/Role.java function java::com.campusmarket.model.Role.$values:()[Lcom/campusmarket/model/Role;
+[java::com.campusmarket.model.Role.$values:()[Lcom/campusmarket/model/Role;.array-create-negative-size.1] line 6 Array size should be >= 0: SUCCESS
+[java::com.campusmarket.model.Role.$values:()[Lcom/campusmarket/model/Role;.array-index-out-of-bounds-high.1] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.Role.$values:()[Lcom/campusmarket/model/Role;.array-index-out-of-bounds-high.2] line 6 Array index should be < length: SUCCESS
+[java::com.campusmarket.model.Role.$values:()[Lcom/campusmarket/model/Role;.array-index-out-of-bounds-low.1] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.Role.$values:()[Lcom/campusmarket/model/Role;.array-index-out-of-bounds-low.2] line 6 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.model.Role.$values:()[Lcom/campusmarket/model/Role;.null-pointer-exception.1] line 6 Null pointer check: SUCCESS
+[java::com.campusmarket.model.Role.$values:()[Lcom/campusmarket/model/Role;.null-pointer-exception.2] line 6 Null pointer check: SUCCESS
+
+com/campusmarket/model/Role.java function java::com.campusmarket.model.Role.<clinit>:()V
+[java::com.campusmarket.model.Role.<clinit>:()V.null-pointer-exception.1] line 7 Null pointer check: SUCCESS
+[java::com.campusmarket.model.Role.<clinit>:()V.null-pointer-exception.2] line 8 Null pointer check: SUCCESS
+
+com/campusmarket/model/Role.java function java::com.campusmarket.model.Role.<init>:(Ljava/lang/String;ILjava/lang/String;)V
+[java::com.campusmarket.model.Role.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.1] line 12 Null pointer check: SUCCESS
+[java::com.campusmarket.model.Role.<init>:(Ljava/lang/String;ILjava/lang/String;)V.null-pointer-exception.2] line 13 Null pointer check: SUCCESS
+
+com/campusmarket/model/User.java function java::com.campusmarket.model.User.account:()Ljava/lang/String;
+[java::com.campusmarket.model.User.account:()Ljava/lang/String;.null-pointer-exception.1] line 16 Null pointer check: SUCCESS
+
+com/campusmarket/model/User.java function java::com.campusmarket.model.User.id:()J
+[java::com.campusmarket.model.User.id:()J.null-pointer-exception.1] line 16 Null pointer check: SUCCESS
+
+com/campusmarket/model/User.java function java::com.campusmarket.model.User.nickname:()Ljava/lang/String;
+[java::com.campusmarket.model.User.nickname:()Ljava/lang/String;.null-pointer-exception.1] line 16 Null pointer check: SUCCESS
+
+com/campusmarket/repository/Database.java function java::com.campusmarket.repository.Database.begin:()V
+[java::com.campusmarket.repository.Database.begin:()V.null-pointer-exception.1] line 112 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.begin:()V.null-pointer-exception.2] line 114 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.begin:()V.null-pointer-exception.3] line 114 Null pointer check: FAILURE
+[java::com.campusmarket.repository.Database.begin:()V.null-pointer-exception.4] line 116 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.begin:()V.null-pointer-exception.5] line 116 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.begin:()V.null-pointer-exception.6] line 119 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.begin:()V.null-pointer-exception.7] line 119 Null pointer check: SUCCESS
+
+com/campusmarket/repository/Database.java function java::com.campusmarket.repository.Database.end:(Z)V
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.1] line 123 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.2] line 123 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.3] line 124 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.4] line 129 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.5] line 129 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.6] line 131 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.7] line 131 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.11] line 134 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.12] line 134 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.8] line 137 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.9] line 137 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.13] line 137 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.14] line 137 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.10] line 140 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.15] line 140 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.end:(Z)V.null-pointer-exception.16] line 142 Null pointer check: SUCCESS
+
+com/campusmarket/repository/Database.java function java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;
+[java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;.null-pointer-exception.1] line 86 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;.null-pointer-exception.2] line 86 Null pointer check: FAILURE
+[java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;.null-pointer-exception.3] line 88 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;.null-pointer-exception.4] line 91 Null pointer check: FAILURE
+[java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;.null-pointer-exception.5] line 93 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;.null-pointer-exception.6] line 94 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;.null-pointer-exception.7] line 96 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;.null-pointer-exception.8] line 99 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;.null-pointer-exception.9] line 99 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;.null-pointer-exception.10] line 99 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;.null-pointer-exception.11] line 99 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.inTransaction:(Ljava/util/function/Supplier;)Ljava/lang/Object;.null-pointer-exception.12] line 100 Null pointer check: SUCCESS
+
+com/campusmarket/repository/Database.java function java::com.campusmarket.repository.Database.insert:(Ljava/lang/String;[Ljava/lang/Object;)J
+[java::com.campusmarket.repository.Database.insert:(Ljava/lang/String;[Ljava/lang/Object;)J.bad-dynamic-cast.1] line 166 Dynamic cast check: SUCCESS
+[java::com.campusmarket.repository.Database.insert:(Ljava/lang/String;[Ljava/lang/Object;)J.null-pointer-exception.1] line 166 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.Database.insert:(Ljava/lang/String;[Ljava/lang/Object;)J.null-pointer-exception.2] line 166 Null pointer check: SUCCESS
+
+com/campusmarket/repository/LogRepository.java function java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-create-negative-size.1] line 30 Array size should be >= 0: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.23] line 30 Null pointer check: FAILURE
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-high.1] line 33 Array index should be < length: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-high.2] line 33 Array index should be < length: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-high.3] line 33 Array index should be < length: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-high.4] line 33 Array index should be < length: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-low.1] line 33 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-low.2] line 33 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-low.3] line 33 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-low.4] line 33 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.1] line 33 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.2] line 33 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.3] line 33 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.4] line 33 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.5] line 33 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.6] line 33 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.7] line 33 Null pointer check: FAILURE
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.8] line 33 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.9] line 33 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.10] line 33 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-high.5] line 34 Array index should be < length: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-high.6] line 34 Array index should be < length: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-high.7] line 34 Array index should be < length: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-high.8] line 34 Array index should be < length: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-high.9] line 34 Array index should be < length: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-low.5] line 34 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-low.6] line 34 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-low.7] line 34 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-low.8] line 34 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-low.9] line 34 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.11] line 34 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.12] line 34 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.13] line 34 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.14] line 34 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.15] line 34 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.16] line 34 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.17] line 34 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.18] line 34 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.19] line 34 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.20] line 34 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-high.10] line 35 Array index should be < length: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.array-index-out-of-bounds-low.10] line 35 Array index should be >= 0: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.21] line 35 Null pointer check: SUCCESS
+[java::com.campusmarket.repository.LogRepository.insert:(Lcom/campusmarket/model/OperationLog;)J.null-pointer-exception.22] line 35 Null pointer check: SUCCESS
+
+com/campusmarket/service/LogService.java function java::com.campusmarket.service.LogService.record:(Lcom/campusmarket/model/User;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+[java::com.campusmarket.service.LogService.record:(Lcom/campusmarket/model/User;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V.null-pointer-exception.1] line 47 Null pointer check: SUCCESS
+[java::com.campusmarket.service.LogService.record:(Lcom/campusmarket/model/User;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V.null-pointer-exception.2] line 48 Null pointer check: SUCCESS
+[java::com.campusmarket.service.LogService.record:(Lcom/campusmarket/model/User;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V.null-pointer-exception.3] line 48 Null pointer check: SUCCESS
+[java::com.campusmarket.service.LogService.record:(Lcom/campusmarket/model/User;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V.null-pointer-exception.6] line 49 Null pointer check: SUCCESS
+[java::com.campusmarket.service.LogService.record:(Lcom/campusmarket/model/User;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V.null-pointer-exception.7] line 49 Null pointer check: FAILURE
+[java::com.campusmarket.service.LogService.record:(Lcom/campusmarket/model/User;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V.null-pointer-exception.4] line 50 Null pointer check: SUCCESS
+[java::com.campusmarket.service.LogService.record:(Lcom/campusmarket/model/User;Lcom/campusmarket/model/LogType;Ljava/lang/String;JLjava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V.null-pointer-exception.5] line 50 Null pointer check: SUCCESS
+
+com/campusmarket/util/Times.java function java::com.campusmarket.util.Times.format:(Ljava/time/LocalDateTime;)Ljava/lang/String;
+[java::com.campusmarket.util.Times.format:(Ljava/time/LocalDateTime;)Ljava/lang/String;.null-pointer-exception.1] line 23 Null pointer check: FAILURE
+
+** 7 of 207 failed (8 iterations)
+VERIFICATION FAILED

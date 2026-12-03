@@ -1,0 +1,110 @@
+{
+    "1": {
+        "CWE": "CWE-190",
+        "name": "价格区间没有上限，换算成分时溢出",
+        "File": "src/main/java/com/campusmarket/util/Money.java",
+        "Line": "73",
+        "At": "return yuan.multiply(HUNDRED).setScale(0, RoundingMode.HALF_UP).longValueExact();",
+        "来源": "原项目代码",
+        "说明": "parseBound 只检查格式，18 位以上的数字在 toCents 的 longValueExact 中抛 ArithmeticException，界面显示“系统繁忙”。Jazzer 也找到了。已修复。"
+    },
+    "2": {
+        "CWE": "CWE-248",
+        "name": "密码校验在部分哈希格式下抛异常",
+        "File": "src/main/java/com/campusmarket/service/PasswordHasher.java",
+        "Line": "15",
+        "At": "private static final Pattern FORMAT = Pattern.compile(\"^\\\\$2[aby]\\\\$(\\\\d{2})\\\\$.{53}$\");",
+        "来源": "原项目代码",
+        "说明": "FORMAT 接受 $2b$、$2y$、任意工作因子和任意字符，jBCrypt 0.4 会抛 IllegalArgumentException 或 ArrayIndexOutOfBoundsException，违反“格式不合法时返回 false”的约定。Jazzer 也找到了。已修复。"
+    },
+    "3": {
+        "CWE": "CWE-155",
+        "name": "日志查询的操作人条件没有转义通配符",
+        "File": "src/main/java/com/campusmarket/repository/LogRepository.java",
+        "Line": "58",
+        "At": "params.add(\"%\" + query.operator().trim() + \"%\");",
+        "来源": "原项目代码",
+        "说明": "操作人输入 _ 或 % 时匹配全部日志。已修复，复用 ItemRepository 的转义方式。"
+    },
+    "4": {
+        "CWE": "CWE-401",
+        "name": "过期会话不会被清理",
+        "File": "src/main/java/com/campusmarket/service/AuthService.java",
+        "Line": "107",
+        "At": "sessions.put(session.token(), session);",
+        "来源": "原项目代码",
+        "说明": "过期会话只在用同一凭证访问时才删除，sessions 只增不减。桌面程序中影响很小。已修复：登录时清理过期会话。"
+    },
+    "5": {
+        "CWE": "CWE-772",
+        "name": "设置参数失败时语句对象没有关闭",
+        "File": "src/main/java/com/campusmarket/repository/Database.java",
+        "Line": "218",
+        "At": "ps.setObject(i + 1, params[i]);",
+        "来源": "原项目代码",
+        "说明": "与 SpotBugs 的 OBL_UNSATISFIED_OBLIGATION_EXCEPTION_EDGE 是同一处。已修复。"
+    },
+    "6": {
+        "CWE": "CWE-835",
+        "name": "柱状图刻度计算可能死循环",
+        "File": "src/main/java/com/campusmarket/ui/admin/BarChart.java",
+        "Line": "121",
+        "At": "step *= 2;",
+        "来源": "原项目代码",
+        "说明": "value 大于 2^62 时 step 溢出，循环不结束。与 JBMC 的结果一致。已修复。"
+    },
+    "7": {
+        "CWE": "CWE-176",
+        "name": "toUpperCase 没有指定 Locale",
+        "File": "src/main/java/com/campusmarket/repository/SqlScript.java",
+        "Line": "30",
+        "At": "String upper = line.toUpperCase();",
+        "来源": "原项目代码",
+        "说明": "与 SpotBugs 的 DM_CONVERT_CASE 相同。当前脚本全是大写，暂时不会出错，属于潜在缺陷。已修复。"
+    },
+    "8": {
+        "CWE": "CWE-476",
+        "name": "先解引用再判空",
+        "File": "src/main/java/com/campusmarket/service/LogService.java",
+        "Line": "47",
+        "At": "String operatorName = actor.nickname() + \"（\" + actor.account() + \"）\";",
+        "来源": "植入缺陷 P1",
+        "说明": "超时释放时操作人为 null，空指针。"
+    },
+    "9": {
+        "CWE": "CWE-772",
+        "name": "语句和结果集没有关闭",
+        "File": "src/main/java/com/campusmarket/repository/Database.java",
+        "Line": "211",
+        "At": "ResultSet rs = prepare(sql, params, false).executeQuery();",
+        "来源": "植入缺陷 P2",
+        "说明": "每次统计查询泄漏一个 PreparedStatement。"
+    },
+    "10": {
+        "CWE": "CWE-369",
+        "name": "分页条数为 0 时除以 0",
+        "File": "src/main/java/com/campusmarket/model/ItemQuery.java",
+        "Line": "32",
+        "At": "size = size < 0 ? DEFAULT_SIZE : size;",
+        "来源": "植入缺陷 P3",
+        "说明": "size 为 0 不再替换为默认值，PageResult.totalPages 除以 0。"
+    },
+    "11": {
+        "CWE": "CWE-129",
+        "name": "默认数组长度不足导致越界",
+        "File": "src/main/java/com/campusmarket/service/StatsService.java",
+        "Line": "65",
+        "At": "long[] done = completed.getOrDefault(c, new long[] {0});",
+        "来源": "植入缺陷 P4",
+        "说明": "没有成交的分类访问 done[1] 越界。"
+    },
+    "12": {
+        "CWE": "CWE-190",
+        "name": "先做 int 乘法再转 long",
+        "File": "src/main/java/com/campusmarket/repository/ItemRepository.java",
+        "Line": "140",
+        "At": "pageParams.add((long) ((query.page() - 1) * query.size()));",
+        "来源": "植入缺陷 P5",
+        "说明": "页码很大时 OFFSET 溢出为负数。"
+    }
+}

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DemoData.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket</a> &gt; <span class="el_source">DemoData.java</span></div><h1>DemoData.java</h1><pre class="source lang-java linenums">package com.campusmarket;
+
+import com.campusmarket.model.Category;
+import com.campusmarket.model.Item;
+import com.campusmarket.model.ItemForm;
+import com.campusmarket.model.Reservation;
+import com.campusmarket.model.User;
+import com.campusmarket.repository.UserRepository;
+import java.util.List;
+
+/**
+ * 首次启动时写入的演示数据。所有数据都通过业务服务写入，因此也会产生完整的操作日志。
+ */
+public final class DemoData {
+
+  /** 演示管理员账号。 */
+  public static final String ADMIN_ACCOUNT = &quot;admin&quot;;
+  /** 演示管理员密码。 */
+  public static final String ADMIN_PASSWORD = &quot;Admin123&quot;;
+  /** 演示普通用户的统一密码。 */
+  public static final String USER_PASSWORD = &quot;abc123&quot;;
+
+  private DemoData() {
+  }
+
+  /**
+   * 数据库中没有任何用户时写入演示数据。
+   *
+   * @return 是否写入了数据
+   */
+  public static boolean seedIfEmpty(AppContext app) {
+<span class="nc bnc" id="L32" title="All 2 branches missed.">    if (new UserRepository(app.db()).count() &gt; 0) {</span>
+<span class="nc" id="L33">      return false;</span>
+    }
+<span class="nc" id="L35">    app.db().run(() -&gt; seed(app));</span>
+<span class="nc" id="L36">    return true;</span>
+  }
+
+  private static void seed(AppContext app) {
+<span class="nc" id="L40">    User admin = app.auth().createAdmin(ADMIN_ACCOUNT, &quot;平台管理员&quot;, ADMIN_PASSWORD);</span>
+<span class="nc" id="L41">    User lin = app.auth().register(&quot;251840001&quot;, &quot;林同学&quot;, USER_PASSWORD, &quot;微信 lin_2025&quot;);</span>
+<span class="nc" id="L42">    User wang = app.auth().register(&quot;251840002&quot;, &quot;王同学&quot;, USER_PASSWORD, &quot;微信 wang_shu&quot;);</span>
+<span class="nc" id="L43">    final User chen = app.auth().register(&quot;13800138003&quot;, &quot;陈同学&quot;, USER_PASSWORD, &quot;手机 13800138003&quot;);</span>
+<span class="nc" id="L44">    final User zhou = app.auth().register(&quot;251840004&quot;, &quot;周同学&quot;, USER_PASSWORD, &quot;微信 zhou_wh2005&quot;);</span>
+
+<span class="nc" id="L46">    final Item calculator = published(app, admin, lin, &quot;卡西欧 fx-991CN X 科学计算器&quot;, Category.DIGITAL,</span>
+        &quot;95&quot;, &quot;九成新&quot;, &quot;考研用过一年，功能完好，附原装保护壳。&quot;);
+<span class="nc" id="L48">    final Item headphone = published(app, admin, lin, &quot;索尼 WH-CH520 头戴蓝牙耳机&quot;, Category.DIGITAL,</span>
+        &quot;150&quot;, &quot;九五新&quot;, &quot;音质不错，续航 40 小时，因换新出。&quot;);
+<span class="nc" id="L50">    published(app, admin, lin, &quot;小米移动电源 20000mAh 快充版&quot;, Category.DIGITAL, &quot;60&quot;, &quot;八成新&quot;,</span>
+        &quot;支持双向快充，外壳有轻微划痕。&quot;);
+<span class="nc" id="L52">    published(app, admin, wang, &quot;罗技 M330 静音无线鼠标&quot;, Category.DIGITAL, &quot;50&quot;, &quot;九成新&quot;,</span>
+        &quot;静音按键，适合宿舍和图书馆使用。&quot;);
+<span class="nc" id="L54">    published(app, admin, wang, &quot;高等数学（同济第八版）上下册&quot;, Category.BOOKS, &quot;35&quot;, &quot;八成新&quot;,</span>
+        &quot;有少量笔记，不影响阅读。&quot;);
+<span class="nc" id="L56">    published(app, admin, wang, &quot;考研英语真题解析 2026 版&quot;, Category.BOOKS, &quot;28&quot;, &quot;九成新&quot;,</span>
+        &quot;只做了前三套，后面全新。&quot;);
+<span class="nc" id="L58">    final Item lamp = published(app, admin, chen, &quot;飞利浦 USB 护眼台灯（宿舍可用）&quot;, Category.DAILY,</span>
+        &quot;68&quot;, &quot;七成新&quot;, &quot;三档亮度可调，宿舍限电也能用。&quot;);
+<span class="nc" id="L60">    published(app, admin, chen, &quot;宿舍折叠小桌板&quot;, Category.DAILY, &quot;25&quot;, &quot;八成新&quot;,</span>
+        &quot;床上桌，可折叠，适合上铺。&quot;);
+<span class="nc" id="L62">    final Item basketball = published(app, admin, zhou, &quot;斯伯丁 7 号篮球&quot;, Category.SPORTS, &quot;60&quot;,</span>
+        &quot;八成新&quot;, &quot;室内外通用，手感好，气很足。&quot;);
+<span class="nc" id="L64">    published(app, admin, zhou, &quot;羽毛球拍双拍套装&quot;, Category.SPORTS, &quot;80&quot;, &quot;九成新&quot;,</span>
+        &quot;送一筒羽毛球，适合入门。&quot;);
+<span class="nc" id="L66">    published(app, admin, chen, &quot;优衣库摇粒绒外套 L 码&quot;, Category.CLOTHING, &quot;45&quot;, &quot;九成新&quot;,</span>
+        &quot;只穿过几次，已清洗。&quot;);
+<span class="nc" id="L68">    app.items().publish(lin, form(&quot;Kindle Paperwhite 4 带保护套&quot;, Category.DIGITAL, &quot;380&quot;,</span>
+        &quot;八成新&quot;, &quot;屏幕无划痕，电池健康。&quot;), null);
+<span class="nc" id="L70">    app.items().saveDraft(lin, form(&quot;二手显示器 24 寸&quot;, Category.DIGITAL, &quot;300&quot;, &quot;八成新&quot;,</span>
+        &quot;还在整理配件，稍后上架。&quot;), null);
+
+<span class="nc" id="L73">    app.reservations().reserve(chen, calculator.id(), calculator.version(), null);</span>
+<span class="nc" id="L74">    Reservation confirmed = app.reservations().reserve(zhou, headphone.id(),</span>
+<span class="nc" id="L75">        headphone.version(), null);</span>
+<span class="nc" id="L76">    app.reservations().confirm(lin, confirmed.id());</span>
+<span class="nc" id="L77">    Reservation done = app.reservations().reserve(lin, basketball.id(),</span>
+<span class="nc" id="L78">        basketball.version(), null);</span>
+<span class="nc" id="L79">    app.reservations().confirm(zhou, done.id());</span>
+<span class="nc" id="L80">    app.reservations().complete(lin, done.id());</span>
+<span class="nc" id="L81">    Reservation cancelled = app.reservations().reserve(wang, lamp.id(), lamp.version(), null);</span>
+<span class="nc" id="L82">    app.reservations().cancel(wang, cancelled.id());</span>
+<span class="nc" id="L83">    app.reports().submit(wang, lamp.id(), &quot;虚假信息&quot;, &quot;图片与实物不符，描述的亮度档位也不对。&quot;);</span>
+<span class="nc" id="L84">  }</span>
+
+  private static Item published(AppContext app, User admin, User seller, String title,
+      Category category, String price, String quality, String description) {
+<span class="nc" id="L88">    Item item = app.items().publish(seller, form(title, category, price, quality, description),</span>
+        null);
+<span class="nc" id="L90">    return app.items().review(admin, item.id(), true, &quot;&quot;, item.version());</span>
+  }
+
+  private static ItemForm form(String title, Category category, String price, String quality,
+      String description) {
+<span class="nc" id="L95">    return new ItemForm(title, category, price, quality, description, List.of());</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

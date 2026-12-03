@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LogPanel.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui.admin</a> &gt; <span class="el_source">LogPanel.java</span></div><h1>LogPanel.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui.admin;
+
+import com.campusmarket.exception.BusinessException;
+import com.campusmarket.model.LogQuery;
+import com.campusmarket.model.LogType;
+import com.campusmarket.model.OperationLog;
+import com.campusmarket.service.LogService;
+import com.campusmarket.ui.BeanTableModel.Column;
+import com.campusmarket.ui.TablePage;
+import com.campusmarket.ui.Theme;
+import com.campusmarket.ui.UiContext;
+import com.campusmarket.util.Times;
+import java.time.LocalDate;
+import java.util.List;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JTextField;
+
+/**
+ * 操作日志（界面 15）：按时间范围、操作人、操作类型、商品编号组合查询。日志只读。
+ */
+public class LogPanel extends TablePage&lt;OperationLog&gt; {
+
+  /** 菜单名称。 */
+  public static final String NAME = &quot;操作日志&quot;;
+
+  private static final long serialVersionUID = 1L;
+
+<span class="nc" id="L29">  private final JTextField fromField = new JTextField();</span>
+<span class="nc" id="L30">  private final JTextField toField = new JTextField();</span>
+<span class="nc" id="L31">  private final JTextField operatorField = new JTextField();</span>
+<span class="nc" id="L32">  private final JComboBox&lt;Object&gt; typeBox = new JComboBox&lt;&gt;();</span>
+<span class="nc" id="L33">  private final JTextField itemField = new JTextField();</span>
+
+  /** 创建页面。 */
+  public LogPanel(UiContext ui) {
+<span class="nc" id="L37">    super(ui, NAME, List.of(</span>
+<span class="nc" id="L38">        Column.of(&quot;时间&quot;, l -&gt; Times.fullText(l.time()), 140),</span>
+<span class="nc" id="L39">        Column.of(&quot;操作人&quot;, OperationLog::operatorName, 150),</span>
+<span class="nc" id="L40">        Column.of(&quot;操作类型&quot;, l -&gt; l.type().label(), 80),</span>
+<span class="nc" id="L41">        Column.of(&quot;对象&quot;, l -&gt; targetName(l.targetType()) + &quot; #&quot; + l.targetId(), 90),</span>
+<span class="nc bnc" id="L42" title="All 2 branches missed.">        Column.of(&quot;商品编号&quot;, l -&gt; l.itemId() == null ? &quot;&quot; : l.itemId(), 60),</span>
+<span class="nc" id="L43">        Column.of(&quot;状态变化&quot;, OperationLog::statusChange, 140),</span>
+<span class="nc bnc" id="L44" title="All 2 branches missed.">        Column.of(&quot;原因说明&quot;, l -&gt; l.reason() == null ? &quot;&quot; : l.reason(), 200)));</span>
+<span class="nc" id="L45">    typeBox.addItem(&quot;全部类型&quot;);</span>
+<span class="nc bnc" id="L46" title="All 2 branches missed.">    for (LogType type : LogType.values()) {</span>
+<span class="nc" id="L47">      typeBox.addItem(type);</span>
+    }
+<span class="nc" id="L49">    fromField.putClientProperty(&quot;JTextField.placeholderText&quot;, &quot;起始 yyyy-MM-dd&quot;);</span>
+<span class="nc" id="L50">    toField.putClientProperty(&quot;JTextField.placeholderText&quot;, &quot;截止 yyyy-MM-dd&quot;);</span>
+<span class="nc" id="L51">    operatorField.putClientProperty(&quot;JTextField.placeholderText&quot;, &quot;操作人&quot;);</span>
+<span class="nc" id="L52">    itemField.putClientProperty(&quot;JTextField.placeholderText&quot;, &quot;商品编号&quot;);</span>
+<span class="nc" id="L53">    JButton query = Theme.primaryButton(&quot;查询&quot;);</span>
+<span class="nc" id="L54">    query.addActionListener(e -&gt; refresh());</span>
+<span class="nc" id="L55">    addFilter(Theme.width(fromField, 120));</span>
+<span class="nc" id="L56">    addFilter(Theme.width(toField, 120));</span>
+<span class="nc" id="L57">    addFilter(Theme.width(operatorField, 100));</span>
+<span class="nc" id="L58">    addFilter(typeBox);</span>
+<span class="nc" id="L59">    addFilter(Theme.width(itemField, 80));</span>
+<span class="nc" id="L60">    addFilter(query);</span>
+<span class="nc" id="L61">  }</span>
+
+  @Override
+  protected List&lt;OperationLog&gt; load() {
+<span class="nc bnc" id="L65" title="All 2 branches missed.">    LogType type = typeBox.getSelectedItem() instanceof LogType t ? t : null;</span>
+<span class="nc" id="L66">    LogQuery query = new LogQuery(day(fromField.getText()), day(toField.getText()),</span>
+<span class="nc" id="L67">        operatorField.getText(), type, itemId(itemField.getText()));</span>
+<span class="nc" id="L68">    return ui.app().logs().query(ui.user(), query);</span>
+  }
+
+  @Override
+  public void refresh() {
+<span class="nc" id="L73">    super.refresh();</span>
+<span class="nc" id="L74">    setFooter(&quot;共 &quot; + model.getRowCount() + &quot; 条（最多显示 &quot; + LogService.QUERY_LIMIT</span>
+        + &quot; 条，按时间倒序）。日志由系统自动记录，不能修改或删除。&quot;);
+<span class="nc" id="L76">  }</span>
+
+  private static String targetName(String targetType) {
+<span class="nc bnc" id="L79" title="All 5 branches missed.">    return switch (targetType) {</span>
+<span class="nc" id="L80">      case &quot;ITEM&quot; -&gt; &quot;商品&quot;;</span>
+<span class="nc" id="L81">      case &quot;RESERVATION&quot; -&gt; &quot;预约&quot;;</span>
+<span class="nc" id="L82">      case &quot;REPORT&quot; -&gt; &quot;举报&quot;;</span>
+<span class="nc" id="L83">      case &quot;USER&quot; -&gt; &quot;用户&quot;;</span>
+<span class="nc" id="L84">      default -&gt; targetType;</span>
+    };
+  }
+
+  private static LocalDate day(String text) {
+    try {
+<span class="nc" id="L90">      return Times.parseDay(text);</span>
+<span class="nc" id="L91">    } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L92">      throw BusinessException.validation(&quot;日期格式不正确，请按 yyyy-MM-dd 填写&quot;);</span>
+    }
+  }
+
+  private static Long itemId(String text) {
+<span class="nc bnc" id="L97" title="All 4 branches missed.">    if (text == null || text.isBlank()) {</span>
+<span class="nc" id="L98">      return null;</span>
+    }
+    try {
+<span class="nc" id="L101">      return Long.parseLong(text.trim());</span>
+<span class="nc" id="L102">    } catch (NumberFormatException e) {</span>
+<span class="nc" id="L103">      throw BusinessException.validation(&quot;商品编号必须是数字&quot;);</span>
+    }
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,210 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.campusmarket:campus-market >-------------------
+[INFO] Building 校园二手交易平台 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (google-style) @ campus-market ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ campus-market ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ campus-market ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ campus-market ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ campus-market ---
+[INFO] Copying 10 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ campus-market ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 19 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ campus-market ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.campusmarket.fuzz.SearchPriceFuzzTest
+WARNING: A Java agent has been loaded dynamically (C:\Users\Catakiki\AppData\Local\Temp\byteBuddyAgent15346331813359528121.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+INFO: Loaded 773 hooks from com.code_intelligence.jazzer.runtime.TraceCmpHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.runtime.TraceDivHooks
+INFO: Loaded 2 hooks from com.code_intelligence.jazzer.runtime.TraceIndirHooks
+INFO: Loaded 4 hooks from com.code_intelligence.jazzer.runtime.NativeLibHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.runtime.JazzerApiHooks
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.BigDecimal
+INFO: Loaded 2 hooks from com.code_intelligence.jazzer.sanitizers.ClojureLangHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.sanitizers.Deserialization
+INFO: Loaded 24 hooks from com.code_intelligence.jazzer.sanitizers.ExpressionLanguageInjection
+INFO: Loaded 31 hooks from com.code_intelligence.jazzer.sanitizers.FilePathTraversal
+INFO: Loaded 70 hooks from com.code_intelligence.jazzer.sanitizers.LdapInjection
+INFO: Loaded 46 hooks from com.code_intelligence.jazzer.sanitizers.NamingContextLookup
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.OsCommandInjection
+INFO: Loaded 48 hooks from com.code_intelligence.jazzer.sanitizers.ReflectiveCall
+INFO: Loaded 8 hooks from com.code_intelligence.jazzer.sanitizers.RegexInjection
+INFO: Loaded 16 hooks from com.code_intelligence.jazzer.sanitizers.RegexRoadblocks
+INFO: Loaded 12 hooks from com.code_intelligence.jazzer.sanitizers.ScriptEngineInjection
+INFO: Loaded 3 hooks from com.code_intelligence.jazzer.sanitizers.ServerSideRequestForgery
+INFO: Loaded 43 hooks from com.code_intelligence.jazzer.sanitizers.SqlInjection
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.TemplateInjection
+INFO: Loaded 63 hooks from com.code_intelligence.jazzer.sanitizers.UnsafeSanitizer
+INFO: Loaded 6 hooks from com.code_intelligence.jazzer.sanitizers.XPathInjection
+INFO: Loaded 20 hooks from com.code_intelligence.jazzer.sanitizers.XmlParserSsrfGuidance
+INFO: Instrumented com.campusmarket.model.ReportStatus (took 60 ms, size +27%)
+INFO: Instrumented com.campusmarket.model.Report (took 20 ms, size +5%)
+INFO: Instrumented com.campusmarket.model.CancelType (took 9 ms, size +25%)
+INFO: Instrumented com.campusmarket.service.ReservationService$1 (took 4 ms, size +15%)
+INFO: Instrumented com.campusmarket.model.ReservationStatus (took 9 ms, size +25%)
+INFO: Instrumented com.campusmarket.model.Reservation (took 23 ms, size +8%)
+INFO: Instrumented com.campusmarket.model.Item (took 14 ms, size +4%)
+INFO: Instrumented com.campusmarket.service.ItemService$ValidForm (took 7 ms, size +6%)
+INFO: Instrumented com.campusmarket.util.Money (took 7 ms, size +42%)
+INFO: Instrumented com.campusmarket.model.ItemForm (took 6 ms, size +6%)
+INFO: Instrumented com.campusmarket.model.Category (took 5 ms, size +27%)
+INFO: Instrumented com.campusmarket.model.OperationLog (took 10 ms, size +6%)
+INFO: Instrumented com.campusmarket.model.LogType (took 6 ms, size +20%)
+INFO: Instrumented com.campusmarket.service.Guards (took 7 ms, size +17%)
+INFO: Instrumented com.campusmarket.util.Times (took 6 ms, size +15%)
+INFO: Instrumented com.campusmarket.model.Role (took 4 ms, size +31%)
+INFO: Instrumented org.mindrot.jbcrypt.BCrypt (took 19 ms, size +8%)
+INFO: Instrumented com.campusmarket.model.User (took 8 ms, size +7%)
+INFO: Instrumented com.campusmarket.repository.Database$RowMapper (took 1 ms, size +0%)
+INFO: Instrumented com.campusmarket.DemoData (took 7 ms, size +6%)
+INFO: New number of coverage counters: 1024
+INFO: Instrumented com.campusmarket.service.StatsService (took 6 ms, size +13%)
+INFO: Instrumented com.campusmarket.repository.ReportRepository (took 7 ms, size +8%)
+INFO: Instrumented com.campusmarket.service.ReportService (took 17 ms, size +11%)
+INFO: Instrumented com.campusmarket.service.ReservationService (took 21 ms, size +9%)
+INFO: Instrumented com.campusmarket.service.IdempotencyGuard (took 2 ms, size +17%)
+INFO: Instrumented com.campusmarket.model.ItemStatus (took 6 ms, size +32%)
+INFO: Instrumented com.campusmarket.service.ItemService (took 15 ms, size +9%)
+INFO: Instrumented com.campusmarket.service.PasswordHasher (took 4 ms, size +30%)
+INFO: New number of coverage counters: 2048
+INFO: Instrumented com.campusmarket.service.AuthService (took 10 ms, size +13%)
+INFO: Instrumented com.campusmarket.repository.LogRepository (took 5 ms, size +10%)
+INFO: Instrumented com.campusmarket.service.LogService (took 3 ms, size +9%)
+INFO: Instrumented com.campusmarket.repository.RequestRepository (took 2 ms, size +5%)
+INFO: Instrumented com.campusmarket.repository.ReservationRepository (took 11 ms, size +7%)
+INFO: Instrumented com.campusmarket.repository.ItemRepository (took 14 ms, size +8%)
+INFO: Instrumented com.campusmarket.repository.UserRepository (took 5 ms, size +4%)
+INFO: Instrumented com.campusmarket.repository.SqlScript (took 2 ms, size +73%)
+INFO: Instrumented com.campusmarket.repository.Database$UniqueViolationException (took 1 ms, size +14%)
+INFO: Instrumented com.campusmarket.exception.DataAccessException (took 1 ms, size +17%)
+INFO: Instrumented com.campusmarket.repository.Database (took 15 ms, size +17%)
+INFO: Instrumented com.campusmarket.AppContext (took 8 ms, size +5%)
+INFO: Instrumented com.campusmarket.exception.BusinessException (took 5 ms, size +10%)
+INFO: Instrumented com.campusmarket.fuzz.SearchPriceFuzzTest (took 4 ms, size +10%)
+WARN: JUnit arguments of type(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl with value(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl@363f6148 can not be serialized as fuzzing inputs. Skipped.
+INFO: Instrumented com.campusmarket.model.ItemQuery (took 57 ms, size +9%)
+INFO: Instrumented com.campusmarket.model.ItemQuery$Sort (took 30 ms, size +26%)
+INFO: Instrumented com.campusmarket.repository.ItemRepository$1 (took 4 ms, size +14%)
+INFO: Instrumented com.campusmarket.model.PageResult (took 35 ms, size +11%)
+WARN: JUnit arguments of type(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl with value(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl@7927bd9f can not be serialized as fuzzing inputs. Skipped.
+INFO: Instrumented com.campusmarket.exception.ErrorCode (took 10 ms, size +26%)
+WARN: JUnit arguments of type(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl with value(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl@407cf41 can not be serialized as fuzzing inputs. Skipped.
+WARN: JUnit arguments of type(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl with value(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl@3546d80f can not be serialized as fuzzing inputs. Skipped.
+WARN: JUnit arguments of type(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl with value(s) com.code_intelligence.jazzer.driver.FuzzedDataProviderImpl@1a2e2935 can not be serialized as fuzzing inputs. Skipped.
+INFO: found LLVMFuzzerCustomMutator (00007FF8B9E43530). Disabling -len_control by default.
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 893886059
+INFO: Loaded 3 modules   (2048 inline 8-bit counters): 512 [000001A4FC015040, 000001A4FC015240), 512 [000001A4FC015240, 000001A4FC015440), 1024 [000001A4FC015440, 000001A4FC015840), 
+INFO: Loaded 3 PC tables (2048 PCs): 512 [000001A481147850,000001A481149850), 512 [000001A481145840,000001A481147840), 1024 [000001A484C3EC90,000001A484C42C90), 
+INFO:        0 files found in \\?\E:\SELab\lab4\project\.cifuzz-corpus\com.campusmarket.fuzz.SearchPriceFuzzTest\searchByPriceRange
+INFO:        4 files found in E:\SELab\lab4\project\target\test-classes\com\campusmarket\fuzz\SearchPriceFuzzTestInputs\searchByPriceRange
+INFO:        0 files found in C:\Users\Catakiki\AppData\Local\Temp\jazzer-java-seeds17405943310548893450
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 4 min: 18b max: 20b total: 77b rss: 997Mb
+#5	INITED cov: 15 ft: 17 corp: 2/37b exec/s: 0 rss: 997Mb
+#11	REDUCE cov: 15 ft: 17 corp: 2/35b lim: 19 exec/s: 0 rss: 997Mb L: 17/18 MS: 2 EraseBytes-Custom-
+#17	NEW    cov: 15 ft: 19 corp: 3/50b lim: 19 exec/s: 0 rss: 997Mb L: 15/18 MS: 2 EraseBytes-Custom-
+#18	NEW    cov: 17 ft: 21 corp: 4/68b lim: 19 exec/s: 0 rss: 997Mb L: 18/18 MS: 2 ChangeBinInt-Custom-
+#21	NEW    cov: 17 ft: 23 corp: 5/75b lim: 19 exec/s: 0 rss: 997Mb L: 7/18 MS: 6 EraseBytes-Custom-ChangeBit-Custom-EraseBytes-Custom-
+#28	REDUCE cov: 17 ft: 23 corp: 5/72b lim: 19 exec/s: 0 rss: 997Mb L: 14/18 MS: 4 ShuffleBytes-Custom-EraseBytes-Custom-
+#30	NEW    cov: 115 ft: 121 corp: 6/81b lim: 19 exec/s: 0 rss: 997Mb L: 9/18 MS: 4 InsertByte-Custom-InsertByte-Custom-
+#34	NEW    cov: 122 ft: 130 corp: 7/89b lim: 19 exec/s: 0 rss: 997Mb L: 8/18 MS: 8 ChangeBit-Custom-ChangeByte-Custom-EraseBytes-Custom-CMP-Custom- DE: "\000\000\000\000\000\000\000\000"-
+#44	REDUCE cov: 122 ft: 130 corp: 7/88b lim: 19 exec/s: 0 rss: 997Mb L: 14/18 MS: 10 ShuffleBytes-Custom-InsertRepeatedBytes-Custom-PersAutoDict-Custom-CMP-Custom-EraseBytes-Custom- DE: "\000\000\000\000\000\000\000\000"-"\377\005"-
+#51	REDUCE cov: 122 ft: 130 corp: 7/81b lim: 19 exec/s: 0 rss: 997Mb L: 11/18 MS: 4 ChangeByte-Custom-EraseBytes-Custom-
+#56	NEW    cov: 140 ft: 150 corp: 8/100b lim: 19 exec/s: 0 rss: 997Mb L: 19/19 MS: 10 CopyPart-Custom-ShuffleBytes-Custom-CopyPart-Custom-InsertRepeatedBytes-Custom-CrossOver-Custom-
+#62	REDUCE cov: 140 ft: 150 corp: 8/99b lim: 19 exec/s: 0 rss: 997Mb L: 6/19 MS: 2 EraseBytes-Custom-
+#82	REDUCE cov: 140 ft: 150 corp: 8/90b lim: 19 exec/s: 0 rss: 997Mb L: 10/18 MS: 10 ChangeByte-Custom-ChangeByte-Custom-ChangeByte-Custom-ChangeBinInt-Custom-EraseBytes-Custom-
+#94	NEW    cov: 140 ft: 152 corp: 9/93b lim: 19 exec/s: 0 rss: 997Mb L: 3/18 MS: 4 ShuffleBytes-Custom-CrossOver-Custom-
+#108	REDUCE cov: 140 ft: 152 corp: 9/89b lim: 19 exec/s: 0 rss: 997Mb L: 7/18 MS: 8 ChangeBit-Custom-InsertByte-Custom-CopyPart-Custom-EraseBytes-Custom-
+#110	REDUCE cov: 140 ft: 152 corp: 9/88b lim: 19 exec/s: 0 rss: 997Mb L: 13/18 MS: 4 InsertRepeatedBytes-Custom-EraseBytes-Custom-
+#129	REDUCE cov: 142 ft: 158 corp: 10/105b lim: 19 exec/s: 0 rss: 997Mb L: 17/18 MS: 8 ChangeBit-Custom-PersAutoDict-Custom-ChangeByte-Custom-InsertByte-Custom- DE: "\377\005"-
+#135	NEW    cov: 142 ft: 160 corp: 11/107b lim: 19 exec/s: 0 rss: 997Mb L: 2/18 MS: 2 EraseBytes-Custom-
+#139	NEW    cov: 142 ft: 180 corp: 12/110b lim: 19 exec/s: 0 rss: 997Mb L: 3/18 MS: 8 PersAutoDict-Custom-ShuffleBytes-Custom-CopyPart-Custom-ShuffleBytes-Custom- DE: "\377\005"-
+#141	NEW    cov: 142 ft: 182 corp: 13/114b lim: 19 exec/s: 0 rss: 997Mb L: 4/18 MS: 4 ChangeBinInt-Custom-InsertByte-Custom-
+#163	NEW    cov: 142 ft: 184 corp: 14/115b lim: 19 exec/s: 0 rss: 997Mb L: 1/18 MS: 4 EraseBytes-Custom-EraseBytes-Custom-
+#175	NEW    cov: 144 ft: 193 corp: 15/129b lim: 19 exec/s: 0 rss: 997Mb L: 14/18 MS: 4 CrossOver-Custom-InsertByte-Custom-
+#184	REDUCE cov: 144 ft: 193 corp: 15/128b lim: 19 exec/s: 0 rss: 997Mb L: 5/18 MS: 8 CrossOver-Custom-InsertByte-Custom-ShuffleBytes-Custom-InsertByte-Custom-
+INFO: using inputs from: \\?\E:\SELab\lab4\project\.cifuzz-corpus\com.campusmarket.fuzz.SearchPriceFuzzTest\searchByPriceRange
+INFO: using inputs from: E:\SELab\lab4\project\target\test-classes\com\campusmarket\fuzz\SearchPriceFuzzTestInputs\searchByPriceRange
+INFO: using inputs from: C:\Users\Catakiki\AppData\Local\Temp\jazzer-java-seeds17405943310548893450
+#215	NEW    cov: 144 ft: 211 corp: 16/131b lim: 19 exec/s: 0 rss: 997Mb L: 3/18 MS: 2 ChangeBinInt-Custom-
+#248	NEW    cov: 144 ft: 229 corp: 17/134b lim: 19 exec/s: 0 rss: 997Mb L: 3/18 MS: 6 ShuffleBytes-Custom-EraseBytes-Custom-InsertByte-Custom-
+#249	REDUCE cov: 144 ft: 229 corp: 17/133b lim: 19 exec/s: 0 rss: 997Mb L: 12/18 MS: 2 EraseBytes-Custom-
+#278	REDUCE cov: 144 ft: 229 corp: 17/123b lim: 19 exec/s: 0 rss: 997Mb L: 4/18 MS: 8 ShuffleBytes-Custom-ChangeBit-Custom-EraseBytes-Custom-EraseBytes-Custom-
+#311	REDUCE cov: 144 ft: 229 corp: 17/117b lim: 19 exec/s: 0 rss: 997Mb L: 8/18 MS: 6 ChangeByte-Custom-ChangeBit-Custom-EraseBytes-Custom-
+#343	REDUCE cov: 144 ft: 229 corp: 17/115b lim: 19 exec/s: 0 rss: 997Mb L: 7/18 MS: 4 PersAutoDict-Custom-EraseBytes-Custom- DE: "\377\005"-
+#350	REDUCE cov: 144 ft: 229 corp: 17/112b lim: 19 exec/s: 0 rss: 997Mb L: 5/18 MS: 4 ChangeBinInt-Custom-EraseBytes-Custom-
+#396	REDUCE cov: 144 ft: 229 corp: 17/111b lim: 19 exec/s: 0 rss: 997Mb L: 6/18 MS: 2 EraseBytes-Custom-
+#397	REDUCE cov: 144 ft: 229 corp: 17/105b lim: 19 exec/s: 0 rss: 997Mb L: 11/18 MS: 2 EraseBytes-Custom-
+#475	REDUCE cov: 144 ft: 229 corp: 17/104b lim: 19 exec/s: 0 rss: 997Mb L: 17/17 MS: 6 ChangeByte-Custom-ShuffleBytes-Custom-EraseBytes-Custom-
+#491	REDUCE cov: 144 ft: 229 corp: 17/99b lim: 19 exec/s: 0 rss: 997Mb L: 5/17 MS: 2 EraseBytes-Custom-
+#592	REDUCE cov: 144 ft: 229 corp: 17/98b lim: 19 exec/s: 0 rss: 997Mb L: 4/17 MS: 2 EraseBytes-Custom-
+#618	REDUCE cov: 144 ft: 229 corp: 17/97b lim: 19 exec/s: 0 rss: 997Mb L: 3/17 MS: 2 EraseBytes-Custom-
+#639	REDUCE cov: 144 ft: 229 corp: 17/96b lim: 19 exec/s: 0 rss: 997Mb L: 2/17 MS: 2 EraseBytes-Custom-
+#785	NEW    cov: 144 ft: 249 corp: 18/99b lim: 19 exec/s: 0 rss: 997Mb L: 3/17 MS: 2 ChangeByte-Custom-
+#835	REDUCE cov: 144 ft: 249 corp: 18/97b lim: 19 exec/s: 0 rss: 997Mb L: 5/17 MS: 10 CopyPart-Custom-PersAutoDict-Custom-ChangeByte-Custom-ShuffleBytes-Custom-EraseBytes-Custom- DE: "\377\005"-
+#908	REDUCE cov: 144 ft: 249 corp: 18/96b lim: 19 exec/s: 0 rss: 997Mb L: 10/17 MS: 6 ShuffleBytes-Custom-InsertRepeatedBytes-Custom-EraseBytes-Custom-
+#931	REDUCE cov: 144 ft: 249 corp: 18/93b lim: 19 exec/s: 0 rss: 997Mb L: 2/17 MS: 6 EraseBytes-Custom-ShuffleBytes-Custom-EraseBytes-Custom-
+#937	REDUCE cov: 144 ft: 249 corp: 18/92b lim: 19 exec/s: 0 rss: 997Mb L: 11/17 MS: 2 EraseBytes-Custom-
+#1069	REDUCE cov: 144 ft: 249 corp: 18/90b lim: 19 exec/s: 0 rss: 997Mb L: 9/17 MS: 4 CMP-Custom-EraseBytes-Custom- DE: "\000\000\000\000\000\000\000\000"-
+#1140	REDUCE cov: 144 ft: 249 corp: 18/89b lim: 19 exec/s: 0 rss: 997Mb L: 4/17 MS: 2 EraseBytes-Custom-
+#1417	REDUCE cov: 144 ft: 249 corp: 18/87b lim: 19 exec/s: 0 rss: 997Mb L: 4/17 MS: 4 ChangeBinInt-Custom-EraseBytes-Custom-
+#1653	REDUCE cov: 144 ft: 249 corp: 18/86b lim: 19 exec/s: 0 rss: 997Mb L: 3/17 MS: 2 EraseBytes-Custom-
+#1719	REDUCE cov: 144 ft: 249 corp: 18/85b lim: 19 exec/s: 0 rss: 997Mb L: 1/17 MS: 2 EraseBytes-Custom-
+#1766	REDUCE cov: 144 ft: 249 corp: 18/81b lim: 19 exec/s: 0 rss: 997Mb L: 6/17 MS: 4 ChangeBinInt-Custom-EraseBytes-Custom-
+#1844	REDUCE cov: 144 ft: 249 corp: 18/79b lim: 19 exec/s: 0 rss: 997Mb L: 2/17 MS: 6 CMP-Custom-EraseBytes-Custom-ChangeBit-Custom- DE: "\004\000\000\000"-
+#2032	REDUCE cov: 144 ft: 249 corp: 18/77b lim: 19 exec/s: 0 rss: 997Mb L: 4/17 MS: 6 PersAutoDict-Custom-InsertByte-Custom-EraseBytes-Custom- DE: "\377\005"-
+#2253	REDUCE cov: 144 ft: 249 corp: 18/76b lim: 19 exec/s: 0 rss: 997Mb L: 3/17 MS: 2 EraseBytes-Custom-
+#3922	REDUCE cov: 144 ft: 251 corp: 19/110b lim: 35 exec/s: 0 rss: 997Mb L: 34/34 MS: 8 ChangeByte-Custom-InsertByte-Custom-EraseBytes-Custom-InsertRepeatedBytes-Custom-
+#13650	NEW    cov: 144 ft: 253 corp: 20/241b lim: 131 exec/s: 13650 rss: 1004Mb L: 131/131 MS: 2 InsertRepeatedBytes-Custom-
+#13864	REDUCE cov: 144 ft: 253 corp: 20/240b lim: 131 exec/s: 13864 rss: 1004Mb L: 130/130 MS: 8 ChangeByte-Custom-EraseBytes-Custom-ChangeBit-Custom-InsertRepeatedBytes-Custom-
+#17613	REDUCE cov: 144 ft: 253 corp: 20/239b lim: 166 exec/s: 17613 rss: 1004Mb L: 3/130 MS: 8 EraseBytes-Custom-CopyPart-Custom-ChangeBit-Custom-ChangeBinInt-Custom-
+#24734	REDUCE cov: 144 ft: 253 corp: 20/238b lim: 236 exec/s: 24734 rss: 1004Mb L: 33/130 MS: 2 EraseBytes-Custom-
+#32768	pulse  cov: 144 ft: 253 corp: 20/238b lim: 313 exec/s: 16384 rss: 1004Mb
+#65536	pulse  cov: 144 ft: 253 corp: 20/238b lim: 639 exec/s: 21845 rss: 1004Mb
+#77083	REDUCE cov: 144 ft: 253 corp: 20/237b lim: 756 exec/s: 19270 rss: 1004Mb L: 129/129 MS: 4 ChangeBinInt-Custom-EraseBytes-Custom-
+#131072	pulse  cov: 144 ft: 253 corp: 20/237b lim: 1286 exec/s: 18724 rss: 1004Mb
+#262144	pulse  cov: 144 ft: 253 corp: 20/237b lim: 2595 exec/s: 20164 rss: 1004Mb
+#524288	pulse  cov: 144 ft: 253 corp: 20/237b lim: 4096 exec/s: 20164 rss: 1004Mb
+#1048576	pulse  cov: 144 ft: 253 corp: 20/237b lim: 4096 exec/s: 20164 rss: 1004Mb
+#1226768	DONE   cov: 144 ft: 253 corp: 20/237b lim: 4096 exec/s: 20110 rss: 1004Mb
+###### Recommended dictionary. ######
+"\000\000\000\000\000\000\000\000" # Uses: 27486
+"\377\005" # Uses: 39813
+"\004\000\000\000" # Uses: 32215
+###### End of recommended dictionary. ######
+Done 1226768 runs in 61 second(s)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 64.70 s -- in com.campusmarket.fuzz.SearchPriceFuzzTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:08 min
+[INFO] Finished at: 2026-12-03T15:16:15+08:00
+[INFO] ------------------------------------------------------------------------

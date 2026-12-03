@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TablePage.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui</a> &gt; <span class="el_source">TablePage.java</span></div><h1>TablePage.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui;
+
+import java.awt.BorderLayout;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Consumer;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTable;
+
+/**
+ * “标题 + 筛选 + 表格 + 操作按钮”形式页面的公共骨架。
+ *
+ * @param &lt;T&gt; 表格行数据类型
+ */
+public abstract class TablePage&lt;T&gt; extends JPanel implements Refreshable {
+
+  private static final long serialVersionUID = 1L;
+
+  /** 界面上下文。 */
+  protected final transient UiContext ui;
+  /** 表格模型。 */
+  protected final BeanTableModel&lt;T&gt; model;
+  /** 表格。 */
+  protected final JTable table;
+<span class="nc" id="L29">  private final JPanel filters = Theme.row(8);</span>
+<span class="nc" id="L30">  private final JPanel actions = Theme.row(8);</span>
+<span class="nc" id="L31">  private final JLabel footer = Theme.muted(&quot; &quot;);</span>
+
+  /**
+   * 创建页面骨架。
+   *
+   * @param ui 界面上下文
+   * @param title 页面标题
+   * @param columns 表格列
+   */
+  protected TablePage(UiContext ui, String title, List&lt;BeanTableModel.Column&lt;T&gt;&gt; columns) {
+<span class="nc" id="L41">    super(new BorderLayout(0, 12));</span>
+<span class="nc" id="L42">    this.ui = ui;</span>
+<span class="nc" id="L43">    this.model = new BeanTableModel&lt;&gt;(columns);</span>
+<span class="nc" id="L44">    this.table = Tables.create(model);</span>
+<span class="nc" id="L45">    setBackground(Theme.CARD);</span>
+<span class="nc" id="L46">    setBorder(Theme.cardBorder(20));</span>
+
+<span class="nc" id="L48">    JPanel head = new JPanel(new BorderLayout());</span>
+<span class="nc" id="L49">    head.setOpaque(false);</span>
+<span class="nc" id="L50">    head.add(Theme.title(title), BorderLayout.WEST);</span>
+<span class="nc" id="L51">    head.add(filters, BorderLayout.EAST);</span>
+<span class="nc" id="L52">    add(head, BorderLayout.NORTH);</span>
+<span class="nc" id="L53">    add(Tables.scroll(table), BorderLayout.CENTER);</span>
+
+<span class="nc" id="L55">    JPanel bottom = new JPanel(new BorderLayout());</span>
+<span class="nc" id="L56">    bottom.setOpaque(false);</span>
+<span class="nc" id="L57">    bottom.setBorder(BorderFactory.createEmptyBorder(4, 0, 0, 0));</span>
+<span class="nc" id="L58">    bottom.add(footer, BorderLayout.WEST);</span>
+<span class="nc" id="L59">    bottom.add(actions, BorderLayout.EAST);</span>
+<span class="nc" id="L60">    add(bottom, BorderLayout.SOUTH);</span>
+<span class="nc" id="L61">  }</span>
+
+  /** 在标题右侧添加筛选控件。 */
+  protected void addFilter(JComponent component) {
+<span class="nc" id="L65">    filters.add(component);</span>
+<span class="nc" id="L66">  }</span>
+
+  /** 在表格下方添加操作按钮。 */
+  protected void addAction(JButton button) {
+<span class="nc" id="L70">    actions.add(button);</span>
+<span class="nc" id="L71">  }</span>
+
+  /** 设置表格左下角的说明文字。 */
+  protected void setFooter(String text) {
+<span class="nc bnc" id="L75" title="All 4 branches missed.">    footer.setText(text == null || text.isEmpty() ? &quot; &quot; : text);</span>
+<span class="nc" id="L76">  }</span>
+
+  /** 加载表格数据。 */
+  protected abstract List&lt;T&gt; load();
+
+  @Override
+  public void refresh() {
+<span class="nc" id="L83">    Dialogs.attempt(this, () -&gt; {</span>
+<span class="nc" id="L84">      List&lt;T&gt; rows = load();</span>
+<span class="nc" id="L85">      model.setRows(rows);</span>
+<span class="nc" id="L86">      setFooter(&quot;共 &quot; + rows.size() + &quot; 条&quot;);</span>
+<span class="nc" id="L87">    });</span>
+<span class="nc" id="L88">  }</span>
+
+  /** 当前选中行；未选中时提示用户。 */
+  protected Optional&lt;T&gt; selected() {
+<span class="nc" id="L92">    Optional&lt;T&gt; row = Tables.selected(table, model);</span>
+<span class="nc bnc" id="L93" title="All 2 branches missed.">    if (row.isEmpty()) {</span>
+<span class="nc" id="L94">      Dialogs.info(this, &quot;请先在表格中选择一行。&quot;);</span>
+    }
+<span class="nc" id="L96">    return row;</span>
+  }
+
+  /** 对选中行执行操作，成功后刷新表格。 */
+  protected void act(Consumer&lt;T&gt; action) {
+<span class="nc" id="L101">    selected().ifPresent(row -&gt; {</span>
+<span class="nc" id="L102">      Dialogs.attempt(this, () -&gt; action.accept(row));</span>
+<span class="nc" id="L103">      refresh();</span>
+<span class="nc" id="L104">    });</span>
+<span class="nc" id="L105">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

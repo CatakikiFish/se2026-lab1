@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ExpiryScheduler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.service</a> &gt; <span class="el_source">ExpiryScheduler.java</span></div><h1>ExpiryScheduler.java</h1><pre class="source lang-java linenums">package com.campusmarket.service;
+
+import java.time.Duration;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.function.IntConsumer;
+
+/**
+ * 超时释放定时任务：定期调用 {@link ReservationService#releaseExpired()}。
+ */
+public class ExpiryScheduler implements AutoCloseable {
+
+  private final ReservationService reservations;
+  private final Duration period;
+  private final IntConsumer onReleased;
+  private ScheduledExecutorService executor;
+
+  /**
+   * 创建定时任务。
+   *
+   * @param reservations 预约服务
+   * @param period 检查间隔
+   * @param onReleased 释放了预约时的回调（参数为释放条数），可用于刷新界面
+   */
+  public ExpiryScheduler(ReservationService reservations, Duration period,
+<span class="nc" id="L27">      IntConsumer onReleased) {</span>
+<span class="nc" id="L28">    this.reservations = reservations;</span>
+<span class="nc" id="L29">    this.period = period;</span>
+<span class="nc" id="L30">    this.onReleased = onReleased;</span>
+<span class="nc" id="L31">  }</span>
+
+  /** 启动任务，启动时立即执行一次。 */
+  public synchronized void start() {
+<span class="nc bnc" id="L35" title="All 2 branches missed.">    if (executor != null) {</span>
+<span class="nc" id="L36">      return;</span>
+    }
+<span class="nc" id="L38">    executor = Executors.newSingleThreadScheduledExecutor(runnable -&gt; {</span>
+<span class="nc" id="L39">      Thread thread = new Thread(runnable, &quot;reservation-expiry&quot;);</span>
+<span class="nc" id="L40">      thread.setDaemon(true);</span>
+<span class="nc" id="L41">      return thread;</span>
+    });
+<span class="nc" id="L43">    executor.scheduleAtFixedRate(this::tick, 0, period.toMillis(), TimeUnit.MILLISECONDS);</span>
+<span class="nc" id="L44">  }</span>
+
+  /** 执行一次检查，异常不会中断后续调度。 */
+  void tick() {
+    try {
+<span class="nc" id="L49">      int released = reservations.releaseExpired();</span>
+<span class="nc bnc" id="L50" title="All 4 branches missed.">      if (released &gt; 0 &amp;&amp; onReleased != null) {</span>
+<span class="nc" id="L51">        onReleased.accept(released);</span>
+      }
+<span class="nc" id="L53">    } catch (RuntimeException e) {</span>
+<span class="nc" id="L54">      System.err.println(&quot;超时释放任务执行失败：&quot; + e.getMessage());</span>
+<span class="nc" id="L55">    }</span>
+<span class="nc" id="L56">  }</span>
+
+  @Override
+  public synchronized void close() {
+<span class="nc bnc" id="L60" title="All 2 branches missed.">    if (executor != null) {</span>
+<span class="nc" id="L61">      executor.shutdownNow();</span>
+<span class="nc" id="L62">      executor = null;</span>
+    }
+<span class="nc" id="L64">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

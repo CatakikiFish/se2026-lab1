@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BusinessException.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.exception</a> &gt; <span class="el_source">BusinessException.java</span></div><h1>BusinessException.java</h1><pre class="source lang-java linenums">package com.campusmarket.exception;
+
+/**
+ * 业务异常。message 一律是可以直接展示给用户的中文提示。
+ */
+public class BusinessException extends RuntimeException {
+
+  private static final long serialVersionUID = 1L;
+
+  private final ErrorCode code;
+
+  /**
+   * 创建业务异常。
+   *
+   * @param code 错误类型
+   * @param message 中文提示
+   */
+  public BusinessException(ErrorCode code, String message) {
+<span class="fc" id="L19">    super(message);</span>
+<span class="fc" id="L20">    this.code = code;</span>
+<span class="fc" id="L21">  }</span>
+
+  /** 返回错误类型。 */
+  public ErrorCode code() {
+<span class="fc" id="L25">    return code;</span>
+  }
+
+  /** 输入校验失败。 */
+  public static BusinessException validation(String message) {
+<span class="fc" id="L30">    return new BusinessException(ErrorCode.VALIDATION, message);</span>
+  }
+
+  /** 无权操作。 */
+  public static BusinessException forbidden(String message) {
+<span class="nc" id="L35">    return new BusinessException(ErrorCode.FORBIDDEN, message);</span>
+  }
+
+  /** 数据不存在。 */
+  public static BusinessException notFound(String message) {
+<span class="nc" id="L40">    return new BusinessException(ErrorCode.NOT_FOUND, message);</span>
+  }
+
+  /** 业务冲突，例如商品已被他人预约。 */
+  public static BusinessException conflict(String message) {
+<span class="nc" id="L45">    return new BusinessException(ErrorCode.CONFLICT, message);</span>
+  }
+
+  /** 页面数据过期，需要刷新后重试。 */
+  public static BusinessException stale(String message) {
+<span class="nc" id="L50">    return new BusinessException(ErrorCode.STALE_STATE, message);</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

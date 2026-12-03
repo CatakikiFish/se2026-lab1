@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MainFrame.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui</a> &gt; <span class="el_source">MainFrame.java</span></div><h1>MainFrame.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui;
+
+import com.campusmarket.AppContext;
+import com.campusmarket.model.User;
+import com.campusmarket.service.Session;
+import com.campusmarket.ui.admin.LogPanel;
+import com.campusmarket.ui.admin.PlatformStatsPanel;
+import com.campusmarket.ui.admin.ReportHandlePanel;
+import com.campusmarket.ui.admin.ReviewPanel;
+import com.campusmarket.ui.user.AccountPanel;
+import com.campusmarket.ui.user.ItemEditorDialog;
+import com.campusmarket.ui.user.MarketPanel;
+import com.campusmarket.ui.user.MyItemsPanel;
+import com.campusmarket.ui.user.MyReservationsPanel;
+import com.campusmarket.ui.user.ReceivedReservationsPanel;
+import com.campusmarket.ui.user.UserStatsPanel;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Window;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JToggleButton;
+import javax.swing.SwingConstants;
+import javax.swing.WindowConstants;
+
+/**
+ * 登录后的主窗口：顶部导航 + 页面区域。普通用户看到“逛市场 / 个人中心”，管理员看到“管理后台”。
+ */
+public class MainFrame extends JFrame implements UiContext {
+
+  private static final long serialVersionUID = 1L;
+
+  /** 页面名称：逛市场。 */
+  public static final String MARKET = &quot;逛市场&quot;;
+  /** 页面名称：个人中心。 */
+  public static final String CENTER = &quot;个人中心&quot;;
+  /** 页面名称：管理后台。 */
+  public static final String ADMIN = &quot;管理后台&quot;;
+
+  private final transient AppContext app;
+  private final transient Session session;
+  private final transient Runnable onLogout;
+<span class="nc" id="L53">  private final CardLayout cards = new CardLayout();</span>
+<span class="nc" id="L54">  private final JPanel body = new JPanel(cards);</span>
+<span class="nc" id="L55">  private final Map&lt;String, JComponent&gt; pages = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L56">  private final Map&lt;String, JToggleButton&gt; navButtons = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L57">  private final ButtonGroup navGroup = new ButtonGroup();</span>
+  private String currentPage;
+
+  /**
+   * 创建主窗口。
+   *
+   * @param app 应用上下文
+   * @param session 登录会话
+   * @param onLogout 退出登录或会话失效后的回调
+   */
+  public MainFrame(AppContext app, Session session, Runnable onLogout) {
+<span class="nc" id="L68">    super(&quot;校园二手交易平台&quot;);</span>
+<span class="nc" id="L69">    this.app = app;</span>
+<span class="nc" id="L70">    this.session = session;</span>
+<span class="nc" id="L71">    this.onLogout = onLogout;</span>
+<span class="nc" id="L72">    setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);</span>
+<span class="nc" id="L73">    setMinimumSize(new Dimension(1100, 700));</span>
+<span class="nc" id="L74">    setSize(1280, 820);</span>
+<span class="nc" id="L75">    setLocationRelativeTo(null);</span>
+
+<span class="nc" id="L77">    JPanel root = new JPanel(new BorderLayout());</span>
+<span class="nc" id="L78">    root.setBackground(Theme.BACKGROUND);</span>
+<span class="nc" id="L79">    body.setOpaque(false);</span>
+<span class="nc" id="L80">    buildPages(session.user());</span>
+<span class="nc" id="L81">    root.add(buildHeader(session.user()), BorderLayout.NORTH);</span>
+<span class="nc" id="L82">    root.add(body, BorderLayout.CENTER);</span>
+<span class="nc" id="L83">    setContentPane(root);</span>
+<span class="nc" id="L84">    showPage(pages.keySet().iterator().next());</span>
+<span class="nc" id="L85">  }</span>
+
+  private void buildPages(User user) {
+<span class="nc bnc" id="L88" title="All 2 branches missed.">    if (user.isAdmin()) {</span>
+<span class="nc" id="L89">      SideNavPage admin = new SideNavPage();</span>
+<span class="nc" id="L90">      admin.addGroup(&quot;内容治理&quot;);</span>
+<span class="nc" id="L91">      admin.addPage(ReviewPanel.NAME, new ReviewPanel(this));</span>
+<span class="nc" id="L92">      admin.addPage(ReportHandlePanel.NAME, new ReportHandlePanel(this));</span>
+<span class="nc" id="L93">      admin.addGroup(&quot;数据&quot;);</span>
+<span class="nc" id="L94">      admin.addPage(PlatformStatsPanel.NAME, new PlatformStatsPanel(this));</span>
+<span class="nc" id="L95">      admin.addPage(LogPanel.NAME, new LogPanel(this));</span>
+<span class="nc" id="L96">      addPage(ADMIN, admin);</span>
+<span class="nc" id="L97">      return;</span>
+    }
+<span class="nc" id="L99">    addPage(MARKET, new MarketPanel(this));</span>
+<span class="nc" id="L100">    SideNavPage center = new SideNavPage();</span>
+<span class="nc" id="L101">    center.addGroup(&quot;卖家&quot;);</span>
+<span class="nc" id="L102">    center.addPage(MyItemsPanel.NAME, new MyItemsPanel(this));</span>
+<span class="nc" id="L103">    center.addPage(ReceivedReservationsPanel.NAME, new ReceivedReservationsPanel(this));</span>
+<span class="nc" id="L104">    center.addGroup(&quot;买家&quot;);</span>
+<span class="nc" id="L105">    center.addPage(MyReservationsPanel.NAME, new MyReservationsPanel(this));</span>
+<span class="nc" id="L106">    center.addGroup(&quot;其他&quot;);</span>
+<span class="nc" id="L107">    center.addPage(UserStatsPanel.NAME, new UserStatsPanel(this));</span>
+<span class="nc" id="L108">    center.addPage(AccountPanel.NAME, new AccountPanel(this));</span>
+<span class="nc" id="L109">    addPage(CENTER, center);</span>
+<span class="nc" id="L110">  }</span>
+
+  private void addPage(String name, JComponent page) {
+<span class="nc" id="L113">    pages.put(name, page);</span>
+<span class="nc" id="L114">    body.add(page, name);</span>
+<span class="nc" id="L115">  }</span>
+
+  private JPanel buildHeader(User user) {
+<span class="nc" id="L118">    JPanel header = new JPanel(new BorderLayout());</span>
+<span class="nc" id="L119">    header.setBackground(Color.WHITE);</span>
+<span class="nc" id="L120">    header.setBorder(BorderFactory.createCompoundBorder(</span>
+<span class="nc" id="L121">        BorderFactory.createMatteBorder(0, 0, 1, 0, Theme.BORDER),</span>
+<span class="nc" id="L122">        BorderFactory.createEmptyBorder(8, 24, 8, 24)));</span>
+
+<span class="nc" id="L124">    JLabel logo = new JLabel(&quot;&lt;html&gt;&lt;span style='color:#303133'&gt;校园&lt;/span&gt;&quot;</span>
+        + &quot;&lt;span style='color:#409EFF'&gt;二手&lt;/span&gt;&lt;/html&gt;&quot;);
+<span class="nc" id="L126">    logo.setFont(Theme.font(Font.BOLD, 22f));</span>
+<span class="nc" id="L127">    logo.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 32));</span>
+<span class="nc" id="L128">    JPanel left = Theme.row(4, logo);</span>
+<span class="nc bnc" id="L129" title="All 2 branches missed.">    for (String name : pages.keySet()) {</span>
+<span class="nc" id="L130">      JToggleButton nav = new JToggleButton(name);</span>
+<span class="nc" id="L131">      nav.setFont(Theme.font(Font.PLAIN, 15f));</span>
+<span class="nc" id="L132">      nav.putClientProperty(&quot;FlatLaf.style&quot;, &quot;borderWidth: 0; focusWidth: 0;&quot;</span>
+          + &quot; background: #FFFFFF; selectedBackground: #FFFFFF; selectedForeground: #409EFF;&quot;
+          + &quot; margin: 6,14,6,14&quot;);
+<span class="nc" id="L135">      nav.addActionListener(e -&gt; showPage(name));</span>
+<span class="nc" id="L136">      navGroup.add(nav);</span>
+<span class="nc" id="L137">      navButtons.put(name, nav);</span>
+<span class="nc" id="L138">      left.add(nav);</span>
+<span class="nc" id="L139">    }</span>
+
+<span class="nc" id="L141">    JPanel right = Theme.row(10);</span>
+<span class="nc bnc" id="L142" title="All 2 branches missed.">    if (!user.isAdmin()) {</span>
+<span class="nc" id="L143">      JButton publish = Theme.primaryButton(&quot;+ 发布闲置&quot;);</span>
+<span class="nc" id="L144">      publish.addActionListener(e -&gt; {</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">        if (ItemEditorDialog.create(this).showDialog()) {</span>
+<span class="nc" id="L146">          refreshAll();</span>
+        }
+<span class="nc" id="L148">      });</span>
+<span class="nc" id="L149">      right.add(publish);</span>
+    }
+<span class="nc" id="L151">    JLabel avatar = new JLabel(user.nickname().substring(0, 1), SwingConstants.CENTER);</span>
+<span class="nc" id="L152">    avatar.setOpaque(true);</span>
+<span class="nc" id="L153">    avatar.setBackground(Theme.PRIMARY_LIGHT);</span>
+<span class="nc" id="L154">    avatar.setForeground(Theme.PRIMARY);</span>
+<span class="nc" id="L155">    avatar.setFont(Theme.font(Font.BOLD, 14f));</span>
+<span class="nc" id="L156">    avatar.setPreferredSize(new Dimension(32, 32));</span>
+<span class="nc" id="L157">    avatar.putClientProperty(&quot;FlatLaf.style&quot;, &quot;arc: 999&quot;);</span>
+<span class="nc bnc" id="L158" title="All 2 branches missed.">    JLabel name = new JLabel(user.nickname() + (user.isAdmin() ? &quot;（管理员）&quot; : &quot;&quot;));</span>
+<span class="nc" id="L159">    JButton logout = Theme.linkButton(&quot;退出&quot;);</span>
+<span class="nc" id="L160">    logout.addActionListener(e -&gt; logout());</span>
+<span class="nc" id="L161">    right.add(avatar);</span>
+<span class="nc" id="L162">    right.add(name);</span>
+<span class="nc" id="L163">    right.add(logout);</span>
+
+<span class="nc" id="L165">    header.add(left, BorderLayout.WEST);</span>
+<span class="nc" id="L166">    header.add(right, BorderLayout.EAST);</span>
+<span class="nc" id="L167">    return header;</span>
+  }
+
+  /** 切换顶部页面。 */
+  public void showPage(String name) {
+<span class="nc" id="L172">    currentPage = name;</span>
+<span class="nc" id="L173">    navButtons.get(name).setSelected(true);</span>
+<span class="nc" id="L174">    cards.show(body, name);</span>
+<span class="nc bnc" id="L175" title="All 2 branches missed.">    if (pages.get(name) instanceof Refreshable page) {</span>
+<span class="nc" id="L176">      page.refresh();</span>
+    }
+<span class="nc" id="L178">  }</span>
+
+  /** 切换到“个人中心”或“管理后台”的某个子页面。 */
+  public void showSubPage(String top, String sub) {
+<span class="nc" id="L182">    showPage(top);</span>
+<span class="nc bnc" id="L183" title="All 2 branches missed.">    if (pages.get(top) instanceof SideNavPage nav) {</span>
+<span class="nc" id="L184">      nav.show(sub);</span>
+    }
+<span class="nc" id="L186">  }</span>
+
+  private void logout() {
+<span class="nc" id="L189">    app.auth().logout(session.token());</span>
+<span class="nc" id="L190">    dispose();</span>
+<span class="nc" id="L191">    onLogout.run();</span>
+<span class="nc" id="L192">  }</span>
+
+  @Override
+  public AppContext app() {
+<span class="nc" id="L196">    return app;</span>
+  }
+
+  @Override
+  public User user() {
+<span class="nc" id="L201">    return app.auth().authenticate(session.token());</span>
+  }
+
+  @Override
+  public void refreshAll() {
+<span class="nc bnc" id="L206" title="All 4 branches missed.">    if (currentPage != null &amp;&amp; pages.get(currentPage) instanceof Refreshable page) {</span>
+<span class="nc" id="L207">      page.refresh();</span>
+    }
+<span class="nc" id="L209">  }</span>
+
+  @Override
+  public Window window() {
+<span class="nc" id="L213">    return this;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

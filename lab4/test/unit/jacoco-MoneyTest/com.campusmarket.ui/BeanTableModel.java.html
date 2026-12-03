@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BeanTableModel.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.ui</a> &gt; <span class="el_source">BeanTableModel.java</span></div><h1>BeanTableModel.java</h1><pre class="source lang-java linenums">package com.campusmarket.ui;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Function;
+import javax.swing.table.AbstractTableModel;
+
+/**
+ * 通用表格模型：每一列由列名和取值函数定义，避免为每种数据单独写一个表格模型。
+ *
+ * @param &lt;T&gt; 行数据类型
+ */
+public class BeanTableModel&lt;T&gt; extends AbstractTableModel {
+
+  private static final long serialVersionUID = 1L;
+
+  private final transient List&lt;Column&lt;T&gt;&gt; columns;
+<span class="nc" id="L19">  private transient List&lt;T&gt; rows = new ArrayList&lt;&gt;();</span>
+
+  /** 用列定义创建表格模型。 */
+<span class="nc" id="L22">  public BeanTableModel(List&lt;Column&lt;T&gt;&gt; columns) {</span>
+<span class="nc" id="L23">    this.columns = List.copyOf(columns);</span>
+<span class="nc" id="L24">  }</span>
+
+  /** 替换全部数据。 */
+  public void setRows(List&lt;T&gt; newRows) {
+<span class="nc" id="L28">    rows = new ArrayList&lt;&gt;(newRows);</span>
+<span class="nc" id="L29">    fireTableDataChanged();</span>
+<span class="nc" id="L30">  }</span>
+
+  /** 返回某一行的数据。 */
+  public T rowAt(int modelRow) {
+<span class="nc" id="L34">    return rows.get(modelRow);</span>
+  }
+
+  /** 返回全部数据。 */
+  public List&lt;T&gt; rows() {
+<span class="nc" id="L39">    return List.copyOf(rows);</span>
+  }
+
+  /** 列定义。 */
+  public List&lt;Column&lt;T&gt;&gt; columns() {
+<span class="nc" id="L44">    return columns;</span>
+  }
+
+  /** 按视图行号取数据，行号无效时返回空。 */
+  public Optional&lt;T&gt; safeRowAt(int modelRow) {
+<span class="nc bnc" id="L49" title="All 4 branches missed.">    return modelRow &gt;= 0 &amp;&amp; modelRow &lt; rows.size() ? Optional.of(rows.get(modelRow))</span>
+<span class="nc" id="L50">        : Optional.empty();</span>
+  }
+
+  @Override
+  public int getRowCount() {
+<span class="nc" id="L55">    return rows.size();</span>
+  }
+
+  @Override
+  public int getColumnCount() {
+<span class="nc" id="L60">    return columns.size();</span>
+  }
+
+  @Override
+  public String getColumnName(int column) {
+<span class="nc" id="L65">    return columns.get(column).name();</span>
+  }
+
+  @Override
+  public Object getValueAt(int rowIndex, int columnIndex) {
+<span class="nc" id="L70">    return columns.get(columnIndex).getter().apply(rows.get(rowIndex));</span>
+  }
+
+  /**
+   * 列定义。
+   *
+   * @param name 列名
+   * @param getter 取值函数
+   * @param width 首选宽度，0 表示自适应
+   * @param &lt;T&gt; 行数据类型
+   */
+<span class="nc" id="L81">  public record Column&lt;T&gt;(String name, Function&lt;T, Object&gt; getter, int width) {</span>
+
+    /** 创建自适应宽度的列。 */
+    public static &lt;T&gt; Column&lt;T&gt; of(String name, Function&lt;T, Object&gt; getter) {
+<span class="nc" id="L85">      return new Column&lt;&gt;(name, getter, 0);</span>
+    }
+
+    /** 创建指定宽度的列。 */
+    public static &lt;T&gt; Column&lt;T&gt; of(String name, Function&lt;T, Object&gt; getter, int width) {
+<span class="nc" id="L90">      return new Column&lt;&gt;(name, getter, width);</span>
+    }
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

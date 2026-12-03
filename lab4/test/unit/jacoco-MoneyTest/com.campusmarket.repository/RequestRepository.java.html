@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RequestRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">校园二手交易平台</a> &gt; <a href="index.source.html" class="el_package">com.campusmarket.repository</a> &gt; <span class="el_source">RequestRepository.java</span></div><h1>RequestRepository.java</h1><pre class="source lang-java linenums">package com.campusmarket.repository;
+
+import com.campusmarket.util.Times;
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+/**
+ * 请求幂等记录：保存 Request-Id 与第一次执行结果的对应关系。
+ */
+public class RequestRepository {
+
+  private final Database db;
+
+  /** 创建幂等记录仓库。 */
+<span class="nc" id="L15">  public RequestRepository(Database db) {</span>
+<span class="nc" id="L16">    this.db = db;</span>
+<span class="nc" id="L17">  }</span>
+
+  /**
+   * 查找同一用户、同一动作下该请求编号第一次执行的结果。
+   *
+   * @return 第一次执行得到的对象编号
+   */
+  public Optional&lt;Long&gt; findResult(String requestId, long userId, String action) {
+<span class="nc" id="L25">    return db.queryOne(&quot;SELECT result_id FROM request_records WHERE request_id = ?&quot;</span>
+<span class="nc" id="L26">        + &quot; AND user_id = ? AND action = ?&quot;, rs -&gt; rs.getLong(1), requestId, userId, action);</span>
+  }
+
+  /** 记录请求结果。 */
+  public void save(String requestId, long userId, String action, long resultId,
+      LocalDateTime now) {
+<span class="nc" id="L32">    db.update(&quot;INSERT INTO request_records (request_id, user_id, action, result_id, created_at)&quot;</span>
+<span class="nc" id="L33">        + &quot; VALUES (?, ?, ?, ?, ?)&quot;, requestId, userId, action, resultId, Times.format(now));</span>
+<span class="nc" id="L34">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

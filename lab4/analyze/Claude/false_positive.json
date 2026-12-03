@@ -1,0 +1,47 @@
+{
+    "1": {
+        "CWE": "CWE-89",
+        "name": "查询语句由字符串拼接，可能 SQL 注入",
+        "File": "src/main/java/com/campusmarket/repository/ItemRepository.java",
+        "Line": "110",
+        "At": "where.append(query.statuses().stream().map(s -> \"?\").collect(Collectors.joining(\", \")));",
+        "来源": "原项目代码",
+        "说明": "拼进 SQL 的只有 ? 占位符和固定的列名、排序语句，用户输入都是参数绑定。模型看到 StringBuilder 拼 SQL 就怀疑注入，没有继续追踪参数来源。"
+    },
+    "2": {
+        "CWE": "CWE-362",
+        "name": "确认预约拆成两个事务，存在竞争",
+        "File": "src/main/java/com/campusmarket/service/ReservationService.java",
+        "Line": "128",
+        "At": "if (reservations.markConfirmed(reservationId, now)",
+        "来源": "原项目代码",
+        "说明": "第二个事务的 markConfirmed 带有 status = WAITING 条件，预约已被释放时更新失败并提示刷新；Database 的锁保证事务不会交错。模型没有把条件更新当作并发保护。"
+    },
+    "3": {
+        "CWE": "CWE-369",
+        "name": "totalPages 可能除以 0",
+        "File": "src/main/java/com/campusmarket/model/PageResult.java",
+        "Line": "23",
+        "At": "return (int) Math.max(1, (total + size - 1) / size);",
+        "来源": "原项目代码",
+        "说明": "size 来自 ItemQuery，构造时已规范化为正数。模型只看了 PageResult 本身。"
+    },
+    "4": {
+        "CWE": "CWE-362",
+        "name": "authenticate 与 logout 竞争",
+        "File": "src/main/java/com/campusmarket/service/AuthService.java",
+        "Line": "128",
+        "At": "sessions.put(token, new Session(token, user, now.plus(SESSION_TTL)));",
+        "来源": "原项目代码",
+        "说明": "两个方法都只在 Swing 事件线程调用，不存在并发。模型不知道界面层的线程模型。"
+    },
+    "5": {
+        "CWE": "CWE-841",
+        "name": "违规下架绕过了状态机检查",
+        "File": "src/main/java/com/campusmarket/service/ReportService.java",
+        "Line": "114",
+        "At": "if (!items.transit(itemId, item.status(), ItemStatus.OFF_SHELF, null, now())) {",
+        "来源": "原项目代码",
+        "说明": "商品被举报后卖家修改进入待审核，管理员处理举报时出现“待审核到已下架”，状态图中没有这条边。但违规商品不论处于什么状态都应该能下架，属于需求允许的行为。模型不了解业务规则。"
+    }
+}
