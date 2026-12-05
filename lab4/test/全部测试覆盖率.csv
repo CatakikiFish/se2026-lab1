@@ -3,7 +3,7 @@ GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_
 校园二手交易平台,com.campusmarket.service,ItemService,10,636,9,57,4,110,9,50,0,24
 校园二手交易平台,com.campusmarket.service,IdempotencyGuard,0,47,1,5,0,12,1,4,0,2
 校园二手交易平台,com.campusmarket.service,Guards,2,72,1,15,0,22,1,14,0,7
-校园二手交易平台,com.campusmarket.service,ExpiryScheduler,44,31,5,3,12,12,6,3,2,3
+校园二手交易平台,com.campusmarket.service,ExpiryScheduler,7,68,3,5,3,21,3,6,0,5
 校园二手交易平台,com.campusmarket.service,ReservationService,19,751,11,53,6,145,12,54,1,32
 校园二手交易平台,com.campusmarket.service,ItemService.ValidForm,0,15,0,0,0,1,0,1,0,1
 校园二手交易平台,com.campusmarket.service,PasswordHasher,3,61,1,11,2,15,1,11,0,6

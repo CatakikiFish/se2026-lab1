@@ -7,7 +7,7 @@
 - 界面：Swing + FlatLaf
 - 数据库：SQLite（嵌入式，数据保存在 `data/campus-market.db`）
 - 密码存储：BCrypt（工作因子 10）
-- 测试：JUnit 5（178 个用例，含集成测试和模糊测试回放），JaCoCo 覆盖率报告
+- 测试：JUnit 5（179 个用例，含集成测试和模糊测试回放），JaCoCo 覆盖率报告
 - 模糊测试：Jazzer（jazzer-junit）
 - 静态分析：SpotBugs + FindSecBugs
 - 代码风格：Checkstyle + Google Java Style，构建时检查，任何告警都会导致构建失败

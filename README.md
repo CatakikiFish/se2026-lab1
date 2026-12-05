@@ -15,7 +15,7 @@
 
 ```bash
 cd lab4/project
-./mvnw clean verify          # Windows 使用 mvnw.cmd：风格检查 + 编译 + 178 个测试 + 打包
+./mvnw clean verify          # Windows 使用 mvnw.cmd：风格检查 + 编译 + 179 个测试 + 打包
 java -jar target/campus-market-1.0.0.jar
 ```
 
