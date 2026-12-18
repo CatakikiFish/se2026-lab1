@@ -1,0 +1,11 @@
+.git
+.idea
+.vscode
+*.iml
+.env
+target/
+data/
+*.db
+*.sqlite3
+.cifuzz-corpus/
+src/test/

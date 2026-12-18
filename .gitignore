@@ -17,3 +17,11 @@ lab4/analyze/JBMC/.work/
 lab4/报告/
 实验4_*/
 实验4_*.zip
+lab5/code/target/
+lab5/code/maven-repo/
+lab5/报告/
+实验5_*/
+实验5_*.zip
+lab5/*.pdf
+lab5/*.yaml
+lab5/*.zip
