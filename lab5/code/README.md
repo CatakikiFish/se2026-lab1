@@ -88,7 +88,7 @@ code
 ├── Dockerfile                      两阶段构建：离线 Maven 打包 + JRE 运行
 ├── .dockerignore
 ├── download-deps.sh                联网下载离线依赖到 maven-repo/
-├── maven-repo/                     离线 Maven 仓库（构建镜像用）
+├── maven-repo/                     离线 Maven 仓库（构建镜像用，不放进 git，随提交包附带）
 ├── pom.xml                         Maven 构建配置
 ├── mvnw / mvnw.cmd / .mvn          Maven Wrapper（本机开发用）
 ├── config/checkstyle/              Google 风格检查配置
